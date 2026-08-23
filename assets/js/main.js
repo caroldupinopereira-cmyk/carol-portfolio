@@ -1,9 +1,9 @@
 const translations = {
   id: {
     "nav.about": "Tentang", "nav.learning": "Sedang Dipelajari", "nav.certificates": "Sertifikat", "nav.contact": "Kontak",
-    "hero.eyebrow": "Halo, saya Carol", "hero.title": "Belajar memahami dunia melalui <em>data.</em>",
+    "hero.eyebrow": "Halo, saya Carol", "hero.title": "Mengenal data, <em>satu langkah</em> pada satu waktu.",
     "hero.intro": "Mahasiswa semester 3 Sains Data di Institut Teknologi Sains Bandung. Website ini adalah ruang kecil untuk memperkenalkan diri dan mencatat perjalanan belajar saya.",
-    "hero.button": "Kenal lebih dekat", "hero.link": "Lihat yang saya pelajari", "hero.note": "Semester saat ini<br>Perjalanan masih panjang", "hero.status": "Sedang belajar & bertumbuh",
+    "hero.button": "Mulai mengenal saya", "hero.link": "Lihat yang saya pelajari", "hero.note": "Semester saat ini<br>Perjalanan masih panjang", "hero.status": "Sedang belajar & bertumbuh", "hero.semesterChip": "Semester 03",
     "about.eyebrow": "Perkenalan singkat", "about.title": "Tentang saya", "about.lead": "Saya masih berada di awal perjalanan, tetapi rasa ingin tahu saya terhadap data terus tumbuh.",
     "about.p1": "Halo! Saya Carol Dupino Pereira, mahasiswa semester 3 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB).",
     "about.p2": "Saat ini saya sedang membangun fondasi dalam pemrograman, statistika, pengolahan data, dan kecerdasan buatan. Saya menikmati proses mencoba, menemukan kesalahan, lalu belajar memahaminya sedikit demi sedikit.",
@@ -21,9 +21,9 @@ const translations = {
   },
   en: {
     "nav.about": "About", "nav.learning": "Currently Learning", "nav.certificates": "Certificates", "nav.contact": "Contact",
-    "hero.eyebrow": "Hello, I'm Carol", "hero.title": "Learning to understand the world through <em>data.</em>",
+    "hero.eyebrow": "Hello, I'm Carol", "hero.title": "Getting to know data, <em>one step</em> at a time.",
     "hero.intro": "A third-semester Data Science student at Institut Teknologi Sains Bandung. This website is a small space to introduce myself and record my learning journey.",
-    "hero.button": "Get to know me", "hero.link": "See what I'm learning", "hero.note": "Current semester<br>A long journey ahead", "hero.status": "Learning & growing",
+    "hero.button": "Start getting to know me", "hero.link": "See what I'm learning", "hero.note": "Current semester<br>A long journey ahead", "hero.status": "Learning & growing", "hero.semesterChip": "Semester 03",
     "about.eyebrow": "A short introduction", "about.title": "About me", "about.lead": "I am still at the beginning of my journey, but my curiosity about data keeps growing.",
     "about.p1": "Hello! I'm Carol Dupino Pereira, a third-semester Data Science student at Institut Teknologi Sains Bandung (ITSB).",
     "about.p2": "I am currently building foundations in programming, statistics, data processing, and artificial intelligence. I enjoy trying, finding mistakes, and learning to understand them little by little.",
@@ -41,9 +41,9 @@ const translations = {
   },
   pt: {
     "nav.about": "Sobre", "nav.learning": "Aprendendo", "nav.certificates": "Certificados", "nav.contact": "Contato",
-    "hero.eyebrow": "Olá, eu sou Carol", "hero.title": "Aprendendo a compreender o mundo através dos <em>dados.</em>",
+    "hero.eyebrow": "Olá, eu sou Carol", "hero.title": "Conhecendo os dados, <em>um passo</em> de cada vez.",
     "hero.intro": "Estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung. Este site é um pequeno espaço para me apresentar e registrar minha jornada de aprendizado.",
-    "hero.button": "Conheça-me melhor", "hero.link": "Veja o que estou aprendendo", "hero.note": "Semestre atual<br>Uma longa jornada pela frente", "hero.status": "Aprendendo e crescendo",
+    "hero.button": "Comece a me conhecer", "hero.link": "Veja o que estou aprendendo", "hero.note": "Semestre atual<br>Uma longa jornada pela frente", "hero.status": "Aprendendo e crescendo", "hero.semesterChip": "3º semestre",
     "about.eyebrow": "Uma breve apresentação", "about.title": "Sobre mim", "about.lead": "Ainda estou no início da minha jornada, mas minha curiosidade por dados continua crescendo.",
     "about.p1": "Olá! Sou Carol Dupino Pereira, estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung (ITSB).",
     "about.p2": "Atualmente estou construindo bases em programação, estatística, processamento de dados e inteligência artificial. Gosto de tentar, encontrar erros e aprender a compreendê-los pouco a pouco.",
