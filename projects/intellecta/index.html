@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intellecta - Intelligent BI Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>INTELLECTA</h2>
+                <p>Intelligent BI</p>
+            </div>
+            <nav>
+                <a href="#" class="nav-item active" id="nav-upload"><i class="fas fa-upload"></i> Upload Data</a>
+                <a href="#" class="nav-item" id="nav-preview"><i class="fas fa-table"></i> Data Preview</a>
+                <a href="#" class="nav-item" id="nav-statistics"><i class="fas fa-chart-bar"></i> Statistik</a>
+                <a href="#" class="nav-item" id="nav-visual"><i class="fas fa-chart-pie"></i> Visualisasi</a>
+                <a href="#" class="nav-item" id="nav-insights"><i class="fas fa-lightbulb"></i> Insights</a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1>Intelligent Data Analytics Platform</h1>
+                <div class="user-info">
+                    <span>Selamat datang, Carol</span>
+                </div>
+            </header>
+
+            <!-- Upload Section -->
+            <div id="upload-section" class="content-section active">
+                <div class="upload-card">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Upload Dataset Anda</h3>
+                    <p>Format yang didukung: <strong>.csv, .xlsx, .txt</strong></p>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.txt" hidden>
+                    <button class="btn-upload" id="uploadBtn">
+                        <i class="fas fa-upload"></i> Pilih File
+                    </button>
+                    <p class="file-name" id="fileName">Belum ada file dipilih</p>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div id="preview-section" class="content-section">
+                <div class="section-header">
+                    <h2>Data Preview</h2>
+                    <button class="btn-secondary" id="backToUpload">← Kembali</button>
+                </div>
+                <div class="data-info">
+                    <div class="info-card">
+                        <strong>Baris:</strong> <span id="rowCount">0</span>
+                    </div>
+                    <div class="info-card">
+                        <strong>Kolom:</strong> <span id="colCount">0</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Column Types -->
+                <h3>Deteksi Tipe Data Otomatis</h3>
+                <div class="column-types" id="columnTypes"></div>
+            </div>
+
+            <!-- Placeholder untuk section lain -->
+            <div id="statistics-section" class="content-section">
+                <h2>Statistik Deskriptif</h2>
+                <p class="placeholder">Fitur ini akan diimplementasikan pada tahap berikutnya.</p>
+            </div>
+
+            <div id="visual-section" class="content-section">
+                <h2>Visualisasi Otomatis</h2>
+                <p class="placeholder">Fitur ini akan diimplementasikan pada tahap berikutnya.</p>
+            </div>
+
+            <div id="insights-section" class="content-section">
+                <h2>Intelligent Insights</h2>
+                <p class="placeholder">Fitur ini akan diimplementasikan pada tahap berikutnya.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carol Dupino Pereira | Data Science Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Language Switcher ── */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 999px;
+            padding: 4px 6px;
+            backdrop-filter: blur(8px);
+        }
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border: none;
+            background: transparent;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+        }
+        .lang-btn .flag { font-size: 1rem; }
+        .lang-btn:hover { color: rgba(255,255,255,0.9); }
+        .lang-btn.active {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+
+        /* small flag indicator on active */
+        .lang-btn.active .flag { filter: drop-shadow(0 0 4px rgba(255,255,255,0.4)); }
+
+        /* mobile nav adjustment */
+        @media (max-width: 768px) {
+            .lang-btn span:not(.flag) { display: none; }
+            .lang-btn { padding: 5px 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">CDP</a>
+    <ul class="nav-links">
+        <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#certificates" data-i18n="nav.certificates">Sertifikat</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+    </ul>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="id" onclick="setLang('id')">
+            <span class="flag">🇮🇩</span><span>ID</span>
+        </button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">
+            <span class="flag">🇬🇧</span><span>EN</span>
+        </button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">
+            <span class="flag">🇵🇹</span><span>PT</span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <div>
+            <div class="hero-badge"><i class="fas fa-graduation-cap"></i> <span data-i18n="hero.badge">Mahasiswa Sains Data</span></div>
+            <h1>Carol Dupino<br>Pereira</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Data Science Student · ITSB</p>
+            <p class="hero-desc" data-i18n="hero.desc">
+                Mahasiswa Sains Data yang passionate dalam mengubah data menjadi insight berharga.
+                Tertarik pada data analysis, machine learning, dan visualisasi data.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="https://itsb.ac.id/" target="_blank" class="hero-campus">
+                    <i class="fas fa-university"></i> Institut Teknologi Sains Bandung
+                </a>
+                <a href="https://itsb.ac.id/study-program/sains-data" target="_blank" class="hero-campus">
+                    <i class="fas fa-database"></i> <span data-i18n="hero.prodi">Prodi Sains Data</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-avatar-wrap">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="hero-avatar">
+                <img src="assets/images/carol-profile.jpg" alt="Carol Dupino Pereira" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <i class="fas fa-user" style="display:none"></i>
+            </div>
+        </div>
+    </div>
+    <div class="hero-dots"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="section-label" data-i18n="about.label">Profil</div>
+    <div class="section-title" data-i18n="about.title">Tentang Saya</div>
+    <div class="section-line"></div>
+    <div class="about-grid">
+        <div class="about-card fade-up">
+            <div class="about-avatar">
+                <img src="assets/images/carol-profile.jpg" alt="Carol Dupino Pereira" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <i class="fas fa-user-graduate" style="display:none"></i>
+            </div>
+            <h3>Carol Dupino Pereira</h3>
+            <p data-i18n="about.role">Mahasiswa Sains Data · ITSB</p>
+            <div class="about-links">
+                <a href="https://github.com/caroldupinopereira-cmyk" target="_blank" class="about-link">
+                    <i class="fab fa-github"></i> caroldupinopereira-cmyk
+                </a>
+                <a href="https://rpubs.com/Dupino" target="_blank" class="about-link">
+                    <i class="fas fa-chart-bar"></i> RPubs · Dupino
+                </a>
+                <a href="mailto:caroldupinopereira@gmail.com" class="about-link">
+                    <i class="fas fa-envelope"></i> caroldupinopereira@gmail.com
+                </a>
+                <a href="https://wa.me/6281246400764" target="_blank" class="about-link">
+                    <i class="fab fa-whatsapp"></i> 0812-4640-0764
+                </a>
+                <a href="https://www.facebook.com/share/18gi7tSdn9/" target="_blank" class="about-link">
+                    <i class="fab fa-facebook"></i> Carol Dupino Pereira
+                </a>
+                <a href="https://itsb.ac.id/" target="_blank" class="about-link">
+                    <i class="fas fa-university"></i> ITSB
+                </a>
+                <a href="https://itsb.ac.id/study-program/sains-data" target="_blank" class="about-link">
+                    <i class="fas fa-database"></i> <span data-i18n="about.prodi">Prodi Sains Data</span>
+                </a>
+            </div>
+        </div>
+        <div class="about-text fade-up">
+            <p data-i18n="about.p1">
+                Saya adalah mahasiswa Sains Data di Institut Teknologi Sains Bandung (ITSB)
+                yang memiliki ketertarikan mendalam pada dunia data analysis, machine learning,
+                dan data visualization.
+            </p>
+            <p data-i18n="about.p2">
+                Dengan kombinasi pengetahuan teknis dan kreativitas, saya berkomitmen untuk
+                mengubah data kompleks menjadi cerita yang mudah dipahami dan memberikan
+                nilai nyata bagi pengambilan keputusan.
+            </p>
+            <p data-i18n="about.p3">
+                Saya percaya bahwa data adalah aset berharga yang dapat memberikan
+                competitive advantage ketika dianalisis dengan tepat dan dipresentasikan
+                dengan baik.
+            </p>
+            <div class="interest-tags">
+                <span class="tag"><i class="fas fa-chart-bar"></i> Data Analysis</span>
+                <span class="tag"><i class="fas fa-brain"></i> Machine Learning</span>
+                <span class="tag"><i class="fas fa-chart-pie"></i> Data Visualization</span>
+                <span class="tag"><i class="fas fa-code"></i> Python &amp; R</span>
+                <span class="tag"><i class="fas fa-database"></i> SQL</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+    <div class="section-label" data-i18n="skills.label">Kompetensi</div>
+    <div class="section-title" data-i18n="skills.title">Skills &amp; Tools</div>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+        <div class="skill-card fade-up">
+            <div class="skill-icon"><i class="fas fa-code"></i></div>
+            <h3 data-i18n="skills.programming">Programming</h3>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Python</span><span class="skill-pct">90%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="90"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">R</span><span class="skill-pct">75%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="75"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">SQL</span><span class="skill-pct">85%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="85"></div></div>
+            </div>
+        </div>
+        <div class="skill-card fade-up">
+            <div class="skill-icon"><i class="fas fa-book-open"></i></div>
+            <h3 data-i18n="skills.libraries">Libraries</h3>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Pandas</span><span class="skill-pct">88%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="88"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">NumPy</span><span class="skill-pct">82%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="82"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Matplotlib</span><span class="skill-pct">80%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="80"></div></div>
+            </div>
+        </div>
+        <div class="skill-card fade-up">
+            <div class="skill-icon"><i class="fas fa-tools"></i></div>
+            <h3 data-i18n="skills.tools">Tools</h3>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Power BI</span><span class="skill-pct">85%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="85"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Excel</span><span class="skill-pct">90%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="90"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-row"><span class="skill-name">Jupyter Notebook</span><span class="skill-pct">92%</span></div>
+                <div class="bar"><div class="bar-fill" style="width:0" data-w="92"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+    <div class="section-label" data-i18n="cert.label">Pencapaian</div>
+    <div class="section-title" data-i18n="cert.title">Sertifikat</div>
+    <div class="section-line"></div>
+    <!-- cert-grid: 3 columns on wide screens -->
+    <div class="cert-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+        <!-- Sertifikat 1: BISA.AI Data Science -->
+        <div class="cert-card fade-up">
+            <div class="cert-image">
+                <img src="assets/certificates/bisa-ai-data-science.jpg" alt="Sertifikat BISA.AI Data Science"
+                     onerror="this.parentElement.style.background='linear-gradient(135deg,#0B1F3A,#1A4B8C)';this.style.display='none'">
+            </div>
+            <div class="cert-body">
+                <div class="cert-issuer">BISA.AI · Bisa Artifisial Indonesia</div>
+                <div class="cert-title" data-i18n="cert.bisa.title">Kelas Gratis Data Science</div>
+                <div class="cert-name">Carol Dupino Pereira</div>
+                <div class="cert-date"><i class="far fa-calendar-alt"></i> January 04, 2026 &nbsp;·&nbsp; No. 2026/250/55861</div>
+                <div class="cert-badge"><i class="fas fa-award"></i> <span data-i18n="cert.completion">Sertifikat Penyelesaian</span></div>
+            </div>
+        </div>
+
+        <!-- Sertifikat 2: BISA.AI Artificial Intelligence -->
+        <div class="cert-card fade-up">
+            <div class="cert-image">
+                <img src="assets/certificates/bisa-ai-artificial-intelligence.png" alt="Sertifikat BISA.AI Artificial Intelligence"
+                     onerror="this.parentElement.style.background='linear-gradient(135deg,#0B1F3A,#1A4B8C)';this.style.display='none'">
+            </div>
+            <div class="cert-body">
+                <div class="cert-issuer">BISA.AI · Bisa Artifisial Indonesia</div>
+                <div class="cert-title" data-i18n="cert.bisaai.title">Kelas Gratis Artificial Intelligence</div>
+                <div class="cert-name">Carol Dupino Pereira</div>
+                <div class="cert-date"><i class="far fa-calendar-alt"></i> May 03, 2026 &nbsp;·&nbsp; No. 2026/506/55861</div>
+                <div class="cert-badge"><i class="fas fa-award"></i> <span data-i18n="cert.completion">Sertifikat Penyelesaian</span></div>
+            </div>
+        </div>
+
+        <!-- Sertifikat 3: Oracle OCI (PDF via embed) -->
+        <div class="cert-card fade-up">
+            <div class="cert-image" style="padding:0;overflow:hidden;position:relative;height:200px;">
+                <embed src="assets/certificates/oracle-ai-foundations.pdf"
+                       type="application/pdf"
+                       width="100%" height="100%"
+                       style="border:none;pointer-events:none;">
+                <!-- Fallback jika PDF tidak bisa ditampilkan -->
+                <div style="display:none;position:absolute;inset:0;background:linear-gradient(135deg,#C74634,#8B1A0A);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:white;" class="pdf-fallback">
+                    <i class="fas fa-file-pdf" style="font-size:2.5rem;opacity:0.8"></i>
+                    <span style="font-size:0.8rem;opacity:0.8">Oracle Certificate</span>
+                </div>
+                <a href="assets/certificates/oracle-ai-foundations.pdf" target="_blank"
+                   style="position:absolute;bottom:8px;right:8px;background:rgba(199,70,52,0.9);color:white;padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:600;text-decoration:none;backdrop-filter:blur(4px);">
+                    <i class="fas fa-external-link-alt"></i> <span data-i18n="cert.viewpdf">Lihat PDF</span>
+                </a>
+            </div>
+            <div class="cert-body">
+                <div class="cert-issuer">Oracle University · Oracle Corporation</div>
+                <div class="cert-title" data-i18n="cert.oracle.title">OCI 2025 Certified AI Foundations Associate</div>
+                <div class="cert-name">Carol Dupino Pereira</div>
+                <div class="cert-date"><i class="far fa-calendar-alt"></i> May 03, 2026 &nbsp;·&nbsp; No. 103453691OCI25AICFA</div>
+                <div class="cert-date" style="margin-top:4px;font-size:0.78rem;color:var(--muted)">
+                    <i class="fas fa-clock"></i> <span data-i18n="cert.oracle.valid">Valid until May 03, 2028</span>
+                </div>
+                <div class="cert-badge"><i class="fas fa-award"></i> <span data-i18n="cert.recognition">Certificate of Recognition</span></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-label" data-i18n="contact.label">Terhubung</div>
+    <div class="section-title" data-i18n="contact.title">Hubungi Saya</div>
+    <div class="section-line"></div>
+    <div class="contact-grid">
+        <div>
+            <p class="contact-desc" data-i18n="contact.desc">
+                Saya terbuka untuk diskusi, kolaborasi project, maupun peluang magang
+                di bidang data science. Jangan ragu untuk menghubungi saya!
+            </p>
+            <div class="contact-list">
+                <a href="mailto:caroldupinopereira@gmail.com" class="contact-item">
+                    <div class="c-icon" style="background:#EA4335;color:white"><i class="fab fa-google"></i></div>
+                    <div><div class="c-label">Email</div><div class="c-value">caroldupinopereira@gmail.com</div></div>
+                </a>
+                <a href="https://wa.me/6281246400764" target="_blank" class="contact-item">
+                    <div class="c-icon" style="background:#25D366;color:white"><i class="fab fa-whatsapp"></i></div>
+                    <div><div class="c-label">WhatsApp</div><div class="c-value">0812-4640-0764</div></div>
+                </a>
+                <a href="https://github.com/caroldupinopereira-cmyk" target="_blank" class="contact-item">
+                    <div class="c-icon" style="background:#24292e;color:white"><i class="fab fa-github"></i></div>
+                    <div><div class="c-label">GitHub</div><div class="c-value">caroldupinopereira-cmyk</div></div>
+                </a>
+                <a href="https://rpubs.com/Dupino" target="_blank" class="contact-item">
+                    <div class="c-icon" style="background:#1a4b8c;color:white"><i class="fas fa-chart-bar"></i></div>
+                    <div><div class="c-label">RPubs</div><div class="c-value">rpubs.com/Dupino</div></div>
+                </a>
+                <a href="https://www.facebook.com/share/18gi7tSdn9/" target="_blank" class="contact-item">
+                    <div class="c-icon" style="background:#1877F2;color:white"><i class="fab fa-facebook"></i></div>
+                    <div><div class="c-label">Facebook</div><div class="c-value">Carol Dupino Pereira</div></div>
+                </a>
+            </div>
+        </div>
+        <div class="contact-cta fade-up">
+            <h3 data-i18n="contact.cta.title">Mari Berkolaborasi!</h3>
+            <p data-i18n="contact.cta.desc">
+                Tertarik berdiskusi tentang data science, machine learning,
+                atau peluang kolaborasi? Saya senang mendengar dari Anda.
+            </p>
+            <a href="https://wa.me/6281246400764" target="_blank" class="btn-wa">
+                <i class="fab fa-whatsapp"></i> <span data-i18n="contact.cta.btn">Chat di WhatsApp</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">CDP</div>
+        <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Carol Dupino Pereira · Mahasiswa Sains Data ITSB</p>
+        <div class="footer-socials">
+            <a href="mailto:caroldupinopereira@gmail.com" class="fsoc" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://wa.me/6281246400764" target="_blank" class="fsoc" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://github.com/caroldupinopereira-cmyk" target="_blank" class="fsoc" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://rpubs.com/Dupino" target="_blank" class="fsoc" title="RPubs"><i class="fas fa-chart-bar"></i></a>
+            <a href="https://www.facebook.com/share/18gi7tSdn9/" target="_blank" class="fsoc" title="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     MULTI-LANGUAGE SYSTEM
+═══════════════════════════════════════════ -->
+<script>
+const translations = {
+    id: {
+        "nav.about":        "Tentang",
+        "nav.skills":       "Skills",
+        "nav.certificates": "Sertifikat",
+        "nav.contact":      "Kontak",
+
+        "hero.badge":    "Mahasiswa Sains Data",
+        "hero.subtitle": "Data Science Student · ITSB",
+        "hero.desc":     "Mahasiswa Sains Data yang passionate dalam mengubah data menjadi insight berharga. Tertarik pada data analysis, machine learning, dan visualisasi data.",
+        "hero.prodi":    "Prodi Sains Data",
+
+        "about.label": "Profil",
+        "about.title": "Tentang Saya",
+        "about.role":  "Mahasiswa Sains Data · ITSB",
+        "about.prodi": "Prodi Sains Data",
+        "about.p1":    "Saya adalah mahasiswa Sains Data di Institut Teknologi Sains Bandung (ITSB) yang memiliki ketertarikan mendalam pada dunia data analysis, machine learning, dan data visualization.",
+        "about.p2":    "Dengan kombinasi pengetahuan teknis dan kreativitas, saya berkomitmen untuk mengubah data kompleks menjadi cerita yang mudah dipahami dan memberikan nilai nyata bagi pengambilan keputusan.",
+        "about.p3":    "Saya percaya bahwa data adalah aset berharga yang dapat memberikan competitive advantage ketika dianalisis dengan tepat dan dipresentasikan dengan baik.",
+
+        "skills.label":       "Kompetensi",
+        "skills.title":       "Skills & Tools",
+        "skills.programming": "Programming",
+        "skills.libraries":   "Libraries",
+        "skills.tools":       "Tools",
+
+        "cert.label":        "Pencapaian",
+        "cert.title":        "Sertifikat",
+        "cert.bisa.title":   "Kelas Gratis Data Science",
+        "cert.bisaai.title": "Kelas Gratis Artificial Intelligence",
+        "cert.completion":   "Sertifikat Penyelesaian",
+        "cert.oracle.title": "OCI 2025 Certified AI Foundations Associate",
+        "cert.oracle.valid": "Berlaku hingga 03 Mei 2028",
+        "cert.recognition":  "Sertifikat Pengakuan",
+        "cert.viewpdf":      "Lihat PDF",
+
+        "contact.label":    "Terhubung",
+        "contact.title":    "Hubungi Saya",
+        "contact.desc":     "Saya terbuka untuk diskusi, kolaborasi project, maupun peluang magang di bidang data science. Jangan ragu untuk menghubungi saya!",
+        "contact.cta.title":"Mari Berkolaborasi!",
+        "contact.cta.desc": "Tertarik berdiskusi tentang data science, machine learning, atau peluang kolaborasi? Saya senang mendengar dari Anda.",
+        "contact.cta.btn":  "Chat di WhatsApp",
+
+        "footer.copy": "© 2026 Carol Dupino Pereira · Mahasiswa Sains Data ITSB",
+    },
+
+    en: {
+        "nav.about":        "About",
+        "nav.skills":       "Skills",
+        "nav.certificates": "Certificates",
+        "nav.contact":      "Contact",
+
+        "hero.badge":    "Data Science Student",
+        "hero.subtitle": "Data Science Student · ITSB",
+        "hero.desc":     "A passionate Data Science student dedicated to turning raw data into valuable insights. Interested in data analysis, machine learning, and data visualization.",
+        "hero.prodi":    "Data Science Program",
+
+        "about.label": "Profile",
+        "about.title": "About Me",
+        "about.role":  "Data Science Student · ITSB",
+        "about.prodi": "Data Science Program",
+        "about.p1":    "I am a Data Science student at Institut Teknologi Sains Bandung (ITSB) with a deep interest in data analysis, machine learning, and data visualization.",
+        "about.p2":    "Combining technical knowledge with creativity, I am committed to transforming complex data into compelling, easy-to-understand stories that drive real value in decision-making.",
+        "about.p3":    "I believe data is a powerful asset that can deliver competitive advantage when analyzed correctly and presented effectively.",
+
+        "skills.label":       "Competencies",
+        "skills.title":       "Skills & Tools",
+        "skills.programming": "Programming",
+        "skills.libraries":   "Libraries",
+        "skills.tools":       "Tools",
+
+        "cert.label":        "Achievements",
+        "cert.title":        "Certificates",
+        "cert.bisa.title":   "Free Data Science Class",
+        "cert.bisaai.title": "Free Artificial Intelligence Class",
+        "cert.completion":   "Certificate of Completion",
+        "cert.oracle.title": "OCI 2025 Certified AI Foundations Associate",
+        "cert.oracle.valid": "Valid until May 03, 2028",
+        "cert.recognition":  "Certificate of Recognition",
+        "cert.viewpdf":      "View PDF",
+
+        "contact.label":    "Connect",
+        "contact.title":    "Contact Me",
+        "contact.desc":     "I'm open to discussions, project collaborations, or internship opportunities in the data science field. Feel free to reach out!",
+        "contact.cta.title":"Let's Collaborate!",
+        "contact.cta.desc": "Interested in discussing data science, machine learning, or collaboration opportunities? I'd love to hear from you.",
+        "contact.cta.btn":  "Chat on WhatsApp",
+
+        "footer.copy": "© 2026 Carol Dupino Pereira · Data Science Student at ITSB",
+    },
+
+    pt: {
+        "nav.about":        "Sobre",
+        "nav.skills":       "Habilidades",
+        "nav.certificates": "Certificados",
+        "nav.contact":      "Contato",
+
+        "hero.badge":    "Estudante de Ciência de Dados",
+        "hero.subtitle": "Estudante de Ciência de Dados · ITSB",
+        "hero.desc":     "Estudante de Ciência de Dados apaixonada por transformar dados brutos em insights valiosos. Interessada em análise de dados, machine learning e visualização de dados.",
+        "hero.prodi":    "Programa de Ciência de Dados",
+
+        "about.label": "Perfil",
+        "about.title": "Sobre Mim",
+        "about.role":  "Estudante de Ciência de Dados · ITSB",
+        "about.prodi": "Programa de Ciência de Dados",
+        "about.p1":    "Sou estudante de Ciência de Dados no Institut Teknologi Sains Bandung (ITSB), com profundo interesse em análise de dados, machine learning e visualização de dados.",
+        "about.p2":    "Combinando conhecimento técnico com criatividade, estou comprometida em transformar dados complexos em histórias claras que geram valor real para a tomada de decisões.",
+        "about.p3":    "Acredito que os dados são um ativo valioso que pode proporcionar vantagem competitiva quando analisados corretamente e apresentados de forma eficaz.",
+
+        "skills.label":       "Competências",
+        "skills.title":       "Habilidades & Ferramentas",
+        "skills.programming": "Programação",
+        "skills.libraries":   "Bibliotecas",
+        "skills.tools":       "Ferramentas",
+
+        "cert.label":        "Conquistas",
+        "cert.title":        "Certificados",
+        "cert.bisa.title":   "Aula Gratuita de Ciência de Dados",
+        "cert.bisaai.title": "Aula Gratuita de Inteligência Artificial",
+        "cert.completion":   "Certificado de Conclusão",
+        "cert.oracle.title": "OCI 2025 Certified AI Foundations Associate",
+        "cert.oracle.valid": "Válido até 03 de maio de 2028",
+        "cert.recognition":  "Certificado de Reconhecimento",
+        "cert.viewpdf":      "Ver PDF",
+
+        "contact.label":    "Conectar",
+        "contact.title":    "Entre em Contato",
+        "contact.desc":     "Estou aberta a discussões, colaborações em projetos ou oportunidades de estágio na área de ciência de dados. Não hesite em entrar em contato!",
+        "contact.cta.title":"Vamos Colaborar!",
+        "contact.cta.desc": "Interessado em discutir ciência de dados, machine learning ou oportunidades de colaboração? Adoraria ouvir de você.",
+        "contact.cta.btn":  "Conversar no WhatsApp",
+
+        "footer.copy": "© 2026 Carol Dupino Pereira · Estudante de Ciência de Dados no ITSB",
+    }
+};
+
+function setLang(lang) {
+    const dict = translations[lang];
+    if (!dict) return;
+
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+            // Preserve inner HTML with icons (only replace text node if icon present)
+            const icon = el.querySelector('i');
+            if (icon) {
+                el.innerHTML = '';
+                el.appendChild(icon.cloneNode(true));
+                el.appendChild(document.createTextNode(' ' + dict[key]));
+            } else {
+                el.textContent = dict[key];
+            }
+        }
+    });
+
+    // Update active button style
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+
+    // Save preference
+    localStorage.setItem('preferred-lang', lang);
+}
+
+// Load saved preference on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('preferred-lang') || 'id';
+    setLang(saved);
+});
+</script>
+
+</body>
+</html>
