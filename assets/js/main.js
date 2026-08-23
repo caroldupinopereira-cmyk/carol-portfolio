@@ -81,6 +81,23 @@ menuButton.addEventListener("click", () => {
 menu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 20), { passive: true });
 
+const hero = document.querySelector(".hero");
+const portraitArea = document.querySelector(".portrait-area");
+if (hero && portraitArea && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hero.addEventListener("pointermove", event => {
+    const rect = hero.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    portraitArea.style.setProperty("--photo-x", `${x * 10}px`);
+    portraitArea.style.setProperty("--photo-y", `${y * 8}px`);
+    portraitArea.style.setProperty("--chart-x", `${x * -18}px`);
+    portraitArea.style.setProperty("--chart-y", `${y * -14}px`);
+  });
+  hero.addEventListener("pointerleave", () => {
+    ["--photo-x", "--photo-y", "--chart-x", "--chart-y"].forEach(property => portraitArea.style.removeProperty(property));
+  });
+}
+
 function setLanguage(language) {
   const dictionary = translations[language] || translations.id;
   document.querySelectorAll("[data-text]").forEach(element => {

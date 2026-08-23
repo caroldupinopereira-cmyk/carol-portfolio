@@ -43,8 +43,11 @@
 
   <main id="main-content">
     <section class="hero" id="home">
-      <div class="hero-shape hero-shape-one" aria-hidden="true"></div>
-      <div class="hero-shape hero-shape-two" aria-hidden="true"></div>
+    <div class="hero-shape hero-shape-one" aria-hidden="true"></div>
+    <div class="hero-shape hero-shape-two" aria-hidden="true"></div>
+    <div class="data-stream" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span></span><span data-text="hero.eyebrow">Halo, saya Carol</span></p>
@@ -81,6 +84,9 @@
             <path class="chart-grid" d="M0 20H240M0 60H240M0 100H240M40 0V120M100 0V120M160 0V120M220 0V120"/>
             <path class="chart-line" d="M5 96 C32 92 39 72 65 78 S100 52 121 61 S151 24 177 39 S207 18 235 12"/>
             <circle cx="65" cy="78" r="4"/><circle cx="121" cy="61" r="4"/><circle cx="177" cy="39" r="4"/><circle cx="235" cy="12" r="4"/>
+            <circle class="chart-tracer" r="5">
+              <animateMotion dur="4s" repeatCount="indefinite" path="M5 96 C32 92 39 72 65 78 S100 52 121 61 S151 24 177 39 S207 18 235 12"/>
+            </circle>
           </svg>
           <div class="portrait-frame">
             <img src="assets/images/carol-profile-transparent.png" alt="Carol Dupino Pereira" width="408" height="616">
