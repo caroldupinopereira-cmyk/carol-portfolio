@@ -1,0 +1,123 @@
+const translations = {
+  id: {
+    "nav.about": "Tentang", "nav.learning": "Sedang Dipelajari", "nav.certificates": "Sertifikat", "nav.contact": "Kontak",
+    "hero.eyebrow": "Halo, saya Carol", "hero.title": "Belajar memahami dunia melalui <em>data.</em>",
+    "hero.intro": "Mahasiswa semester 3 Sains Data di Institut Teknologi Sains Bandung. Website ini adalah ruang kecil untuk memperkenalkan diri dan mencatat perjalanan belajar saya.",
+    "hero.button": "Kenal lebih dekat", "hero.link": "Lihat yang saya pelajari", "hero.note": "Semester saat ini<br>Perjalanan masih panjang", "hero.status": "Sedang belajar & bertumbuh",
+    "about.eyebrow": "Perkenalan singkat", "about.title": "Tentang saya", "about.lead": "Saya masih berada di awal perjalanan, tetapi rasa ingin tahu saya terhadap data terus tumbuh.",
+    "about.p1": "Halo! Saya Carol Dupino Pereira, mahasiswa semester 3 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB).",
+    "about.p2": "Saat ini saya sedang membangun fondasi dalam pemrograman, statistika, pengolahan data, dan kecerdasan buatan. Saya menikmati proses mencoba, menemukan kesalahan, lalu belajar memahaminya sedikit demi sedikit.",
+    "about.p3": "Website ini bukan daftar pencapaian besar. Ini adalah tempat saya memperkenalkan diri dan menyimpan jejak perkembangan belajar dari waktu ke waktu.",
+    "facts.studyLabel": "Program studi", "facts.study": "Sains Data", "facts.campusLabel": "Kampus", "facts.stageLabel": "Tahap belajar", "facts.stage": "Semester 3", "facts.homeLabel": "Berasal dari", "facts.home": "Indonesia",
+    "learning.eyebrow": "Proses yang sedang berjalan", "learning.title": "Yang sedang saya pelajari", "learning.intro": "Belum semuanya saya kuasai. Saat ini saya mengenal dasar-dasarnya melalui perkuliahan, latihan, dan eksplorasi mandiri.",
+    "learning.codeTitle": "Pemrograman dasar", "learning.codeText": "Mengenal cara berpikir terstruktur dan mengolah data sederhana dengan Python dan R.",
+    "learning.statsTitle": "Statistika", "learning.statsText": "Memahami data melalui konsep statistika dasar, distribusi, dan cara membaca pola.", "topic.stats": "Statistika dasar",
+    "learning.visualTitle": "Visualisasi data", "learning.visualText": "Belajar menyajikan data menjadi grafik dan informasi yang lebih mudah dipahami.",
+    "learning.aiTitle": "Pengenalan AI", "learning.aiText": "Mengenal konsep awal kecerdasan buatan dan rasa ingin tahu tentang cara mesin belajar.",
+    "cert.eyebrow": "Catatan perjalanan", "cert.title": "Sertifikat belajar", "cert.intro": "Beberapa kelas yang pernah saya ikuti untuk menambah wawasan di luar perkuliahan.",
+    "cert.dataScience": "Kelas Data Science", "cert.ai": "Kelas Artificial Intelligence", "cert.view": "Lihat sertifikat",
+    "contact.eyebrow": "Mari saling mengenal", "contact.title": "Terima kasih sudah<br><em>berkunjung.</em>", "contact.text": "Saya senang berkenalan dengan teman baru dan berbagi cerita tentang perkuliahan maupun proses belajar data.", "contact.email": "Kirim email",
+    "footer.note": "Dibuat sambil terus belajar.", "footer.back": "Kembali ke atas"
+  },
+  en: {
+    "nav.about": "About", "nav.learning": "Currently Learning", "nav.certificates": "Certificates", "nav.contact": "Contact",
+    "hero.eyebrow": "Hello, I'm Carol", "hero.title": "Learning to understand the world through <em>data.</em>",
+    "hero.intro": "A third-semester Data Science student at Institut Teknologi Sains Bandung. This website is a small space to introduce myself and record my learning journey.",
+    "hero.button": "Get to know me", "hero.link": "See what I'm learning", "hero.note": "Current semester<br>A long journey ahead", "hero.status": "Learning & growing",
+    "about.eyebrow": "A short introduction", "about.title": "About me", "about.lead": "I am still at the beginning of my journey, but my curiosity about data keeps growing.",
+    "about.p1": "Hello! I'm Carol Dupino Pereira, a third-semester Data Science student at Institut Teknologi Sains Bandung (ITSB).",
+    "about.p2": "I am currently building foundations in programming, statistics, data processing, and artificial intelligence. I enjoy trying, finding mistakes, and learning to understand them little by little.",
+    "about.p3": "This website is not a list of major achievements. It is a place to introduce myself and keep a record of my learning progress over time.",
+    "facts.studyLabel": "Study program", "facts.study": "Data Science", "facts.campusLabel": "Campus", "facts.stageLabel": "Learning stage", "facts.stage": "Semester 3", "facts.homeLabel": "From", "facts.home": "Indonesia",
+    "learning.eyebrow": "An ongoing process", "learning.title": "What I'm learning", "learning.intro": "I haven't mastered everything yet. I am learning the fundamentals through classes, practice, and independent exploration.",
+    "learning.codeTitle": "Basic programming", "learning.codeText": "Learning structured thinking and simple data processing with Python and R.",
+    "learning.statsTitle": "Statistics", "learning.statsText": "Understanding data through basic statistics, distributions, and ways of reading patterns.", "topic.stats": "Basic statistics",
+    "learning.visualTitle": "Data visualization", "learning.visualText": "Learning to present data as charts and information that are easier to understand.",
+    "learning.aiTitle": "Introduction to AI", "learning.aiText": "Exploring the basic ideas of artificial intelligence and how machines learn.",
+    "cert.eyebrow": "Learning notes", "cert.title": "Learning certificates", "cert.intro": "A few classes I have joined to broaden my knowledge outside college.",
+    "cert.dataScience": "Data Science Class", "cert.ai": "Artificial Intelligence Class", "cert.view": "View certificate",
+    "contact.eyebrow": "Let's get acquainted", "contact.title": "Thank you for<br><em>visiting.</em>", "contact.text": "I'm happy to meet new friends and share stories about college and the process of learning data.", "contact.email": "Send an email",
+    "footer.note": "Made while continuing to learn.", "footer.back": "Back to top"
+  },
+  pt: {
+    "nav.about": "Sobre", "nav.learning": "Aprendendo", "nav.certificates": "Certificados", "nav.contact": "Contato",
+    "hero.eyebrow": "Olá, eu sou Carol", "hero.title": "Aprendendo a compreender o mundo através dos <em>dados.</em>",
+    "hero.intro": "Estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung. Este site é um pequeno espaço para me apresentar e registrar minha jornada de aprendizado.",
+    "hero.button": "Conheça-me melhor", "hero.link": "Veja o que estou aprendendo", "hero.note": "Semestre atual<br>Uma longa jornada pela frente", "hero.status": "Aprendendo e crescendo",
+    "about.eyebrow": "Uma breve apresentação", "about.title": "Sobre mim", "about.lead": "Ainda estou no início da minha jornada, mas minha curiosidade por dados continua crescendo.",
+    "about.p1": "Olá! Sou Carol Dupino Pereira, estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung (ITSB).",
+    "about.p2": "Atualmente estou construindo bases em programação, estatística, processamento de dados e inteligência artificial. Gosto de tentar, encontrar erros e aprender a compreendê-los pouco a pouco.",
+    "about.p3": "Este site não é uma lista de grandes conquistas. É um lugar para me apresentar e registrar meu progresso de aprendizado ao longo do tempo.",
+    "facts.studyLabel": "Curso", "facts.study": "Ciência de Dados", "facts.campusLabel": "Universidade", "facts.stageLabel": "Etapa", "facts.stage": "3º semestre", "facts.homeLabel": "Origem", "facts.home": "Indonésia",
+    "learning.eyebrow": "Um processo contínuo", "learning.title": "O que estou aprendendo", "learning.intro": "Ainda não domino tudo. Estou conhecendo os fundamentos por meio das aulas, exercícios e exploração independente.",
+    "learning.codeTitle": "Programação básica", "learning.codeText": "Aprendendo pensamento estruturado e processamento simples de dados com Python e R.",
+    "learning.statsTitle": "Estatística", "learning.statsText": "Compreendendo dados através de estatística básica, distribuições e leitura de padrões.", "topic.stats": "Estatística básica",
+    "learning.visualTitle": "Visualização de dados", "learning.visualText": "Aprendendo a apresentar dados em gráficos e informações mais fáceis de compreender.",
+    "learning.aiTitle": "Introdução à IA", "learning.aiText": "Conhecendo os conceitos iniciais de inteligência artificial e como as máquinas aprendem.",
+    "cert.eyebrow": "Registros da jornada", "cert.title": "Certificados de estudo", "cert.intro": "Alguns cursos que fiz para ampliar meus conhecimentos fora da faculdade.",
+    "cert.dataScience": "Curso de Ciência de Dados", "cert.ai": "Curso de Inteligência Artificial", "cert.view": "Ver certificado",
+    "contact.eyebrow": "Vamos nos conhecer", "contact.title": "Obrigada pela<br><em>visita.</em>", "contact.text": "Gosto de conhecer novos amigos e compartilhar histórias sobre a faculdade e o processo de aprender dados.", "contact.email": "Enviar e-mail",
+    "footer.note": "Feito enquanto continuo aprendendo.", "footer.back": "Voltar ao topo"
+  }
+};
+
+const header = document.querySelector("[data-header]");
+const menuButton = document.querySelector("[data-menu-button]");
+const menu = document.querySelector("[data-menu]");
+
+function closeMenu() {
+  menu.classList.remove("is-open");
+  menuButton.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
+}
+
+menuButton.addEventListener("click", () => {
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  menu.classList.toggle("is-open", !isOpen);
+  menuButton.setAttribute("aria-expanded", String(!isOpen));
+  document.body.classList.toggle("menu-open", !isOpen);
+});
+
+menu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 20), { passive: true });
+
+function setLanguage(language) {
+  const dictionary = translations[language] || translations.id;
+  document.querySelectorAll("[data-text]").forEach(element => {
+    const value = dictionary[element.dataset.text];
+    if (value !== undefined) element.textContent = value;
+  });
+  document.querySelectorAll("[data-html]").forEach(element => {
+    const value = dictionary[element.dataset.html];
+    if (value !== undefined) element.innerHTML = value;
+  });
+  document.querySelectorAll("[data-language]").forEach(button => {
+    const active = button.dataset.language === language;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  document.documentElement.lang = language;
+  localStorage.setItem("portfolio-language", language);
+}
+
+document.querySelectorAll("[data-language]").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+});
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion) {
+  document.querySelectorAll(".reveal").forEach(element => element.classList.add("is-visible"));
+} else {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+}
+
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
+setLanguage(localStorage.getItem("portfolio-language") || "id");
