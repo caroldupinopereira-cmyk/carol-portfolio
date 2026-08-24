@@ -1,0 +1,10 @@
+{
+  "name": "Portfolio Carol Dupino Pereira",
+  "short_name": "Carol Portfolio",
+  "description": "Portfolio dan catatan perjalanan belajar Carol Dupino Pereira di bidang Sains Data.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#17233c",
+  "icons": [{ "src": "assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

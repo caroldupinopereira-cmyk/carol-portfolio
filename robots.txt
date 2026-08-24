@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://caroldupinopereira-cmyk.github.io/carol-portfolio/sitemap.xml

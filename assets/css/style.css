@@ -152,32 +152,7 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .about .section-heading h2 { color: var(--ink); }
 .about-watermark { position: absolute; right: -24px; bottom: -38px; margin: 0; color: rgba(11,24,48,.025); font-family: var(--sans); font-size: clamp(90px, 13vw, 190px); font-weight: 600; letter-spacing: -.07em; line-height: .8; white-space: nowrap; pointer-events: none; }
 .profile-layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: 92px; padding-left: 72px; perspective: 1200px; }
-.profile-dataset { --card-rx: 0deg; --card-ry: 0deg; position: relative; overflow: hidden; border: 1px solid rgba(34,211,238,.26); border-radius: 16px; background: linear-gradient(145deg, rgba(11,28,44,.94), rgba(4,12,21,.98)); color: white; box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 32px 90px rgba(0,0,0,.48), 0 0 70px rgba(34,211,238,.065); transform: rotateX(var(--card-rx)) rotateY(var(--card-ry)); transform-style: preserve-3d; transition: transform .2s ease-out, border-color .25s, box-shadow .25s; }
-.profile-dataset:hover { border-color: rgba(34,211,238,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 38px 100px rgba(0,0,0,.55), 0 0 90px rgba(34,211,238,.1); }
-.profile-dataset::after { content: ""; position: absolute; z-index: 3; top: 0; bottom: 0; left: -28%; width: 22%; background: linear-gradient(90deg, transparent, rgba(34,211,238,.035), rgba(34,211,238,.12), rgba(34,211,238,.035), transparent); transform: skewX(-10deg); animation: dataset-scan 7s ease-in-out infinite; pointer-events: none; }
-.dataset-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; min-height: 54px; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
-.dataset-header p { margin: 0; color: rgba(226,241,250,.68); font-family: Consolas, "Courier New", monospace; font-size: 12px; }
-.dataset-window { display: flex; gap: 5px; }
-.dataset-window span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.2); }
-.dataset-window span:first-child { background: #fb7185; }
-.dataset-window span:nth-child(2) { background: #fbbf24; }
-.dataset-window span:last-child { background: var(--mint); }
-.dataset-state { display: inline-flex; align-items: center; gap: 7px; color: var(--mint); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.dataset-state i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px rgba(94,234,212,.65); }
-.dataset-body { padding: 11px 18px; }
-.dataset-row { position: relative; display: grid; grid-template-columns: minmax(112px, .8fr) 1.2fr; align-items: center; gap: 18px; min-height: 56px; margin-inline: -18px; padding-inline: 18px; border-bottom: 1px solid rgba(255,255,255,.07); transition: background .2s, padding-left .2s; }
-.dataset-row:hover { padding-left: 24px; background: linear-gradient(90deg, rgba(34,211,238,.09), transparent 75%); }
-.dataset-row::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; background: var(--cyan); opacity: 0; box-shadow: 0 0 12px rgba(34,211,238,.7); transition: opacity .2s; }
-.dataset-row:hover::before { opacity: 1; }
-.dataset-row:last-child { border-bottom: 0; }
-.dataset-key { color: #5eead4; font-family: Consolas, "Courier New", monospace; font-size: 11px; }
-.dataset-key::before { content: '"'; color: rgba(94,234,212,.45); }
-.dataset-key::after { content: '":'; color: rgba(94,234,212,.45); }
-.dataset-row strong { color: rgba(240,248,255,.88); font-size: 13px; font-weight: 500; }
-.learning-status { display: inline-flex; align-items: center; gap: 8px; }
-.learning-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,.1); }
-.dataset-footer { display: flex; justify-content: space-between; gap: 16px; padding: 13px 18px; border-top: 1px solid rgba(255,255,255,.08); background: rgba(34,211,238,.035); color: rgba(202,218,230,.44); font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
-.profile-dataset { overflow: hidden; border: 1px solid rgba(8,145,178,.2); border-radius: 24px; background: rgba(255,255,255,.9); color: var(--ink); box-shadow: 0 28px 70px rgba(28,83,105,.13), inset 0 1px white; }
+.profile-dataset { --card-rx: 0deg; --card-ry: 0deg; position: relative; overflow: hidden; border: 1px solid rgba(8,145,178,.2); border-radius: 24px; background: rgba(255,255,255,.9); color: var(--ink); box-shadow: 0 28px 70px rgba(28,83,105,.13), inset 0 1px white; transform: rotateX(var(--card-rx)) rotateY(var(--card-ry)); transform-style: preserve-3d; transition: transform .2s ease-out, border-color .25s, box-shadow .25s; }
 .profile-dataset:hover { border-color: rgba(8,145,178,.38); box-shadow: 0 34px 80px rgba(28,83,105,.17), inset 0 1px white; }
 .profile-dataset::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #2563eb, var(--cyan), var(--mint)); }
 .profile-dataset::after { content: ""; position: absolute; z-index: 0; inset: 0; width: auto; background: radial-gradient(circle at 82% 18%, rgba(34,211,238,.12), transparent 28%), radial-gradient(rgba(8,145,178,.1) 1px, transparent 1px); background-size: auto, 20px 20px; opacity: .65; transform: none; animation: none; pointer-events: none; }
@@ -204,7 +179,6 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .story-note { display: grid; grid-template-columns: auto 1fr; gap: 12px; margin-top: 35px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--blue); }
 .story-note > span { font-family: Consolas, "Courier New", monospace; font-size: 13px; font-weight: 600; }
 .story-note p { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 18px; font-style: italic; line-height: 1.45; }
-@keyframes dataset-scan { 0%, 15% { left: -28%; opacity: 0; } 24% { opacity: 1; } 70% { opacity: .8; } 84%, 100% { left: 112%; opacity: 0; } }
 
 .learning { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
 .learning::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(34,211,238,.18) 1px, transparent 1px); background-size: 26px 26px; opacity: .45; mask-image: linear-gradient(to bottom, black, transparent 75%); pointer-events: none; }
@@ -480,7 +454,6 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
   .profile-layout { grid-template-columns: 1fr; gap: 48px; padding-left: 42px; }
   .profile-dataset, .about-story { width: 100%; max-width: 580px; }
   .about-lead { font-size: 34px; }
-  .dataset-row { grid-template-columns: minmax(96px, .75fr) 1.25fr; gap: 12px; }
   .snapshot-heading { margin-left: 42px; }
   .learning-grid, .certificate-grid { grid-template-columns: 1fr; margin-left: 42px; }
   .project-feature { margin-left: 42px; border-radius: 18px; }
