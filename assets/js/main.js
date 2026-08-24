@@ -138,3 +138,165 @@ if (reduceMotion) {
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 setLanguage(localStorage.getItem("portfolio-language") || "id");
+
+function initDataGlobe() {
+  const canvas = document.querySelector("[data-globe]");
+  if (!canvas) return;
+  const context = canvas.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let landPoints = [];
+  let longitude = -118;
+  let latitudeTilt = -8;
+  let dragging = false;
+  let hovering = false;
+  let previousX = 0;
+  let previousY = 0;
+  let animationId;
+  let lastTime = performance.now();
+
+  function collectRing(ring) {
+    const step = Math.max(1, Math.ceil(ring.length / 90));
+    for (let index = 0; index < ring.length; index += step) {
+      const coordinate = ring[index];
+      if (Array.isArray(coordinate) && coordinate.length >= 2) landPoints.push([coordinate[0], coordinate[1]]);
+    }
+  }
+
+  function collectGeometry(geometry) {
+    if (!geometry?.coordinates) return;
+    if (geometry.type === "Polygon") geometry.coordinates.forEach(collectRing);
+    if (geometry.type === "MultiPolygon") geometry.coordinates.forEach(polygon => polygon.forEach(collectRing));
+  }
+
+  fetch("assets/data/ne-50m-land.json")
+    .then(response => response.ok ? response.json() : Promise.reject(new Error("Map data unavailable")))
+    .then(data => {
+      data.features.forEach(feature => collectGeometry(feature.geometry));
+    })
+    .catch(() => {
+      landPoints = [];
+    });
+
+  function resize() {
+    const size = Math.max(1, canvas.clientWidth);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(size * ratio);
+    canvas.height = Math.round(size * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function project(lng, lat, radius, center) {
+    const phi = lat * Math.PI / 180;
+    const theta = (lng + longitude) * Math.PI / 180;
+    const tilt = latitudeTilt * Math.PI / 180;
+    const x = Math.cos(phi) * Math.sin(theta);
+    const rawY = Math.sin(phi);
+    const rawZ = Math.cos(phi) * Math.cos(theta);
+    const y = rawY * Math.cos(tilt) - rawZ * Math.sin(tilt);
+    const z = rawY * Math.sin(tilt) + rawZ * Math.cos(tilt);
+    return { x: center + x * radius, y: center - y * radius, z };
+  }
+
+  function drawGraticule(radius, center) {
+    context.lineWidth = 0.55;
+    context.strokeStyle = "rgba(34, 211, 238, 0.16)";
+    const lines = [];
+    for (let lat = -60; lat <= 60; lat += 30) lines.push(Array.from({ length: 73 }, (_, i) => [-180 + i * 5, lat]));
+    for (let lng = -180; lng < 180; lng += 30) lines.push(Array.from({ length: 37 }, (_, i) => [lng, -90 + i * 5]));
+    lines.forEach(line => {
+      let drawing = false;
+      context.beginPath();
+      line.forEach(([lng, lat]) => {
+        const point = project(lng, lat, radius, center);
+        if (point.z > 0) {
+          if (!drawing) context.moveTo(point.x, point.y);
+          else context.lineTo(point.x, point.y);
+          drawing = true;
+        } else drawing = false;
+      });
+      context.stroke();
+    });
+  }
+
+  function draw(time) {
+    const size = canvas.clientWidth;
+    const center = size / 2;
+    const radius = size * 0.43;
+    context.clearRect(0, 0, size, size);
+
+    const glow = context.createRadialGradient(center * .78, center * .65, 0, center, center, radius * 1.15);
+    glow.addColorStop(0, "rgba(16, 75, 100, 0.55)");
+    glow.addColorStop(.65, "rgba(4, 24, 37, 0.68)");
+    glow.addColorStop(1, "rgba(1, 8, 14, 0.18)");
+    context.beginPath();
+    context.arc(center, center, radius, 0, Math.PI * 2);
+    context.fillStyle = glow;
+    context.fill();
+    context.strokeStyle = "rgba(34, 211, 238, 0.42)";
+    context.lineWidth = 1;
+    context.stroke();
+
+    drawGraticule(radius, center);
+    landPoints.forEach(([lng, lat]) => {
+      const point = project(lng, lat, radius, center);
+      if (point.z <= 0) return;
+      context.beginPath();
+      context.arc(point.x, point.y, .65 + point.z * .8, 0, Math.PI * 2);
+      context.fillStyle = `rgba(94, 234, 212, ${0.26 + point.z * 0.62})`;
+      context.fill();
+    });
+
+    const indonesia = project(118, -2.5, radius, center);
+    if (indonesia.z > 0) {
+      const pulse = reducedMotion ? 5 : 5 + Math.sin(time * .004) * 2;
+      context.beginPath();
+      context.arc(indonesia.x, indonesia.y, pulse, 0, Math.PI * 2);
+      context.strokeStyle = "rgba(34, 211, 238, 0.45)";
+      context.lineWidth = 1;
+      context.stroke();
+      context.beginPath();
+      context.arc(indonesia.x, indonesia.y, 2.2, 0, Math.PI * 2);
+      context.fillStyle = "#5eead4";
+      context.shadowColor = "#22d3ee";
+      context.shadowBlur = 9;
+      context.fill();
+      context.shadowBlur = 0;
+    }
+  }
+
+  function animate(time) {
+    const delta = Math.min(time - lastTime, 40);
+    lastTime = time;
+    if (!dragging && !hovering && !reducedMotion) longitude += delta * .0045;
+    draw(time);
+    animationId = requestAnimationFrame(animate);
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    dragging = true;
+    previousX = event.clientX;
+    previousY = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (!dragging) return;
+    longitude += (event.clientX - previousX) * .35;
+    latitudeTilt = Math.max(-55, Math.min(55, latitudeTilt - (event.clientY - previousY) * .25));
+    previousX = event.clientX;
+    previousY = event.clientY;
+  });
+  canvas.addEventListener("pointerup", event => {
+    dragging = false;
+    canvas.releasePointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointerenter", () => { hovering = true; });
+  canvas.addEventListener("pointerleave", () => { hovering = false; dragging = false; });
+
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+  animationId = requestAnimationFrame(animate);
+  window.addEventListener("pagehide", () => cancelAnimationFrame(animationId), { once: true });
+}
+
+initDataGlobe();
