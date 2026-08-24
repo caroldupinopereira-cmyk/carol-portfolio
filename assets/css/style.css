@@ -104,6 +104,23 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .hero-shape { position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; }
 .hero-shape-one { width: 480px; height: 480px; right: -170px; top: -160px; background: radial-gradient(circle at 35% 65%, rgba(34,211,238,.1), rgba(37,99,235,.06) 55%, transparent 56%); }
 .hero-shape-two { width: 260px; height: 260px; left: -130px; bottom: -80px; border: 55px solid rgba(34,211,238,.04); }
+.light-particles { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.light-particles span { position: absolute; left: var(--particle-x); top: var(--particle-y); width: var(--particle-size, 3px); height: var(--particle-size, 3px); border-radius: 50%; background: var(--particle-color, var(--cyan)); box-shadow: 0 0 6px var(--particle-color, var(--cyan)), 0 0 16px color-mix(in srgb, var(--particle-color, var(--cyan)) 55%, transparent); opacity: 0; animation: particle-signal var(--particle-speed, 6s) ease-in-out infinite; animation-delay: var(--particle-delay, 0s); }
+.light-particles span:nth-child(1) { --particle-x: 48%; --particle-y: 28%; --particle-size: 3px; --particle-speed: 7s; --particle-delay: -2s; }
+.light-particles span:nth-child(2) { --particle-x: 56%; --particle-y: 62%; --particle-size: 2px; --particle-color: var(--mint); --particle-speed: 5.5s; --particle-delay: -4s; }
+.light-particles span:nth-child(3) { --particle-x: 64%; --particle-y: 18%; --particle-size: 4px; --particle-speed: 8s; --particle-delay: -1s; }
+.light-particles span:nth-child(4) { --particle-x: 70%; --particle-y: 76%; --particle-size: 3px; --particle-color: #60a5fa; --particle-speed: 6.5s; --particle-delay: -5s; }
+.light-particles span:nth-child(5) { --particle-x: 76%; --particle-y: 36%; --particle-size: 2px; --particle-speed: 5s; --particle-delay: -3s; }
+.light-particles span:nth-child(6) { --particle-x: 82%; --particle-y: 68%; --particle-size: 4px; --particle-color: var(--mint); --particle-speed: 7.5s; --particle-delay: -6s; }
+.light-particles span:nth-child(7) { --particle-x: 88%; --particle-y: 22%; --particle-size: 2px; --particle-speed: 5.8s; --particle-delay: -2.8s; }
+.light-particles span:nth-child(8) { --particle-x: 93%; --particle-y: 54%; --particle-size: 3px; --particle-color: #60a5fa; --particle-speed: 8.5s; --particle-delay: -7s; }
+.light-particles span:nth-child(9) { --particle-x: 97%; --particle-y: 82%; --particle-size: 3px; --particle-speed: 6s; --particle-delay: -1.5s; }
+.light-particles span:nth-child(10) { --particle-x: 59%; --particle-y: 86%; --particle-size: 2px; --particle-color: var(--mint); --particle-speed: 7.8s; --particle-delay: -4.7s; }
+.light-particles span:nth-child(11) { --particle-x: 73%; --particle-y: 50%; --particle-size: 5px; --particle-speed: 9s; --particle-delay: -3.4s; }
+.light-particles span:nth-child(12) { --particle-x: 86%; --particle-y: 90%; --particle-size: 2px; --particle-speed: 5.2s; --particle-delay: -2.2s; }
+.light-particles span:nth-child(13) { --particle-x: 51%; --particle-y: 72%; --particle-size: 3px; --particle-color: #60a5fa; --particle-speed: 6.8s; --particle-delay: -5.6s; }
+.light-particles span:nth-child(14) { --particle-x: 91%; --particle-y: 39%; --particle-size: 4px; --particle-color: var(--mint); --particle-speed: 8.2s; --particle-delay: -6.7s; }
+@keyframes particle-signal { 0%, 100% { opacity: 0; transform: translate3d(-8px, 12px, 0) scale(.55); } 22% { opacity: .8; } 48% { opacity: 1; transform: translate3d(5px, -5px, 0) scale(1.2); } 76% { opacity: .48; } 90% { transform: translate3d(13px, -22px, 0) scale(.7); } }
 
 .section { padding: 120px 0; }
 .section-heading { display: grid; grid-template-columns: 72px 1fr; margin-bottom: 68px; }
@@ -237,4 +254,5 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .light-particles { display: none; }
 }
