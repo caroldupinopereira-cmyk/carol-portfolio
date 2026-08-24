@@ -312,12 +312,12 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .contact-hub { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 25px; max-width: 560px; margin-inline: 0; padding-top: 7px; }
 .hub-header, .hub-footer { display: none; }
 .hub-header span:first-child { color: #b7fbf1; }
-.contact-channel { position: relative; display: grid; flex: 0 0 36px; place-items: center; width: 36px; height: 42px; min-width: 0; min-height: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-decoration: none; transition: transform .25s; }
+.contact-channel { position: relative; display: grid; flex: 0 0 50px; place-items: center; width: 50px; height: 56px; min-width: 0; min-height: 0; padding: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-decoration: none; transition: transform .25s; }
 .contact-channel::before { display: none; }
 .contact-channel:hover { background: transparent; box-shadow: none; transform: translateY(-4px); }
 .contact-channel:hover::before { transform: scaleY(1); }
 .channel-icon { display: grid; place-items: center; width: 100%; height: 100%; border: 0; border-radius: 50%; color: #b7fbf1; background: transparent; }
-.channel-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; transition: color .25s, filter .25s, transform .25s; }
+.channel-icon svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; transition: color .25s, filter .25s, transform .25s; }
 .contact-channel.is-whatsapp .channel-icon { color: #169b53; border-color: rgba(22,155,83,.22); background: rgba(37,211,102,.07); }
 .contact-channel.is-kaggle .channel-icon { color: #20aee5; border-color: rgba(32,174,229,.22); background: rgba(32,174,229,.045); }
 .contact-channel.is-knime .channel-icon { color: #8c7b00; border-color: rgba(247,221,52,.55); background: rgba(247,221,52,.13); }
@@ -325,10 +325,18 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .contact-channel.is-instagram .channel-icon { color: #c13584; border-color: rgba(193,53,132,.2); background: rgba(193,53,132,.04); }
 .contact-channel.is-facebook .channel-icon { color: #1877f2; border-color: rgba(24,119,242,.2); background: rgba(24,119,242,.04); }
 .contact-hub .contact-channel .channel-icon { border: 0; background: transparent; color: rgba(255,255,255,.9); }
-.contact-hub .contact-channel.is-knime .channel-icon { color: #ffdc00; }
-.channel-icon .knime-logo { stroke-width: 1.25; }
+.contact-channel:not(.is-email) .channel-icon svg { display: none; }
+.contact-channel:not(.is-email) .channel-icon::before { content: ""; width: 39px; height: 39px; background: var(--brand-icon, rgba(255,255,255,.92)); -webkit-mask: var(--brand-mask) center / contain no-repeat; mask: var(--brand-mask) center / contain no-repeat; transition: transform .25s, filter .25s; }
+.contact-channel.is-whatsapp { --brand-icon: #25d366; --brand-mask: url("../icons/whatsapp.svg"); }
+.contact-channel[href*="github.com"] { --brand-mask: url("../icons/github.svg"); }
+.contact-channel[href*="rpubs.com"] { --brand-icon: #9ed7ff; --brand-mask: url("../icons/rproject.svg"); }
+.contact-channel.is-kaggle { --brand-icon: #20beff; --brand-mask: url("../icons/kaggle.svg"); }
+.contact-channel.is-knime { --brand-icon: #ffdc00; --brand-mask: url("../icons/knime.svg"); }
+.contact-channel.is-linkedin { --brand-icon: #78baf2; --brand-mask: url("../icons/linkedin.svg"); }
+.contact-channel.is-instagram { --brand-icon: linear-gradient(35deg, #ffd36b, #f04b75 45%, #b73ee6); --brand-mask: url("../icons/instagram.svg"); }
+.contact-channel.is-facebook { --brand-icon: #78b4ff; --brand-mask: url("../icons/facebook.svg"); }
 .contact-hub .contact-channel:hover .channel-icon { color: #b7fbf1; }
-.contact-hub .contact-channel:hover .channel-icon svg { filter: drop-shadow(0 0 7px rgba(183,251,241,.42)); transform: scale(1.08); }
+.contact-hub .contact-channel:hover .channel-icon svg, .contact-hub .contact-channel:hover .channel-icon::before { filter: drop-shadow(0 0 7px rgba(183,251,241,.42)); transform: scale(1.08); }
 .channel-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .channel-copy small { color: rgba(234,253,255,.82); font-family: Consolas, "Courier New", monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .channel-copy strong { color: white; font-size: 13px; font-weight: 500; }
@@ -413,7 +421,7 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
   .contact-grid { grid-template-columns: 1fr; gap: 45px; }
   .contact h2 { font-size: 57px; }
   .contact-hub { max-width: 390px; gap: 21px; justify-content: flex-start; margin-inline: 0; }
-  .contact-channel, .contact-channel.is-email, .contact-channel.is-whatsapp { flex-basis: 34px; width: 34px; height: 40px; min-height: 0; padding: 0; }
+  .contact-channel, .contact-channel.is-email, .contact-channel.is-whatsapp { flex-basis: 46px; width: 46px; height: 52px; min-height: 0; padding: 0; }
   .footer-inner { grid-template-columns: 1fr auto; row-gap: 8px; }
   .footer-inner p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; text-align: left; }
 }
