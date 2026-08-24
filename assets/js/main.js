@@ -303,3 +303,21 @@ function initDataGlobe() {
 }
 
 initDataGlobe();
+
+function initProfileCard() {
+  const card = document.querySelector("[data-profile-card]");
+  if (!card || !window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  card.addEventListener("pointermove", event => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    card.style.setProperty("--card-rx", `${y * -3.5}deg`);
+    card.style.setProperty("--card-ry", `${x * 4.5}deg`);
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--card-rx", "0deg");
+    card.style.setProperty("--card-ry", "0deg");
+  });
+}
+
+initProfileCard();
