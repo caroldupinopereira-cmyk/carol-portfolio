@@ -298,18 +298,18 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .certificate-copy h3 { min-height: 58px; margin-bottom: 18px; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
 .certificate-copy a { color: var(--blue-dark); font-size: 13px; font-weight: 600; text-decoration: none; }
 
-.contact { position: relative; padding: 110px 0; background: linear-gradient(135deg, #f8fbfc, #eaf7fa 72%, #e4f3f8); color: var(--ink); overflow: hidden; }
-.contact::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(8,145,178,.065) 1px, transparent 1px), linear-gradient(90deg, rgba(8,145,178,.065) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(circle at 75% 50%, black, transparent 68%); }
-.contact::after { content: ""; position: absolute; width: 460px; height: 460px; right: -190px; bottom: -280px; border: 1px solid rgba(8,145,178,.16); border-radius: 50%; box-shadow: 0 0 0 70px rgba(8,145,178,.035), 0 0 0 140px rgba(8,145,178,.022); pointer-events: none; }
+.contact { position: relative; padding: 110px 0; background: linear-gradient(125deg, #174a7a 0%, #176a8a 55%, #0e8d92 115%); color: white; overflow: hidden; }
+.contact::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(circle at 75% 50%, black, transparent 68%); }
+.contact::after { content: ""; position: absolute; width: 460px; height: 460px; right: -190px; bottom: -280px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.018); pointer-events: none; }
 .contact .container { position: relative; z-index: 1; }
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 90px; }
-.eyebrow.light { color: var(--blue-dark); }
+.eyebrow.light { color: rgba(220,252,255,.78); }
 .contact h2 { font-size: clamp(55px, 7vw, 86px); }
-.contact h2 em { color: #0891b2; text-shadow: none; }
-.contact-intro > p:not(.eyebrow) { max-width: 510px; margin: 28px 0; color: var(--ink-soft); font-size: 16px; }
-.contact-availability { display: inline-flex; align-items: center; gap: 10px; color: #245267; font-size: 12px; }
+.contact h2 em { color: #9ff5e8; text-shadow: none; }
+.contact-intro > p:not(.eyebrow) { max-width: 510px; margin: 28px 0; color: rgba(244,253,255,.76); font-size: 16px; }
+.contact-availability { display: inline-flex; align-items: center; gap: 10px; color: rgba(236,255,252,.86); font-size: 12px; }
 .contact-availability i, .hub-footer i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(94,234,212,.08), 0 0 12px rgba(94,234,212,.6); animation: snapshot-pulse 2.2s ease-in-out infinite; }
-.contact-hub { position: relative; padding: 14px; border: 1px solid rgba(8,145,178,.18); border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 30px 80px rgba(11,70,90,.11), inset 0 1px rgba(255,255,255,.8); backdrop-filter: blur(12px); }
+.contact-hub { position: relative; padding: 14px; border: 1px solid rgba(255,255,255,.55); border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 30px 80px rgba(5,42,65,.24), inset 0 1px white; backdrop-filter: blur(12px); }
 .hub-header, .hub-footer { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px 14px; color: rgba(35,76,92,.48); font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
 .hub-header span:first-child { color: #0783a0; }
 .contact-channel { position: relative; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 15px; margin-bottom: 8px; padding: 17px; overflow: hidden; border: 1px solid rgba(8,145,178,.12); border-radius: 12px; background: rgba(247,252,253,.82); text-decoration: none; transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
