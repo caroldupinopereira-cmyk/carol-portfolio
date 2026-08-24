@@ -18,8 +18,8 @@ const translations = {
     "learning.processTitle": "Pengolahan data", "learning.processText": "Sedang belajar menyiapkan, membersihkan, dan membaca data sederhana dengan lebih terstruktur.",
     "learning.visualTitle": "Visualisasi data", "learning.visualText": "Tahap berikutnya untuk mengenal cara menyampaikan informasi melalui grafik sederhana.",
     "learning.aiTitle": "Pengenalan AI", "learning.aiText": "Rencana eksplorasi untuk memahami konsep dasar AI dan kegunaannya dalam dunia data.", "topic.aiBasics": "Konsep dasar AI",
-    "cert.eyebrow": "Catatan perjalanan", "cert.title": "Sertifikat belajar", "cert.intro": "Beberapa kelas yang pernah saya ikuti untuk menambah wawasan di luar perkuliahan.",
-    "cert.dataScience": "Kelas Data Science", "cert.ai": "Kelas Artificial Intelligence", "cert.view": "Lihat sertifikat",
+    "cert.eyebrow": "Catatan perjalanan", "cert.title": "Sertifikat belajar", "cert.intro": "Beberapa kelas, sertifikasi, dan kegiatan yang saya ikuti sebagai bagian dari perjalanan belajar.",
+    "cert.dataScience": "Kelas Data Science", "cert.ai": "Kelas Artificial Intelligence", "cert.cloudFoundations": "OCI Foundations Associate", "cert.agentStudio": "Fusion AI Agent Studio Foundations", "cert.algebra": "International Webinar of Algebra", "cert.aiBusiness": "AI sebagai Penggerak Strategis Transformasi Bisnis", "cert.view": "Lihat sertifikat",
     "contact.eyebrow": "Mari saling mengenal", "contact.title": "Terima kasih sudah<br><em>berkunjung.</em>", "contact.text": "Saya senang berkenalan dengan teman baru dan berbagi cerita tentang perkuliahan maupun proses belajar data.", "contact.email": "Kirim email",
     "footer.note": "Dibuat sambil terus belajar.", "footer.back": "Kembali ke atas"
   },
@@ -42,8 +42,8 @@ const translations = {
     "learning.processTitle": "Data processing", "learning.processText": "Currently learning to prepare, clean, and read simple datasets in a more structured way.",
     "learning.visualTitle": "Data visualization", "learning.visualText": "A next step toward presenting information through simple charts.",
     "learning.aiTitle": "Introduction to AI", "learning.aiText": "A future exploration of basic AI concepts and their uses in the world of data.", "topic.aiBasics": "Basic AI concepts",
-    "cert.eyebrow": "Learning notes", "cert.title": "Learning certificates", "cert.intro": "A few classes I have joined to broaden my knowledge outside college.",
-    "cert.dataScience": "Data Science Class", "cert.ai": "Artificial Intelligence Class", "cert.view": "View certificate",
+    "cert.eyebrow": "Learning notes", "cert.title": "Learning certificates", "cert.intro": "A few classes, certifications, and activities I joined as part of my learning journey.",
+    "cert.dataScience": "Data Science Class", "cert.ai": "Artificial Intelligence Class", "cert.cloudFoundations": "OCI Foundations Associate", "cert.agentStudio": "Fusion AI Agent Studio Foundations", "cert.algebra": "International Webinar of Algebra", "cert.aiBusiness": "AI as a Strategic Driver of Business Transformation", "cert.view": "View certificate",
     "contact.eyebrow": "Let's get acquainted", "contact.title": "Thank you for<br><em>visiting.</em>", "contact.text": "I'm happy to meet new friends and share stories about college and the process of learning data.", "contact.email": "Send an email",
     "footer.note": "Made while continuing to learn.", "footer.back": "Back to top"
   },
@@ -66,8 +66,8 @@ const translations = {
     "learning.processTitle": "Processamento de dados", "learning.processText": "Aprendendo a preparar, limpar e ler conjuntos de dados simples de forma mais estruturada.",
     "learning.visualTitle": "Visualização de dados", "learning.visualText": "Uma próxima etapa para apresentar informações através de gráficos simples.",
     "learning.aiTitle": "Introdução à IA", "learning.aiText": "Uma exploração futura dos conceitos básicos de IA e seus usos no mundo dos dados.", "topic.aiBasics": "Conceitos básicos de IA",
-    "cert.eyebrow": "Registros da jornada", "cert.title": "Certificados de estudo", "cert.intro": "Alguns cursos que fiz para ampliar meus conhecimentos fora da faculdade.",
-    "cert.dataScience": "Curso de Ciência de Dados", "cert.ai": "Curso de Inteligência Artificial", "cert.view": "Ver certificado",
+    "cert.eyebrow": "Registros da jornada", "cert.title": "Certificados de estudo", "cert.intro": "Alguns cursos, certificações e atividades que participei como parte da minha jornada de aprendizado.",
+    "cert.dataScience": "Curso de Ciência de Dados", "cert.ai": "Curso de Inteligência Artificial", "cert.cloudFoundations": "OCI Foundations Associate", "cert.agentStudio": "Fundamentos do Fusion AI Agent Studio", "cert.algebra": "Webinar Internacional de Álgebra", "cert.aiBusiness": "IA como Motor Estratégico da Transformação Empresarial", "cert.view": "Ver certificado",
     "contact.eyebrow": "Vamos nos conhecer", "contact.title": "Obrigada pela<br><em>visita.</em>", "contact.text": "Gosto de conhecer novos amigos e compartilhar histórias sobre a faculdade e o processo de aprender dados.", "contact.email": "Enviar e-mail",
     "footer.note": "Feito enquanto continuo aprendendo.", "footer.back": "Voltar ao topo"
   }
