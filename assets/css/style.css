@@ -309,16 +309,20 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .contact-intro > p:not(.eyebrow) { max-width: 510px; margin: 28px 0; color: rgba(244,253,255,.76); font-size: 16px; }
 .contact-availability { display: inline-flex; align-items: center; gap: 10px; color: rgba(236,255,252,.86); font-size: 12px; }
 .contact-availability i, .hub-footer i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(94,234,212,.08), 0 0 12px rgba(94,234,212,.6); animation: snapshot-pulse 2.2s ease-in-out infinite; }
-.contact-hub { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contact-hub { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .hub-header, .hub-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 3px 7px; color: rgba(235,253,255,.55); font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
 .hub-header span:first-child { color: #b7fbf1; }
-.contact-channel { position: relative; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 15px; min-height: 142px; padding: 21px; overflow: hidden; border: 1px solid rgba(255,255,255,.65); border-radius: 17px; background: rgba(255,255,255,.94); box-shadow: 0 18px 42px rgba(4,47,68,.15); text-decoration: none; transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
+.contact-channel { position: relative; display: grid; grid-template-columns: 48px 1fr auto; grid-column: span 3; align-items: center; gap: 15px; min-height: 142px; padding: 21px; overflow: hidden; border: 1px solid rgba(255,255,255,.65); border-radius: 17px; background: rgba(255,255,255,.94); box-shadow: 0 18px 42px rgba(4,47,68,.15); text-decoration: none; transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
 .contact-channel.is-email { grid-column: 1 / -1; min-height: 112px; }
+.contact-channel.is-linkedin, .contact-channel.is-instagram, .contact-channel.is-facebook { grid-column: span 2; grid-template-columns: 42px 1fr auto; padding: 17px; }
 .contact-channel::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--cyan); transform: scaleY(0); transition: transform .25s; }
 .contact-channel:hover { border-color: rgba(94,234,212,.75); background: white; box-shadow: 0 24px 48px rgba(4,47,68,.22); transform: translateY(-5px); }
 .contact-channel:hover::before { transform: scaleY(1); }
 .channel-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(34,211,238,.25); border-radius: 12px; color: var(--cyan); }
 .channel-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contact-channel.is-linkedin .channel-icon { color: #0a66c2; border-color: rgba(10,102,194,.22); background: rgba(10,102,194,.045); }
+.contact-channel.is-instagram .channel-icon { color: #c13584; border-color: rgba(193,53,132,.2); background: rgba(193,53,132,.04); }
+.contact-channel.is-facebook .channel-icon { color: #1877f2; border-color: rgba(24,119,242,.2); background: rgba(24,119,242,.04); }
 .channel-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .channel-copy small { color: rgba(35,76,92,.48); font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .channel-copy strong { color: var(--ink); font-size: 13px; font-weight: 500; }
@@ -402,7 +406,7 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
   .contact-grid { grid-template-columns: 1fr; gap: 45px; }
   .contact h2 { font-size: 57px; }
   .contact-hub { grid-template-columns: 1fr; }
-  .hub-header, .hub-footer, .contact-channel.is-email { grid-column: auto; }
+  .hub-header, .hub-footer, .contact-channel, .contact-channel.is-email, .contact-channel.is-linkedin, .contact-channel.is-instagram, .contact-channel.is-facebook { grid-column: auto; }
   .contact-channel, .contact-channel.is-email { min-height: 108px; }
   .footer-inner { grid-template-columns: 1fr auto; row-gap: 8px; }
   .footer-inner p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; text-align: left; }
