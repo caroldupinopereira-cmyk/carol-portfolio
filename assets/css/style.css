@@ -348,6 +348,9 @@ h1 em, .contact h2 em { color: var(--blue); font-weight: 500; text-shadow: 0 12p
 .work-card:hover { transform: translateY(-6px); border-color: rgba(8,145,178,.34); background: white; box-shadow: 0 20px 45px rgba(25,82,103,.11); }
 .work-card:hover::before { width: 100%; }
 .work-source { display: flex; align-items: center; justify-content: space-between; margin-bottom: 42px; color: #61808c; font-family: Consolas, "Courier New", monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.work-platform { display: inline-flex; align-items: center; gap: 9px; color: #334f5a; font-weight: 600; }
+.work-platform img { width: 25px; height: 25px; object-fit: contain; }
+.work-platform.is-rpubs img { width: 29px; height: 29px; filter: invert(39%) sepia(93%) saturate(889%) hue-rotate(179deg) brightness(83%) contrast(89%); }
 .work-source i { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(8,145,178,.19); border-radius: 9px; color: #087f99; font-style: normal; }
 .work-card h4 { margin-bottom: 12px; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.13; }
 .work-card > p { color: #647d87; font-size: 12px; line-height: 1.55; }
