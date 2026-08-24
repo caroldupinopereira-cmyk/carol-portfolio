@@ -55,6 +55,7 @@ button { font: inherit; }
 .main-nav a:hover::after, .main-nav a:focus-visible::after { right: 0; }
 .language-switcher { display: flex; padding-left: 22px; border-left: 1px solid var(--line); }
 .language-button { border: 0; background: transparent; padding: 5px 6px; color: #8a8f99; cursor: pointer; font-size: 19px; line-height: 1; opacity: .48; filter: grayscale(.65); transition: opacity .2s, filter .2s, transform .2s; }
+.language-button img { display: block; width: 26px; height: 19px; border-radius: 2px; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.16); }
 .language-button:hover { opacity: .82; filter: grayscale(.15); transform: translateY(-1px); }
 .language-button.is-active { color: var(--blue-dark); opacity: 1; filter: none; transform: scale(1.1); }
 .menu-button { display: none; border: 0; background: none; padding: 8px; }
