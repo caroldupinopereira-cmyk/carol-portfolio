@@ -76,3 +76,19 @@
 @media (min-width: 921px) {
   .gooey-shell { width: min(1680px, calc(100% - 80px)); }
 }
+
+/* Mobile navigation is available before automatic width measurement completes. */
+@media (max-width: 700px) {
+ .gooey-header { padding-top: max(8px, env(safe-area-inset-top)); }
+ .gooey-header .gooey-shell { height: 56px; width: calc(100% - 24px); gap: 8px; animation: none; }
+ .gooey-header .gooey-shell .brand { display: grid; margin-right: auto; }
+ .gooey-header .gooey-shell .brand-mark { display: grid; }
+ .gooey-header .gooey-shell .menu-button { display: block; flex: 0 0 44px; order: 3; }
+ .gooey-header .gooey-shell .language-switcher { margin-left: auto; }
+ .gooey-header .gooey-shell .language-button { min-width: 32px; min-height: 38px; }
+ .gooey-header .gooey-shell .main-nav { position: absolute; top: 64px; left: 0; right: 0; width: auto; height: auto; max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; gap: 5px; padding: 8px; margin: 0; border-radius: 20px; background: rgba(18,20,38,.98); visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; }
+ .gooey-header .gooey-shell .main-nav.is-open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
+ .gooey-header .gooey-shell .main-nav a { min-height: 46px; justify-content: flex-start; border-radius: 14px; }
+ .gooey-header .gooey-shell .main-nav a[aria-current] { background: #f4f4f5; color: #121016 !important; }
+ .gooey-header .gooey-shell .gooey-layer { display: none; }
+}

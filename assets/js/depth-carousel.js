@@ -58,12 +58,16 @@ if (root) {
     status.textContent = `${active + 1} / ${count} — ${cards[active].querySelector('h3').textContent}`;
   }
   function layout() {
-    const scale = Math.min(1, Math.max(.65, (root.clientWidth - 72) / 520));
+    const mobile = window.matchMedia("(max-width: 700px)").matches;
+    const scale = mobile ? 1 : Math.min(1, (root.clientWidth - 72) / 520);
+    const spread = mobile ? Math.min(46, root.clientWidth * .12) : 90;
+    const depth = mobile ? 160 : 220;
+    const tilt = mobile ? 14 : 22;
     cards.forEach((card, index) => {
       let d = wrap(index - position); if (d > count / 2) d -= count;
       const back = Math.max(0, d), shown = Math.abs(d) <= 4.5;
       const opacity = shown ? (d < 0 ? Math.max(0, 1 + d) : 1) : 0;
-      card.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${90 * d}px) translateZ(${-220 * d}px) rotateY(${22 * Math.min(1, back)}deg)`;
+      card.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${spread * d}px) translateZ(${-depth * d}px) rotateY(${tilt * Math.min(1, back)}deg)`;
       card.style.opacity = opacity;
       card.style.filter = `brightness(${Math.max(.15, 1 - back * .2)}) blur(${Math.min(6, back * 1.5)}px)`;
       card.style.zIndex = Math.round(2000 - d * 20);

@@ -821,7 +821,7 @@ function initGooeyNavigation() {
     const labels = [...menu.querySelectorAll(".gooey-label")];
     const width = labels.reduce((sum, label) => sum + label.getBoundingClientRect().width + 32, 0) + (labels.length - 1) * 3 + 10;
     const languageWidth = wrap.querySelector(".language-switcher").getBoundingClientRect().width;
-    const collapse = width + languageWidth + 44 + 40 > wrap.clientWidth;
+    const collapse = window.matchMedia("(max-width: 700px)").matches || width + languageWidth + 44 + 40 > wrap.clientWidth;
     wrap.classList.toggle("is-collapsed", collapse);
     if (!collapse) closeMenu();
   }
