@@ -30,6 +30,8 @@
   <script src="assets/js/main.js" defer></script>
   <script type="module" src="assets/js/lanyard.js"></script>
   <script type="module" src="assets/js/galaxy.js"></script>
+  <script type="module" src="assets/js/depth-carousel.js"></script>
+  <script type="module" src="assets/js/logo-loop.js"></script>
 </head>
 <body>
   <svg class="gooey-filter-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="nav-goo" x="-50%" y="-200%" width="200%" height="500%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs></svg>
@@ -151,14 +153,14 @@
         </div>
         <p class="section-intro reveal" data-text="learning.intro">Delapan mata kuliah yang menjadi bagian dari perjalanan belajar saya saat ini.</p>
         <ol class="course-list">
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">01</span><h3 data-text="course.programming">Pemrograman Sains Data II</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">02</span><h3 data-text="course.operations">Riset Operasi</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">03</span><h3 data-text="course.probability">Probabilitas dan Statistika</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">04</span><h3 data-text="course.computational">Sains Komputasi</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">05</span><h3 data-text="course.structures">Struktur Data</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">06</span><h3 data-text="course.spatial">Analisis Data Spasial</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">07</span><h3 data-text="course.industry">Sains Data Industri</h3><span class="course-mark" aria-hidden="true">✦</span></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">08</span><h3 data-text="course.timeseries">Analisis Runtun Waktu</h3><span class="course-mark" aria-hidden="true">✦</span></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">01</span><span class="course-icon" aria-hidden="true">&lt;/&gt;</span><div class="course-content"><h3 data-text="course.programming">Pemrograman Sains Data II</h3><p data-text="course.programmingDesc">Pemrograman untuk mengolah data dan menyusun langkah analisis.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">02</span><span class="course-icon" aria-hidden="true">↗</span><div class="course-content"><h3 data-text="course.operations">Riset Operasi</h3><p data-text="course.operationsDesc">Pendekatan matematis untuk optimasi dan pengambilan keputusan.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">03</span><span class="course-icon" aria-hidden="true">σ</span><div class="course-content"><h3 data-text="course.probability">Probabilitas dan Statistika</h3><p data-text="course.probabilityDesc">Peluang, ketidakpastian, dan cara menarik kesimpulan dari data.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">04</span><span class="course-icon" aria-hidden="true">ƒ</span><div class="course-content"><h3 data-text="course.computational">Sains Komputasi</h3><p data-text="course.computationalDesc">Metode komputasi untuk menyelesaikan persoalan matematis.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">05</span><span class="course-icon" aria-hidden="true">[ ]</span><div class="course-content"><h3 data-text="course.structures">Struktur Data</h3><p data-text="course.structuresDesc">Cara menyimpan dan mengorganisasi data dalam program.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">06</span><span class="course-icon" aria-hidden="true">⌖</span><div class="course-content"><h3 data-text="course.spatial">Analisis Data Spasial</h3><p data-text="course.spatialDesc">Pengolahan dan analisis data yang memiliki informasi lokasi.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">07</span><span class="course-icon" aria-hidden="true">▥</span><div class="course-content"><h3 data-text="course.industry">Sains Data Industri</h3><p data-text="course.industryDesc">Penerapan pendekatan sains data dalam konteks industri.</p></div></li>
+          <li class="course-item reveal"><span class="course-number" aria-hidden="true">08</span><span class="course-icon" aria-hidden="true">∿</span><div class="course-content"><h3 data-text="course.timeseries">Analisis Runtun Waktu</h3><p data-text="course.timeseriesDesc">Pola, tren, dan perubahan data dari waktu ke waktu.</p></div></li>
         </ol>
       </div>
     </section>
@@ -199,11 +201,14 @@
             <p class="project-type" data-text="project.type">Eksplorasi analitik data</p>
             <h3>Intellecta</h3>
             <p data-text="project.description">Eksplorasi platform analitik untuk mempelajari alur dari dataset mentah menuju informasi yang lebih terstruktur.</p>
+            <details class="project-process">
+              <summary><span data-text="project.process">Lihat proses pengembangan</span><span class="process-plus" aria-hidden="true">+</span></summary>
             <dl class="project-details">
               <div><dt data-text="project.goalLabel">Tujuan</dt><dd data-text="project.goal">Memahami tahap awal eksplorasi dataset sebelum analisis lebih lanjut.</dd></div>
               <div><dt data-text="project.builtLabel">Yang sudah dibuat</dt><dd data-text="project.built">Antarmuka upload dan pratinjau, serta modul Python untuk membaca dataset dan mendeteksi tipe kolom.</dd></div>
               <div><dt data-text="project.nextLabel">Langkah berikutnya</dt><dd data-text="project.next">Menghubungkan backend upload dengan antarmuka dan menampilkan sampel data.</dd></div>
             </dl>
+            </details>
             <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span></div>
             <p class="project-note"><span aria-hidden="true">//</span><span data-text="project.note">Prototipe antarmuka dan modul analisis Python tersedia. Upload memerlukan backend lokal yang belum terintegrasi; statistik, visualisasi, dan insights masih direncanakan.</span></p>
             <a class="button project-button" href="projects/intellecta/index.html" target="_blank" rel="noopener"><span data-text="project.open">Buka prototipe</span><span aria-hidden="true">↗</span></a>

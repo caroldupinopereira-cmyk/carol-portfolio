@@ -330,6 +330,56 @@ const courseworkCopy = {
 };
 Object.entries(courseworkCopy).forEach(([language, values]) => Object.assign(translations[language], values));
 
+// Brief subject overviews; these do not assert grades or mastery.
+const courseDescriptions = {
+  "id": {
+    "course.programmingDesc": "Pemrograman untuk mengolah data dan menyusun langkah analisis.",
+    "course.operationsDesc": "Pendekatan matematis untuk optimasi dan pengambilan keputusan.",
+    "course.probabilityDesc": "Peluang, ketidakpastian, dan cara menarik kesimpulan dari data.",
+    "course.computationalDesc": "Metode komputasi untuk menyelesaikan persoalan matematis.",
+    "course.structuresDesc": "Cara menyimpan dan mengorganisasi data dalam program.",
+    "course.spatialDesc": "Pengolahan dan analisis data yang memiliki informasi lokasi.",
+    "course.industryDesc": "Penerapan pendekatan sains data dalam konteks industri.",
+    "course.timeseriesDesc": "Pola, tren, dan perubahan data dari waktu ke waktu."
+  },
+  "en": {
+    "course.programmingDesc": "Programming for data processing and analytical workflows.",
+    "course.operationsDesc": "Mathematical approaches to optimization and decision-making.",
+    "course.probabilityDesc": "Probability, uncertainty, and drawing conclusions from data.",
+    "course.computationalDesc": "Computational methods for solving mathematical problems.",
+    "course.structuresDesc": "Ways to store and organize data in programs.",
+    "course.spatialDesc": "Processing and analyzing data with location information.",
+    "course.industryDesc": "Applications of data science in an industrial context.",
+    "course.timeseriesDesc": "Patterns, trends, and changes in data over time."
+  },
+  "pt": {
+    "course.programmingDesc": "Programação para processar dados e organizar análises.",
+    "course.operationsDesc": "Abordagens matemáticas para otimização e tomada de decisões.",
+    "course.probabilityDesc": "Probabilidade, incerteza e conclusões a partir de dados.",
+    "course.computationalDesc": "Métodos computacionais para resolver problemas matemáticos.",
+    "course.structuresDesc": "Formas de armazenar e organizar dados em programas.",
+    "course.spatialDesc": "Processamento e análise de dados com informação de localização.",
+    "course.industryDesc": "Aplicações da ciência de dados no contexto industrial.",
+    "course.timeseriesDesc": "Padrões, tendências e mudanças nos dados ao longo do tempo."
+  },
+  "tet": {
+    "course.programmingDesc": "Programasaun atu prosesu dadus no organiza análize.",
+    "course.operationsDesc": "Abordajen matemátika ba otimizasaun no tomada desizaun.",
+    "course.probabilityDesc": "Probabilidade, incerteza no konkluzaun husi dadus.",
+    "course.computationalDesc": "Métodu komputasionál atu rezolve problema matemátika.",
+    "course.structuresDesc": "Oinsá rai no organiza dadus iha programa.",
+    "course.spatialDesc": "Prosesamentu no análize dadus ho informasaun lokalizasaun.",
+    "course.industryDesc": "Aplikasaun siénsia dadus iha kontestu indústria.",
+    "course.timeseriesDesc": "Padraun, tendénsia no mudansa dadus tuir tempu."
+  }
+};
+Object.entries(courseDescriptions).forEach(([language, values]) => Object.assign(translations[language], values));
+
+Object.entries({
+  id: "Lihat proses pengembangan", en: "View the development process",
+  pt: "Ver o processo de desenvolvimento", tet: "Haree prosesu dezenvolvimentu"
+}).forEach(([language, label]) => { translations[language]["project.process"] = label; });
+
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const menu = document.querySelector("[data-menu]");
@@ -402,19 +452,76 @@ document.querySelectorAll("[data-language]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reduceMotion) {
-  document.querySelectorAll(".reveal").forEach(element => element.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
+initAnimatedContent();
+
+function initAnimatedContent() {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const running = new Set();
+  const pending = new Map();
+  const canAnimate = typeof Element.prototype.animate === 'function';
+  const elements = [...document.querySelectorAll('.reveal')];
+  function targetsFor(element) {
+    if (element.matches('.hero-copy')) return [...element.children].filter(child => child.tagName !== 'H1');
+    if (element.matches('.about-story')) return [...element.querySelectorAll(':scope > .about-lead, :scope > .about-copy > p, :scope > .about-next')];
+    if (element.matches('.about-process')) return [...element.querySelectorAll('.about-method-label, .about-steps > li')];
+    if (element.matches('.section-heading, .work-library-heading, .contact-intro')) return [...element.children];
+    return [element];
+  }
+  function show(element) {
+    const targets = pending.get(element);
+    if (!targets) return;
+    pending.delete(element);
+    observer?.unobserve(element);
+    targets.forEach(target => target.classList.remove('ac-pending'));
+    if (motion.matches || !canAnimate) return;
+    const siblings = [...element.parentElement.children].filter(child => child.classList.contains('reveal'));
+    const groupDelay = element.matches('.course-item, .work-card') ? Math.max(0, siblings.indexOf(element)) * 80 : 0;
+    const animations = targets.map((target, index) => {
+      // Individual translate keeps hover transforms and 3D component transforms independent.
+      const animation = target.animate([
+        { opacity: 0, translate: '0 100px' },
+        { opacity: 1, translate: '0 0' }
+      ], { duration: 800, delay: groupDelay + index * 80, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'both' });
+      running.add(animation);
+      animation.finished.then(() => {
+        running.delete(animation); animation.cancel();
+      }).catch(() => {});
+      return animation;
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    Promise.all(animations.map(animation => animation.finished)).then(() => {
+      element.dispatchEvent(new CustomEvent('animatedcontent:complete'));
+    }).catch(() => {});
+  }
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) show(entry.target); });
+  }, { threshold: .1 }) : null;
+  elements.forEach(element => {
+    element.classList.add('is-visible');
+    if (element.matches('.certificate-card')) return;
+    const targets = targetsFor(element);
+    pending.set(element, targets);
+    if (!motion.matches && canAnimate && observer) {
+      targets.forEach(target => target.classList.add('ac-pending'));
+      observer.observe(element);
+    } else show(element);
+  });
+  document.addEventListener('focusin', event => {
+    for (const [element] of pending) {
+      if (element.contains(event.target)) show(element);
+    }
+    if (event.target.closest('.course-item, .work-card, .contact-hub')) {
+      running.forEach(animation => { if (animation.effect?.target?.contains(event.target)) animation.finish(); });
+    }
+  });
+  motion.addEventListener('change', event => {
+    if (!event.matches) return;
+    for (const element of [...pending.keys()]) show(element);
+    running.forEach(animation => animation.cancel()); running.clear();
+    observer?.disconnect();
+  });
+  window.addEventListener('pagehide', () => {
+    running.forEach(animation => animation.cancel()); running.clear();
+  });
 }
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
