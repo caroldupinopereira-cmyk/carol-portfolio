@@ -105,6 +105,231 @@ const translations = {
   }
 };
 
+// Project scope and learning narrative, shared across all supported languages.
+const contentUpdates = {
+  "id": {
+    "project.title": "Proyek pilihan",
+    "project.description": "Eksplorasi platform analitik untuk mempelajari alur dari dataset mentah menuju informasi yang lebih terstruktur.",
+    "project.note": "Prototipe antarmuka dan modul analisis Python tersedia. Upload memerlukan backend lokal yang belum terintegrasi; statistik, visualisasi, dan insights masih direncanakan.",
+    "project.goalLabel": "Tujuan",
+    "project.goal": "Memahami tahap awal eksplorasi dataset sebelum analisis lebih lanjut.",
+    "project.builtLabel": "Yang sudah dibuat",
+    "project.built": "Antarmuka upload dan pratinjau, serta modul Python untuk membaca dataset dan mendeteksi tipe kolom.",
+    "project.nextLabel": "Langkah berikutnya",
+    "project.next": "Menghubungkan backend upload dengan antarmuka dan menampilkan sampel data.",
+    "about.p3": "Di sini saya membagikan eksperimen, tugas perkuliahan, dan catatan belajar yang membentuk perjalanan saya di bidang Sains Data."
+  },
+  "en": {
+    "project.title": "Selected projects",
+    "project.description": "An analytics platform exploration to learn the workflow from raw datasets to more structured information.",
+    "project.note": "The interface prototype and Python analysis module are available. Uploads require a local backend that is not yet integrated; statistics, visualization, and insights are planned.",
+    "project.goalLabel": "Goal",
+    "project.goal": "Understand the first steps of dataset exploration before further analysis.",
+    "project.builtLabel": "Built so far",
+    "project.built": "Upload and preview interfaces, plus a Python module for reading datasets and detecting column types.",
+    "project.nextLabel": "Next step",
+    "project.next": "Connect the upload backend to the interface and display sample data.",
+    "about.p3": "Here I share experiments, coursework, and learning notes that shape my journey in Data Science."
+  },
+  "pt": {
+    "project.title": "Projetos em destaque",
+    "project.description": "Exploração de uma plataforma analítica para aprender o fluxo de datasets brutos até informações mais estruturadas.",
+    "project.note": "O protótipo da interface e o módulo Python estão disponíveis. O upload exige um backend local ainda não integrado; estatísticas, visualizações e insights estão planejados.",
+    "project.goalLabel": "Objetivo",
+    "project.goal": "Compreender os primeiros passos da exploração de datasets antes de análises adicionais.",
+    "project.builtLabel": "Já desenvolvido",
+    "project.built": "Interfaces de upload e pré-visualização e um módulo Python para ler datasets e detectar tipos de colunas.",
+    "project.nextLabel": "Próximo passo",
+    "project.next": "Conectar o backend de upload à interface e apresentar uma amostra dos dados.",
+    "about.p3": "Aqui compartilho experimentos, trabalhos acadêmicos e notas que fazem parte da minha jornada em Ciência de Dados."
+  },
+  "tet": {
+    "project.title": "Projetu selesionadu",
+    "project.description": "Esplorasaun plataforma analítika atu aprende prosesu husi dataset brutu ba informasaun estruturada.",
+    "project.note": "Protótipu interface no módulu análize Python disponivel. Upload presiza backend lokál ne’ebé seidauk integra; estatístika, vizualizasaun no insights sei dezenvolve depois.",
+    "project.goalLabel": "Objetivu",
+    "project.goal": "Komprende etapa inisiál esplorasaun dataset antes análize liután.",
+    "project.builtLabel": "Ne’ebé halo ona",
+    "project.built": "Interface upload no pré-vizualizasaun, no módulu Python atu lee dataset no deteta tipu koluna.",
+    "project.nextLabel": "Etapa tuirmai",
+    "project.next": "Liga backend upload ho interface no hatudu amostra dadus.",
+    "about.p3": "Iha ne’e hau fahe esperimentu, tarefa universitária no nota aprendizajen iha hau nia jornada Siénsia Dadus."
+  }
+};
+Object.entries(contentUpdates).forEach(([language, values]) => Object.assign(translations[language], values));
+
+Object.entries({ id: "Beranda", en: "Home", pt: "Início", tet: "Uma" }).forEach(([language, label]) => {
+  translations[language]["nav.home"] = label;
+});
+
+const heroCopy = {
+  "id": {
+    "hero.title": "Membaca data. <em>Menemukan kemungkinan.</em>",
+    "hero.intro": "Mahasiswa Sains Data di ITSB yang mengeksplorasi pola, membangun eksperimen, dan mengubah proses belajar menjadi karya.",
+    "hero.button": "Jelajahi proyek saya",
+    "hero.link": "Kenali saya lebih dekat",
+    "hero.eyebrow": "Data, kode, dan rasa ingin tahu"
+  },
+  "en": {
+    "hero.title": "Reading data. <em>Discovering possibilities.</em>",
+    "hero.intro": "A Data Science student at ITSB exploring patterns, building experiments, and turning learning into projects.",
+    "hero.button": "Explore my projects",
+    "hero.link": "Get to know me",
+    "hero.eyebrow": "Data, code, and curiosity"
+  },
+  "pt": {
+    "hero.title": "Ler dados. <em>Descobrir possibilidades.</em>",
+    "hero.intro": "Estudante de Ciência de Dados no ITSB, explorando padrões, criando experimentos e transformando aprendizado em projetos.",
+    "hero.button": "Explore meus projetos",
+    "hero.link": "Conheça minha história",
+    "hero.eyebrow": "Dados, código e curiosidade"
+  },
+  "tet": {
+    "hero.title": "Lee dadus. <em>Hetan posibilidade.</em>",
+    "hero.intro": "Estudante Siénsia Dadus iha ITSB ne’ebé esplora padraun, halo esperimentu no transforma aprendizajen ba projetu.",
+    "hero.button": "Esplora hau nia projetu",
+    "hero.link": "Koñese hau liután",
+    "hero.eyebrow": "Dadus, kódigu no kuriozidade"
+  }
+};
+Object.entries(heroCopy).forEach(([language, values]) => Object.assign(translations[language], values));
+
+const aboutCopy = {
+  "id": {
+    "about.eyebrow": "Sedikit tentang perjalanan saya",
+    "about.lead": "Di balik setiap proyek, ada hal baru yang saya pelajari.",
+    "about.p1": "Saya berasal dari Timor-Leste dan sedang menempuh studi Sains Data di Institut Teknologi Sains Bandung.",
+    "about.p2": "Saya belajar memahami data lewat kode, statistika, dan eksperimen sederhana. Hal yang menarik bagi saya adalah proses menemukan pola, menguji dugaan, lalu mencari tahu mengapa hasilnya bisa berbeda dari yang saya bayangkan.",
+    "about.p3": "Di sini saya menyimpan tugas kuliah dan proyek pribadi sebagai catatan perkembangan. Masih banyak yang ingin saya pelajari, dan setiap percobaan memberi saya titik awal untuk melangkah lagi.",
+    "about.method": "Dari ide ke pemahaman",
+    "about.ask": "Bertanya",
+    "about.askText": "Tentukan pertanyaan yang ingin dijawab.",
+    "about.try": "Mencoba",
+    "about.tryText": "Jelajahi data dan uji lewat kode.",
+    "about.reflect": "Memperbaiki",
+    "about.reflectText": "Baca hasilnya dan perbaiki pendekatannya.",
+    "about.next": "Lihat perjalanan belajar",
+    "profile.label": "FOKUS & LATAR BELAKANG",
+    "profile.focusTitle": "Yang sedang saya tekuni",
+    "profile.focusNote": "Membangun fondasi, satu proyek pada satu waktu."
+  },
+  "en": {
+    "about.eyebrow": "A little about my journey",
+    "about.lead": "Behind every project is something new I have learned.",
+    "about.p1": "I come from Timor-Leste and am studying Data Science at Institut Teknologi Sains Bandung.",
+    "about.p2": "I learn to understand data through code, statistics, and small experiments. I am drawn to finding patterns, testing ideas, and working out why results can differ from what I expected.",
+    "about.p3": "Here I keep coursework and personal projects as a record of progress. There is still plenty to learn, and each experiment gives me a starting point for the next step.",
+    "about.method": "From ideas to understanding",
+    "about.ask": "Ask",
+    "about.askText": "Define the question to answer.",
+    "about.try": "Experiment",
+    "about.tryText": "Explore the data and test with code.",
+    "about.reflect": "Improve",
+    "about.reflectText": "Read the results and refine the approach.",
+    "about.next": "Explore my learning journey",
+    "profile.label": "FOCUS & BACKGROUND",
+    "profile.focusTitle": "What I am exploring",
+    "profile.focusNote": "Building foundations, one project at a time."
+  },
+  "pt": {
+    "about.eyebrow": "Um pouco da minha jornada",
+    "about.lead": "Por trás de cada projeto, há algo novo que aprendi.",
+    "about.p1": "Sou de Timor-Leste e estudo Ciência de Dados no Institut Teknologi Sains Bandung.",
+    "about.p2": "Aprendo a compreender dados com código, estatística e pequenos experimentos. Gosto de encontrar padrões, testar ideias e entender por que os resultados podem ser diferentes do esperado.",
+    "about.p3": "Aqui guardo trabalhos acadêmicos e projetos pessoais como registro do meu progresso. Ainda tenho muito a aprender, e cada experimento oferece um ponto de partida para o próximo passo.",
+    "about.method": "Das ideias à compreensão",
+    "about.ask": "Perguntar",
+    "about.askText": "Definir a pergunta a responder.",
+    "about.try": "Experimentar",
+    "about.tryText": "Explorar os dados e testar com código.",
+    "about.reflect": "Melhorar",
+    "about.reflectText": "Ler os resultados e melhorar a abordagem.",
+    "about.next": "Explore minha jornada de aprendizado",
+    "profile.label": "FOCO E ORIGEM",
+    "profile.focusTitle": "O que estou explorando",
+    "profile.focusNote": "Construindo bases, um projeto de cada vez."
+  },
+  "tet": {
+    "about.eyebrow": "Uitoan kona-ba hau nia jornada",
+    "about.lead": "Iha projetu ida-idak, hau aprende buat foun.",
+    "about.p1": "Hau mai husi Timor-Leste no estuda Siénsia Dadus iha Institut Teknologi Sains Bandung.",
+    "about.p2": "Hau aprende komprende dadus liuhusi kódigu, estatístika no esperimentu simples. Hau gosta buka padraun, testa ideia no komprende tanbasá rezultadu bele diferente husi buat ne’ebé hau espera.",
+    "about.p3": "Iha ne’e hau rai tarefa universitária no projetu pesoál hanesan rejistu progresu. Iha buat barak atu aprende, no esperimentu ida-idak sai pontu hahú ba etapa tuirmai.",
+    "about.method": "Husi ideia ba komprensaun",
+    "about.ask": "Husu",
+    "about.askText": "Define pergunta ne’ebé hakarak hatán.",
+    "about.try": "Koko",
+    "about.tryText": "Esplora dadus no testa ho kódigu.",
+    "about.reflect": "Hadi’a",
+    "about.reflectText": "Lee rezultadu no hadi’a abordajen.",
+    "about.next": "Haree hau nia jornada aprendizajen",
+    "profile.label": "FOKU NO ORIJEN",
+    "profile.focusTitle": "Buat ne’ebé hau esplora",
+    "profile.focusNote": "Dezenvolve baze, projetu ida-idak."
+  }
+};
+Object.entries(aboutCopy).forEach(([language, values]) => Object.assign(translations[language], values));
+
+const courseworkCopy = {
+  "id": {
+    "learning.eyebrow": "Di ruang kuliah",
+    "learning.title": "Yang sedang saya pelajari",
+    "learning.intro": "Delapan mata kuliah yang menjadi bagian dari perjalanan belajar saya saat ini.",
+    "nav.learning": "Mata Kuliah",
+    "course.programming": "Pemrograman Sains Data II",
+    "course.operations": "Riset Operasi",
+    "course.probability": "Probabilitas dan Statistika",
+    "course.computational": "Sains Komputasi",
+    "course.structures": "Struktur Data",
+    "course.spatial": "Analisis Data Spasial",
+    "course.industry": "Sains Data Industri",
+    "course.timeseries": "Analisis Runtun Waktu"
+  },
+  "en": {
+    "learning.eyebrow": "In the classroom",
+    "learning.title": "What I am studying",
+    "learning.intro": "Eight courses that are part of my current learning journey.",
+    "nav.learning": "Coursework",
+    "course.programming": "Data Science Programming II",
+    "course.operations": "Operations Research",
+    "course.probability": "Probability and Statistics",
+    "course.computational": "Computational Science",
+    "course.structures": "Data Structures",
+    "course.spatial": "Spatial Data Analysis",
+    "course.industry": "Industrial Data Science",
+    "course.timeseries": "Time Series Analysis"
+  },
+  "pt": {
+    "learning.eyebrow": "Na sala de aula",
+    "learning.title": "O que estou estudando",
+    "learning.intro": "Oito disciplinas que fazem parte da minha jornada de aprendizado atual.",
+    "nav.learning": "Disciplinas",
+    "course.programming": "Programação para Ciência de Dados II",
+    "course.operations": "Pesquisa Operacional",
+    "course.probability": "Probabilidade e Estatística",
+    "course.computational": "Ciência Computacional",
+    "course.structures": "Estruturas de Dados",
+    "course.spatial": "Análise de Dados Espaciais",
+    "course.industry": "Ciência de Dados Industrial",
+    "course.timeseries": "Análise de Séries Temporais"
+  },
+  "tet": {
+    "learning.eyebrow": "Iha sala aula",
+    "learning.title": "Buat ne’ebé hau estuda",
+    "learning.intro": "Disiplina ualu ne’ebé sai parte husi hau nia jornada aprendizajen agora.",
+    "nav.learning": "Disiplina",
+    "course.programming": "Programasaun Siénsia Dadus II",
+    "course.operations": "Peskiza Operasionál",
+    "course.probability": "Probabilidade no Estatístika",
+    "course.computational": "Siénsia Komputasionál",
+    "course.structures": "Estrutura Dadus",
+    "course.spatial": "Análize Dadus Espasiál",
+    "course.industry": "Siénsia Dadus Industriál",
+    "course.timeseries": "Análize Série Temporál"
+  }
+};
+Object.entries(courseworkCopy).forEach(([language, values]) => Object.assign(translations[language], values));
+
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const menu = document.querySelector("[data-menu]");
@@ -113,6 +338,7 @@ function closeMenu() {
   menu.classList.remove("is-open");
   menuButton.setAttribute("aria-expanded", "false");
   document.body.classList.remove("menu-open");
+  menuButton.setAttribute("aria-label", "Menu");
 }
 
 menuButton.addEventListener("click", () => {
@@ -123,6 +349,15 @@ menuButton.addEventListener("click", () => {
 });
 
 menu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+document.addEventListener("pointerdown", event => {
+  if (!header.contains(event.target)) closeMenu();
+});
 window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 20), { passive: true });
 
 const hero = document.querySelector(".hero");
@@ -159,6 +394,8 @@ function setLanguage(language) {
   });
   document.documentElement.lang = language;
   localStorage.setItem("portfolio-language", language);
+  updateHeroVideoControl();
+  prepareSplitTitle();
 }
 
 document.querySelectorAll("[data-language]").forEach(button => {
@@ -362,3 +599,294 @@ function initProfileCard() {
 }
 
 initProfileCard();
+
+function updateHeroVideoControl() {
+  const video = document.querySelector(".hero-video");
+  const button = document.querySelector("[data-video-toggle]");
+  if (!video || !button) return;
+  const labels = {
+    id: ["Putar video", "Jeda video"],
+    en: ["Play video", "Pause video"],
+    pt: ["Reproduzir vídeo", "Pausar vídeo"],
+    tet: ["Hahú vídeo", "Para vídeo"]
+  };
+  const language = labels[document.documentElement.lang] || labels.id;
+  button.textContent = language[video.paused ? 0 : 1];
+}
+
+function initHeroVideo() {
+  const video = document.querySelector(".hero-video");
+  const button = document.querySelector("[data-video-toggle]");
+  if (!video || !button) return;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = navigator.connection;
+  let wantsPlayback = !motion.matches && !connection?.saveData;
+  let inView = true;
+  let loaded = false;
+  video.muted = true;
+  button.hidden = false;
+
+  function loadVideo() {
+    if (loaded) return;
+    video.querySelectorAll("source[data-src]").forEach(source => {
+      source.src = source.dataset.src;
+    });
+    video.load();
+    loaded = true;
+  }
+  function syncPlayback() {
+    if (wantsPlayback && inView && !document.hidden) {
+      loadVideo();
+      video.play().catch(() => {
+        wantsPlayback = false;
+        updateHeroVideoControl();
+      });
+    } else video.pause();
+  }
+  button.addEventListener("click", () => {
+    wantsPlayback = video.paused;
+    syncPlayback();
+  });
+  video.addEventListener("play", updateHeroVideoControl);
+  video.addEventListener("pause", updateHeroVideoControl);
+  video.addEventListener("error", () => { button.hidden = true; });
+  motion.addEventListener("change", event => {
+    if (event.matches) {
+      wantsPlayback = false;
+      syncPlayback();
+    }
+  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    syncPlayback();
+  }, { threshold: 0 });
+  observer.observe(video);
+  syncPlayback();
+  updateHeroVideoControl();
+}
+
+initHeroVideo();
+
+function initGooeyNavigation() {
+  const wrap = document.querySelector(".gooey-shell");
+  const links = [...menu.querySelectorAll("a")];
+  const sections = links.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  let queued = false;
+  let selectedTarget = null;
+  let scrollIdle = 0;
+  let lockExpiry = 0;
+  function releaseTarget() {
+    selectedTarget = null;
+    clearTimeout(lockExpiry);
+    clearTimeout(scrollIdle);
+    updateActive();
+  }
+  links.forEach(link => link.addEventListener('click', () => {
+    selectedTarget = document.querySelector(link.getAttribute('href'));
+    clearTimeout(lockExpiry);
+    lockExpiry = setTimeout(releaseTarget, 2400);
+    updateActive();
+  }));
+  window.addEventListener('wheel', releaseTarget, { passive: true });
+  window.addEventListener('touchstart', releaseTarget, { passive: true });
+  document.addEventListener('keydown', event => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) releaseTarget();
+  });
+  function updateActive() {
+    queued = false;
+    const line = header.getBoundingClientRect().bottom + 32;
+    let active = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) active = section;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = sections.at(-1);
+    if (selectedTarget) active = selectedTarget;
+    links.forEach(link => {
+      const current = link.getAttribute("href") === `#${active.id}`;
+      link.classList.toggle("is-active", current);
+      if (current) {
+        if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+      } else if (link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+    });
+  }
+  function measure() {
+    const labels = [...menu.querySelectorAll(".gooey-label")];
+    const width = labels.reduce((sum, label) => sum + label.getBoundingClientRect().width + 32, 0) + (labels.length - 1) * 3 + 10;
+    const languageWidth = wrap.querySelector(".language-switcher").getBoundingClientRect().width;
+    const collapse = width + languageWidth + 44 + 40 > wrap.clientWidth;
+    wrap.classList.toggle("is-collapsed", collapse);
+    if (!collapse) closeMenu();
+  }
+  new ResizeObserver(measure).observe(wrap);
+  menu.querySelectorAll(".gooey-label").forEach(label => {
+    new MutationObserver(measure).observe(label, { childList: true, subtree: true, characterData: true });
+  });
+  document.fonts?.ready.then(measure);
+  window.addEventListener("scroll", () => {
+    if (selectedTarget) {
+      clearTimeout(scrollIdle);
+      scrollIdle = setTimeout(releaseTarget, 160);
+    }
+    if (!queued) { queued = true; requestAnimationFrame(updateActive); }
+  }, { passive: true });
+  window.addEventListener("resize", updateActive);
+  measure();
+  updateActive();
+}
+initGooeyNavigation();
+
+function initGooeyEffect() {
+  const wrap = document.querySelector('.gooey-shell');
+  const nav = wrap.querySelector('.gooey-nav');
+  const links = [...nav.querySelectorAll('a')];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const layer = document.createElement('span');
+  layer.className = 'gooey-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  const highlight = document.createElement('span');
+  highlight.className = 'gooey-highlight';
+  layer.append(highlight);
+  nav.prepend(layer);
+  let previous = null;
+  let pending = 0;
+  let wobble = null;
+  const animations = new Set();
+  function clearDrops() {
+    wobble?.cancel();
+    animations.forEach(animation => animation.cancel());
+    animations.clear();
+    layer.querySelectorAll('.gooey-drop').forEach(drop => drop.remove());
+  }
+  function update() {
+    pending = 0;
+    const active = links.find(link => link.hasAttribute('aria-current')) || links[0];
+    if (wrap.classList.contains('is-collapsed')) {
+      clearDrops();
+      previous = null;
+      return;
+    }
+    const box = { x: active.offsetLeft, y: active.offsetTop, w: active.offsetWidth, h: active.offsetHeight };
+    const rendered = highlight.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+    const origin = { x: rendered.left - navRect.left + rendered.width / 2, y: rendered.top - navRect.top + rendered.height / 2 };
+    Object.assign(highlight.style, { transform: `translate3d(${box.x}px, ${box.y}px, 0)`, width: `${box.w}px`, height: `${box.h}px` });
+    nav.classList.add('gooey-ready');
+    if (previous && previous.link !== active && !motion.matches && typeof highlight.animate === 'function') {
+      clearDrops();
+      const target = { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+      for (let i = 0; i < 15; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'gooey-drop';
+        const size = 7 + Math.random() * 9;
+        drop.style.width = drop.style.height = `${size}px`;
+        layer.append(drop);
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 8 + Math.random() * 16;
+        const point = (x, y, scale) => `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})`;
+        const animation = drop.animate([
+          { transform: point(origin.x, origin.y, .25), opacity: .8 },
+          { transform: point((origin.x + target.x) / 2 + Math.cos(angle) * radius, target.y + Math.sin(angle) * radius, 1), opacity: 1, offset: .45 },
+          { transform: point(target.x, target.y, 0), opacity: 0 }
+        ], { duration: 340 + Math.random() * 140, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
+        animations.add(animation);
+        animation.onfinish = () => { animations.delete(animation); drop.remove(); };
+      }
+      wobble = highlight.animate([{ scale: '1 1' }, { scale: '1.04 .96', offset: .35 }, { scale: '1 1' }], { duration: 320 });
+    }
+    previous = { link: active, box };
+  }
+  function schedule() {
+    if (!pending) pending = requestAnimationFrame(update);
+  }
+  links.forEach(link => {
+    new MutationObserver(schedule).observe(link, { attributes: true, attributeFilter: ['aria-current'] });
+
+  });
+  new ResizeObserver(schedule).observe(nav);
+  new MutationObserver(schedule).observe(wrap, { attributes: true, attributeFilter: ['class'] });
+  document.fonts?.ready.then(schedule);
+  motion.addEventListener('change', () => { clearDrops(); schedule(); });
+  schedule();
+}
+initGooeyEffect();
+
+// SplitText adaptation: rise, chars, 50ms stagger, 1.25s, view trigger, hover lift.
+function prepareSplitTitle() {
+  const heading = document.querySelector('[data-html="hero.title"]');
+  if (!heading) return;
+  prepareSplitTitle.cleanup?.();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const label = heading.textContent;
+  heading.setAttribute('aria-label', label);
+  const content = document.createElement('span');
+  content.className = 'split-content';
+  content.setAttribute('aria-hidden', 'true');
+  while (heading.firstChild) content.append(heading.firstChild);
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const letters = [];
+  for (const node of nodes) {
+    const fragment = document.createDocumentFragment();
+    for (const token of node.textContent.split(/(\s+)/)) {
+      if (!token) continue;
+      if (/^\s+$/.test(token)) { fragment.append(document.createTextNode(token)); continue; }
+      const word = document.createElement('span');
+      word.className = 'split-word';
+      const segments = typeof Intl.Segmenter === 'function'
+        ? [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'grapheme' }).segment(token)].map(part => part.segment)
+        : Array.from(token);
+      for (const letter of segments) {
+        const outer = document.createElement('span');
+        outer.className = 'split-char';
+        const inner = document.createElement('span');
+        inner.className = 'split-letter';
+        inner.textContent = letter;
+        outer.append(inner); word.append(outer); letters.push(outer);
+      }
+      fragment.append(word);
+    }
+    node.replaceWith(fragment);
+  }
+  heading.append(content);
+  let animations = [];
+  let disposed = false;
+  let observer;
+  function finish() {
+    if (disposed) return;
+    heading.classList.add('split-complete');
+    heading.dispatchEvent(new CustomEvent('splittext:complete', { detail: { text: label } }));
+  }
+  function reveal() {
+    if (disposed) return;
+    observer?.disconnect();
+    if (motion.matches || !heading.animate) { finish(); return; }
+    animations = letters.map((letter, index) => letter.animate([
+      { opacity: 0, transform: 'translateY(40px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 1250, delay: index * 50, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }));
+    Promise.all(animations.map(animation => animation.finished)).then(() => {
+      animations.forEach(animation => animation.cancel());
+      finish();
+    }).catch(() => {});
+  }
+  function onMotion(event) {
+    if (event.matches) { observer?.disconnect(); animations.forEach(animation => animation.cancel()); finish(); }
+  }
+  heading.classList.remove('split-complete');
+  motion.addEventListener('change', onMotion);
+  prepareSplitTitle.cleanup = () => {
+    disposed = true; observer?.disconnect(); animations.forEach(animation => animation.cancel());
+    motion.removeEventListener('change', onMotion);
+  };
+  if (motion.matches) finish();
+  else {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) reveal();
+    }, { threshold: .1, rootMargin: '-100px 0px' });
+    (document.fonts?.ready || Promise.resolve()).then(() => {
+      if (!disposed) observer.observe(heading);
+    });
+  }
+}

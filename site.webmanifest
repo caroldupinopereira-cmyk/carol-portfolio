@@ -4,7 +4,7 @@
   "description": "Portfolio dan catatan perjalanan belajar Carol Dupino Pereira di bidang Sains Data.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f8fb",
-  "theme_color": "#17233c",
+  "background_color": "#080a12",
+  "theme_color": "#080a12",
   "icons": [{ "src": "assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

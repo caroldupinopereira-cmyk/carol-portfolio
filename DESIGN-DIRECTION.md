@@ -1,0 +1,57 @@
+# Arah visual portofolio
+
+## Tahap 1 — acuan dari video
+
+Sumber: `assets/videos/hero-background.mp4`, dengan tinjauan cuplikan pada detik 2, 10, dan 22. Ini merupakan tinjauan sampel, bukan pemeriksaan setiap frame.
+
+Video menampilkan karakter dan efek energi biru–ungu, cahaya keemasan, serta pemandangan pegunungan yang terang. Suasananya dramatis, fantasi, dan sinematik. Ada pita hitam di bagian atas dan bawah gambar sumber.
+
+## Palet yang dipilih
+
+Warna berikut merupakan interpretasi desain dari cuplikan video, bukan hasil pengukuran warna dominan.
+
+| Peran | Warna | Pemakaian |
+| --- | --- | --- |
+| Midnight | `#080A12` | Latar utama dan transisi dari video |
+| Deep indigo | `#121426` | Permukaan kartu dan bagian halaman |
+| Violet | `#A78BFA` | Aksen utama, tautan, dan fokus keyboard |
+| Antique gold | `#D8B477` | Tombol utama, penomoran, dan detail pilihan |
+| Mist white | `#F2F0F7` | Judul dan teks utama |
+| Muted lavender | `#B8B4C9` | Teks pendukung pada permukaan gelap |
+
+## Tipografi dan komposisi
+
+- Pertahankan Newsreader untuk judul agar terasa elegan dan DM Sans untuk isi agar mudah dibaca.
+- Nama Carol dan identitas Sains Data harus jelas pada bagian pembuka.
+- Berikan ruang pada video; kurangi globe, grid bergerak, dan partikel tambahan yang bersaing dengan adegan.
+- Gunakan kartu indigo dengan garis tipis, sudut lembut, dan cahaya violet yang terbatas pada interaksi.
+- Gunakan emas secara hemat untuk tindakan utama dan detail penting.
+- Pertahankan isi portofolio dalam bahasa yang lugas; nuansa donghua diterapkan pada visual.
+
+## Video dan keterbacaan
+
+- Lapisan gelap lebih kuat di belakang teks dan tetap ada di seluruh area karena terang adegan berubah.
+- Transisi bawah memudar ke midnight agar menyambung dengan bagian berikutnya.
+- Hindari filter ungu yang terlalu kuat karena video sudah memiliki beragam warna.
+- Pada tahap implementasi, tinjau pemotongan video dan pita hitam pada desktop serta HP. Jangan melakukan zoom besar sebelum memeriksa posisi karakter.
+- Sediakan poster, kontrol jeda, dan perilaku untuk preferensi reduced motion.
+- Verifikasi kontras teks pada adegan paling terang serta paling gelap di browser.
+
+## Langkah berikutnya
+
+Tahap 2 menerapkan arah ini pada bagian pembuka terlebih dahulu: komposisi teks dan foto, tombol, lapisan video, serta pengurangan dekorasi. Tahap 1 belum mengubah tampilan halaman.
+
+## Status penerapan
+
+- Tahap 2: bagian pembuka telah memakai palet baru, nama, bingkai foto sederhana, kontrol video empat bahasa, dan dukungan reduced motion untuk autoplay.
+- Tahap 3: tema telah diterapkan pada profil, pembelajaran, proyek, sertifikat, kontak, navigasi, dan footer. Gambar sertifikat dan warna identitas platform tetap dipertahankan.
+- Pemeriksaan statis: sintaks JavaScript, keseimbangan blok CSS, dan kontras warna teks utama terhadap permukaan kartu. Pemeriksaan visual browser desktop dan HP masih diperlukan.
+
+- Tahap 5: pratinjau sertifikat ditampilkan utuh; kanal kontak memiliki label dan deskripsi yang terlihat serta tata letak responsif.
+- Tahap 6: varian video 720p untuk desktop dan 480p untuk HP; sumber dimuat saat pemutaran diperlukan. Save Data dan reduced motion memakai poster hingga pengguna memilih putar. Video dijeda saat keluar viewport atau tab disembunyikan; jeda manual tetap dipertahankan.
+
+- Revisi tipografi: Space Grotesk untuk judul dan Manrope untuk isi menggantikan Newsreader/DM Sans. Judul pembuka memakai bobot 700 tanpa italic, dengan skala yang disesuaikan di HP.
+
+- Revisi palet terbaru: aksen emas diganti lavender dingin `#c4b5fd`, hover `#ddd6fe`; diterapkan pada tombol, navigasi, kartu profil depan/belakang, dan detail halaman. Bagian palet awal di atas merupakan riwayat arah desain.
+
+- Nuansa per bagian: Tentang saya ungu gelap, Mata Kuliah biru malam dengan aksen biru es, Proyek indigo-violet, Sertifikat abu gelap-lavender, Kontak ungu yang lebih terang. Gradasi berbagi warna pada batas bagian agar Galaxy tetap menyambung.
