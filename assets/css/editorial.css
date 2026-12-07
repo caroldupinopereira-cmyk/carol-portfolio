@@ -20,8 +20,8 @@
 .hero .editorial-name { position: absolute; z-index: 0; inset: 0 3% auto; max-width: none; margin: 0; color: var(--editorial-ink); font: 900 clamp(95px, 13vw, 195px)/.86 Arial, sans-serif; letter-spacing: -.075em; text-shadow: none; }
 .editorial-name > span { display: block; }
 .editorial-name > span:first-child { color: var(--editorial-accent); }
-.editorial-name > span:nth-child(2) { margin-left: 22%; }
-.editorial-name > span:last-child { margin-left: 28%; color: var(--editorial-ink); }
+.editorial-name > span:nth-child(2) { margin-left: 22%; color: #202020; }
+.editorial-name > span:last-child { margin-left: 28%; color: #3454d1; }
 .editorial-portrait { position: absolute; z-index: 2; bottom: 45px; left: 27%; width: 43%; height: 90%; pointer-events: none; transform-origin: center bottom; }
 .editorial-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .editorial-intro { position: absolute; z-index: 3; top: 33%; left: 3%; width: 21%; max-width: 265px; }
