@@ -55,3 +55,8 @@ Tahap 2 menerapkan arah ini pada bagian pembuka terlebih dahulu: komposisi teks 
 - Revisi palet terbaru: aksen emas diganti lavender dingin `#c4b5fd`, hover `#ddd6fe`; diterapkan pada tombol, navigasi, kartu profil depan/belakang, dan detail halaman. Bagian palet awal di atas merupakan riwayat arah desain.
 
 - Nuansa per bagian: Tentang saya ungu gelap, Mata Kuliah biru malam dengan aksen biru es, Proyek indigo-violet, Sertifikat abu gelap-lavender, Kontak ungu yang lebih terang. Gradasi berbagi warna pada batas bagian agar Galaxy tetap menyambung.
+
+
+## Revisi pembuka — 7 Desember 2026
+
+Pembuka mengikuti referensi editorial pengguna: krem #f7f5f1, oranye merah #ff482d, nama lengkap Carol Dupino Pereira dalam tiga baris besar, dan foto jas yang diberikan pengguna. Foto asli disimpan sebagai assets/images/carol-suit.png; latar putih disatukan memakai CSS multiply. Video dan kartu lanyard diganti pada pembuka. Bagian lain tetap memakai tema sebelumnya. CSS revisi berada di assets/css/editorial.css. Referensi aset lokal telah diperiksa; tinjauan visual browser masih diperlukan.
