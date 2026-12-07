@@ -746,3 +746,44 @@ function initGooeyNavigation() {
   updateActive();
 }
 initGooeyNavigation();
+
+// Cursor depth for the editorial opening; no animation loop while idle.
+function initEditorialMotion() {
+  const stage = document.querySelector('.editorial-stage');
+  if (!stage) return;
+  const preference = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 601px)');
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  function paint() {
+    frame = 0;
+    stage.style.setProperty('--portrait-x', `${x * 16}px`);
+    stage.style.setProperty('--portrait-y', `${y * 10}px`);
+    stage.style.setProperty('--portrait-tilt', `${x * 1.2}deg`);
+    stage.style.setProperty('--name-x', `${x * -9}px`);
+    stage.style.setProperty('--name-y', `${y * -6}px`);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    x = 0;
+    y = 0;
+    paint();
+    stage.classList.remove('is-tracking');
+  }
+  stage.addEventListener('pointermove', event => {
+    if (!preference.matches || event.pointerType === 'touch') return;
+    const bounds = stage.getBoundingClientRect();
+    x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+    y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+    stage.classList.add('is-tracking');
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+  stage.addEventListener('pointerleave', reset);
+  stage.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  window.addEventListener('resize', reset, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+  preference.addEventListener('change', reset);
+}
+initEditorialMotion();

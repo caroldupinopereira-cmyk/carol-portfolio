@@ -68,3 +68,6 @@ Kode video, parallax portrait, SplitText judul, efek gooey, dan modul lanyard ya
 
 ### Foto di depan nama
 Foto pembuka memakai carol-suit-cutout.png dengan alpha transparan. Nama berada pada z-index 0 dan foto pada z-index 2 tanpa blend mode, sehingga tubuh menutupi huruf sementara area luar siluet tetap menampilkan nama. Di HP foto menumpuk 65px ke area nama. Foto sumber tetap disimpan.
+
+### Interaksi kursor
+Pembuka memakai parallax halus: foto bergerak hingga 16px horizontal/10px vertikal dengan rotasi maksimal 1,2 derajat; nama bergerak berlawanan. Gerakan kembali netral saat kursor keluar, jendela kehilangan fokus, ukuran berubah, atau tab disembunyikan. Efek hanya aktif pada pointer presisi, layar di atas 600px, dan tanpa preferensi reduced motion. Kartu proyek dan tombol kontak juga memiliki respons hover.

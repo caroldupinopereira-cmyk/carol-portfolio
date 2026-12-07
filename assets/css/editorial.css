@@ -56,3 +56,21 @@
 
 .hero .editorial-name { color: #191816; text-shadow: none; font-weight: 900; max-width: none; }
 .hero { animation: none; }
+
+/* Subtle cursor depth keeps the portrait above the lettering. */
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .editorial-portrait {
+    transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0) rotate(var(--portrait-tilt, 0deg));
+    transform-origin: 50% 90%;
+    transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+  }
+  .hero .editorial-name {
+    transform: translate3d(var(--name-x, 0px), var(--name-y, 0px), 0);
+    transition: transform .85s cubic-bezier(.22, 1, .36, 1);
+  }
+  .editorial-stage.is-tracking .editorial-portrait { will-change: transform; }
+  .editorial-project { transition: background .2s, transform .3s; }
+  .editorial-project:hover { transform: translateY(-5px); }
+  .editorial-contact > span:last-child { transition: transform .3s; }
+  .editorial-contact:hover > span:last-child { transform: rotate(45deg); }
+}
