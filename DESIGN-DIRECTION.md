@@ -74,3 +74,7 @@ Pembuka memakai parallax halus: foto bergerak hingga 16px horizontal/10px vertik
 
 ### Editorial layout refinement
 The reference layout is personalized to Carol Dupino Pereira. Center CAROL navigation, reading notebook and journal letter replace the selected-project card. Landing styles are consolidated in editorial.css; isolated editorial.js handles cursor and scroll depth with reduced-motion and mobile guards. The earlier cursor/navigation implementation is removed from main.js. Existing portfolio sections and translations remain available below.
+
+
+### Entrance and interactive motion
+Added progressive Web Animations entrance for name lines, portrait image and side content; card tilt, badge rotation and magnetic contact hover. Entrance targets child elements so parent parallax transforms remain independent. Reduced motion cancels entrance and disables transforms; content stays visible without JavaScript. Source recording could not be decoded with available tools, so this is an interpretation, not a verified motion match. JS syntax, CSS parsing and simulated interactions passed; visual browser review is pending.

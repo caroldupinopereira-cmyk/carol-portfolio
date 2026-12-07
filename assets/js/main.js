@@ -419,82 +419,13 @@ function setLanguage(language) {
   });
   document.documentElement.lang = language;
   localStorage.setItem("portfolio-language", language);
+  document.dispatchEvent(new CustomEvent("portfolio:languagechange", {detail: {language}}));
 }
 
 document.querySelectorAll("[data-language]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-initAnimatedContent();
-
-function initAnimatedContent() {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const running = new Set();
-  const pending = new Map();
-  const canAnimate = typeof Element.prototype.animate === 'function';
-  const elements = [...document.querySelectorAll('.reveal')];
-  function targetsFor(element) {
-    if (element.matches('.about-story')) return [...element.querySelectorAll(':scope > .about-lead, :scope > .about-copy > p, :scope > .about-next')];
-    if (element.matches('.about-process')) return [...element.querySelectorAll('.about-method-label, .about-steps > li')];
-    if (element.matches('.section-heading, .work-library-heading, .contact-intro')) return [...element.children];
-    return [element];
-  }
-  function show(element) {
-    const targets = pending.get(element);
-    if (!targets) return;
-    pending.delete(element);
-    observer?.unobserve(element);
-    targets.forEach(target => target.classList.remove('ac-pending'));
-    if (motion.matches || !canAnimate) return;
-    const siblings = [...element.parentElement.children].filter(child => child.classList.contains('reveal'));
-    const groupDelay = element.matches('.course-item, .work-card') ? Math.max(0, siblings.indexOf(element)) * 80 : 0;
-    const animations = targets.map((target, index) => {
-      // Individual translate keeps hover transforms and 3D component transforms independent.
-      const animation = target.animate([
-        { opacity: 0, translate: '0 100px' },
-        { opacity: 1, translate: '0 0' }
-      ], { duration: 800, delay: groupDelay + index * 80, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'both' });
-      running.add(animation);
-      animation.finished.then(() => {
-        running.delete(animation); animation.cancel();
-      }).catch(() => {});
-      return animation;
-    });
-    Promise.all(animations.map(animation => animation.finished)).then(() => {
-      element.dispatchEvent(new CustomEvent('animatedcontent:complete'));
-    }).catch(() => {});
-  }
-  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) show(entry.target); });
-  }, { threshold: .1 }) : null;
-  elements.forEach(element => {
-    element.classList.add('is-visible');
-    if (element.matches('.certificate-card')) return;
-    const targets = targetsFor(element);
-    pending.set(element, targets);
-    if (!motion.matches && canAnimate && observer) {
-      targets.forEach(target => target.classList.add('ac-pending'));
-      observer.observe(element);
-    } else show(element);
-  });
-  document.addEventListener('focusin', event => {
-    for (const [element] of pending) {
-      if (element.contains(event.target)) show(element);
-    }
-    if (event.target.closest('.course-item, .work-card, .contact-hub')) {
-      running.forEach(animation => { if (animation.effect?.target?.contains(event.target)) animation.finish(); });
-    }
-  });
-  motion.addEventListener('change', event => {
-    if (!event.matches) return;
-    for (const element of [...pending.keys()]) show(element);
-    running.forEach(animation => animation.cancel()); running.clear();
-    observer?.disconnect();
-  });
-  window.addEventListener('pagehide', () => {
-    running.forEach(animation => animation.cancel()); running.clear();
-  });
-}
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 setLanguage(localStorage.getItem("portfolio-language") || "id");

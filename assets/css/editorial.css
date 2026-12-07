@@ -2,8 +2,8 @@
 .hero, .site-header { --editorial-paper: #f7f5f1; --editorial-ink: #201e1b; --editorial-accent: #ff482d; }
 .site-header, .site-header.is-scrolled { background: #f7f5f1f5; border: 0; box-shadow: none; backdrop-filter: blur(12px); }
 .site-header .nav-wrap { width: min(1460px, calc(100% - 64px)); height: 80px; gap: 24px; position: relative; }
-.site-header .main-nav { display: flex; flex: 1; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 64px); }
-.site-header .main-nav a, .site-header:not(.is-scrolled) .main-nav a { color: #201e1b; font-size: 11px; letter-spacing: .07em; white-space: nowrap; }
+.site-header .main-nav { display: flex; flex: 1; justify-content: center; align-items: center; gap: clamp(14px, 2.5vw, 40px); }
+.site-header .main-nav a, .site-header:not(.is-scrolled) .main-nav a { color: #201e1b; font-size: 11px; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; }
 .site-header .main-nav a:hover, .site-header .main-nav a[aria-current] { color: #ff482d; }
 .site-header .main-nav a::after { display: none; }
 .site-header .main-nav .editorial-logo { font-size: 27px; font-weight: 900; letter-spacing: -.06em; color: #ff482d; }
@@ -13,15 +13,15 @@
 .site-header .language-button img { width: 20px; height: 14px; }
 .site-header .menu-button span { background: #201e1b; }
 .editorial-contact { display: inline-flex; align-items: center; gap: 18px; padding: 5px 5px 5px 20px; border: 1px solid #c5c0b7; border-radius: 40px; color: #201e1b; text-decoration: none; font-size: 11px; letter-spacing: .06em; }
-.editorial-contact > span { display: grid; place-items: center; width: 34px; height: 34px; background: #ff482d; color: white; border-radius: 50%; font-size: 20px; }
+.editorial-contact > .contact-arrow { display: grid; place-items: center; width: 34px; height: 34px; background: #ff482d; color: white; border-radius: 50%; font-size: 20px; }
 .hero { padding: 100px 0 0; background: var(--editorial-paper); color: var(--editorial-ink); overflow: clip; }
 .hero::before, .hero::after { display: none; }
 .editorial-stage { position: relative; isolation: isolate; width: min(1500px, 100%); margin: auto; min-height: 790px; height: min(860px, 63vw); }
 .hero .editorial-name { position: absolute; z-index: 0; inset: 0 3% auto; max-width: none; margin: 0; color: var(--editorial-ink); font: 900 clamp(95px, 13vw, 195px)/.86 Arial, sans-serif; letter-spacing: -.075em; text-shadow: none; }
-.editorial-name span { display: block; }
-.editorial-name span:first-child { color: var(--editorial-accent); }
-.editorial-name span:nth-child(2) { margin-left: 22%; }
-.editorial-name span:last-child { margin-left: 28%; color: var(--editorial-ink); }
+.editorial-name > span { display: block; }
+.editorial-name > span:first-child { color: var(--editorial-accent); }
+.editorial-name > span:nth-child(2) { margin-left: 22%; }
+.editorial-name > span:last-child { margin-left: 28%; color: var(--editorial-ink); }
 .editorial-portrait { position: absolute; z-index: 2; bottom: 45px; left: 27%; width: 43%; height: 90%; pointer-events: none; transform-origin: center bottom; }
 .editorial-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .editorial-intro { position: absolute; z-index: 3; top: 33%; left: 3%; width: 21%; max-width: 265px; }
@@ -60,7 +60,7 @@
  .editorial-portrait { left: 23%; width: 49%; height: 78%; }
  .editorial-intro { top: 27%; width: 22%; }
 }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
  .site-header .nav-wrap { height: 66px; gap: 14px; }
  .editorial-mobile-brand { display: block; color: #ff482d; font-size: 23px; font-weight: 900; text-decoration: none; margin-right: auto; }
  .site-header .menu-button { display: block; order: 3; }
@@ -69,11 +69,13 @@
  .site-header .main-nav .editorial-logo { display: none; }
  .site-header .language-switcher { top: 72px; }
  .editorial-contact { padding-left: 12px; gap: 10px; font-size: 9px; }
- .editorial-contact > span { width: 29px; height: 29px; }
+ .editorial-contact > .contact-arrow { width: 29px; height: 29px; }
+}
+@media (max-width: 700px) {
  .hero { padding-top: 110px; }
  .editorial-stage { min-height: 0; height: auto; padding: 0 20px 65px; display: flex; flex-direction: column; }
  .hero .editorial-name { position: relative; inset: auto; font-size: 17.5vw; line-height: .91; }
- .editorial-name span:nth-child(2), .editorial-name span:last-child { margin-left: 7%; }
+ .editorial-name > span:nth-child(2), .editorial-name > span:last-child { margin-left: 7%; }
  .editorial-portrait { position: relative; inset: auto; width: 95%; height: clamp(340px, 100vw, 530px); margin: -55px auto 0; }
  .editorial-intro { position: relative; inset: auto; width: 100%; max-width: none; margin-top: 20px; }
  .editorial-statement { font-size: 32px; }
@@ -84,18 +86,3 @@
  .editorial-bottom { left: 20px; right: 20px; font-size: 7px; }
  .editorial-bottom > span:first-child { display: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
- .editorial-book, .editorial-contact, .editorial-book img, .editorial-contact > span, .letter-send, .main-nav { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s, background .3s, opacity .25s; }
- .editorial-portrait { transform: translate3d(var(--portrait-x, 0px), calc(var(--portrait-y, 0px) + var(--scroll-portrait, 0px)), 0) rotate(var(--portrait-tilt, 0deg)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
- .hero .editorial-name { transform: translate3d(var(--name-x, 0px), calc(var(--name-y, 0px) + var(--scroll-name, 0px)), 0); transition: transform .8s cubic-bezier(.22,1,.36,1); }
- .editorial-intro { transform: translateY(var(--scroll-side, 0px)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
- .editorial-sidebar { transform: translateY(var(--scroll-side, 0px)); transition: transform .7s cubic-bezier(.22,1,.36,1); }
- @media (hover: hover) {
-  .editorial-book:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 15px 32px #30263c14; }
-  .editorial-book:hover img { transform: scale(1.045) rotate(-3deg); }
-  .editorial-contact:hover { background: #eeeadf; }
-  .editorial-contact:hover > span { transform: rotate(45deg); }
-  .letter-send:hover { color: #ff482d; }
- }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero *, .site-header * { animation: none !important; transition: none !important; } }
