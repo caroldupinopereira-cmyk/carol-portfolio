@@ -60,3 +60,7 @@ Tahap 2 menerapkan arah ini pada bagian pembuka terlebih dahulu: komposisi teks 
 ## Revisi pembuka — 7 Desember 2026
 
 Pembuka mengikuti referensi editorial pengguna: krem #f7f5f1, oranye merah #ff482d, nama lengkap Carol Dupino Pereira dalam tiga baris besar, dan foto jas yang diberikan pengguna. Foto asli disimpan sebagai assets/images/carol-suit.png; latar putih disatukan memakai CSS multiply. Video dan kartu lanyard diganti pada pembuka. Bagian lain tetap memakai tema sebelumnya. CSS revisi berada di assets/css/editorial.css. Referensi aset lokal telah diperiksa; tinjauan visual browser masih diperlukan.
+
+
+### Pembersihan pembuka
+Kode video, parallax portrait, SplitText judul, efek gooey, dan modul lanyard yang tidak digunakan dihapus. Aturan hero lama di style.css dibuang sehingga editorial.css menjadi sumber gaya pembuka. Ukuran nama disesuaikan agar tidak terpotong; foto memakai tampilan normal dengan latar putih asli, tanpa multiply. Aset video dan kartu lama tetap disimpan sebagai sumber, tidak dimuat halaman. Pemeriksaan sintaks JS, CSS, dan referensi lokal lolos; tampilan browser belum diverifikasi.

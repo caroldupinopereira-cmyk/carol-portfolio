@@ -12,12 +12,12 @@
 .hero { padding: 88px 0 0; min-height: 0; background: #f7f5f1; color: #191816; overflow: hidden; }
 .hero::before, .hero::after { display: none; }
 .editorial-stage { position: relative; max-width: 1560px; margin: auto; height: min(850px, 66vw); min-height: 680px; isolation: isolate; }
-.hero .editorial-name { position: absolute; inset: 0 32px auto; margin: 0; width: auto; max-width: none; font-family: Arial, Helvetica, sans-serif; font-size: clamp(100px, 15.5vw, 235px); font-weight: 900; line-height: .83; letter-spacing: -.075em; }
+.hero .editorial-name { position: absolute; inset: 0 32px auto; margin: 0; width: auto; max-width: none; font-family: Arial, Helvetica, sans-serif; font-size: clamp(90px, 13vw, 195px); font-weight: 900; line-height: .83; letter-spacing: -.075em; }
 .hero .editorial-name span { display: block; }
 .hero .editorial-name span:first-child { color: #ff482d; }
-.hero .editorial-name span:nth-child(2) { margin-left: 27%; }
-.hero .editorial-name span:last-child { margin-left: 37%; color: transparent; -webkit-text-stroke: 2px #191816; }
-.editorial-portrait { position: absolute; z-index: 2; bottom: 45px; left: 28%; width: 43%; height: 90%; pointer-events: none; mix-blend-mode: multiply; }
+.hero .editorial-name span:nth-child(2) { margin-left: 23%; }
+.hero .editorial-name span:last-child { margin-left: 30%; color: transparent; -webkit-text-stroke: 2px #191816; }
+.editorial-portrait { position: absolute; z-index: 2; bottom: 45px; left: 31%; width: 37%; height: 84%; pointer-events: none; overflow: hidden; border-radius: 8px; }
 .editorial-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .editorial-intro { position: absolute; top: 35%; left: 3%; width: 22%; max-width: 270px; z-index: 3; }
 .editorial-kicker { font-size: 10px; letter-spacing: .18em; font-weight: 600; }
@@ -35,16 +35,16 @@
 .editorial-contact > span:last-child { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ff482d; color: white; font-size: 22px; }
 .editorial-bottom { position: absolute; z-index: 3; bottom: 0; left: 3%; right: 3%; height: 45px; border-top: 1px solid #d9d5ce; display: flex; align-items: center; justify-content: space-between; font-size: 9px; letter-spacing: .12em; }
 .editorial-bottom a { text-decoration: none; }
-@media (min-width: 1560px) { .hero .editorial-name { font-size: 235px; } }
-@media (max-width: 900px) { .editorial-stage { min-height: 650px; } .hero .editorial-name { font-size: 15vw; } .editorial-intro { top: 34%; width: 25%; } .editorial-portrait { left: 25%; width: 50%; height: 77%; } .editorial-project { width: 23%; padding: 14px; } .editorial-project-symbol { font-size: 65px; } }
+@media (min-width: 1560px) { .hero .editorial-name { font-size: 195px; } }
+@media (max-width: 900px) { .editorial-stage { min-height: 650px; } .hero .editorial-name { font-size: 13vw; } .editorial-intro { top: 34%; width: 25%; } .editorial-portrait { left: 25%; width: 50%; height: 77%; } .editorial-project { width: 23%; padding: 14px; } .editorial-project-symbol { font-size: 65px; } }
 @media (max-width: 600px) {
   .gooey-header .gooey-shell { width: calc(100% - 24px); }
   .hero { padding-top: 88px; }
   .editorial-stage { height: auto; min-height: 0; padding: 0 20px 60px; display: flex; flex-direction: column; }
-  .hero .editorial-name { position: relative; inset: auto; font-size: 20vw; line-height: .9; z-index: 0; }
+  .hero .editorial-name { position: relative; inset: auto; font-size: 17.5vw; line-height: .9; z-index: 0; }
   .hero .editorial-name span:nth-child(2) { margin-left: 8%; }
   .hero .editorial-name span:last-child { margin-left: 8%; -webkit-text-stroke-width: 1px; }
-  .editorial-portrait { position: relative; left: auto; bottom: auto; width: 90%; height: 430px; margin: -75px auto 0; }
+  .editorial-portrait { position: relative; left: auto; bottom: auto; width: 90%; height: 430px; margin: 20px auto 0; }
   .editorial-intro { position: relative; inset: auto; width: 100%; max-width: none; margin-top: 20px; }
   .editorial-statement { font-size: 28px; max-width: 260px; }
   .editorial-project { position: relative; inset: auto; width: 100%; margin-top: 32px; padding: 20px; }

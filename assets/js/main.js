@@ -1,8 +1,7 @@
 const translations = {
   id: {
     "nav.about": "Tentang", "nav.learning": "Sedang Dipelajari", "nav.projects": "Proyek", "nav.certificates": "Sertifikat", "nav.contact": "Kontak",
-    "hero.eyebrow": "Halo, saya Carol", "hero.title": "Mengenal data, <em>satu langkah</em> pada satu waktu.",
-    "hero.intro": "Mahasiswa semester 3 Sains Data di Institut Teknologi Sains Bandung. Website ini adalah ruang kecil untuk memperkenalkan diri dan mencatat perjalanan belajar saya.",
+    "hero.eyebrow": "Halo, saya Carol", "hero.intro": "Mahasiswa semester 3 Sains Data di Institut Teknologi Sains Bandung. Website ini adalah ruang kecil untuk memperkenalkan diri dan mencatat perjalanan belajar saya.",
     "hero.button": "Mulai mengenal saya", "hero.link": "Lihat yang saya pelajari", "hero.note": "Semester saat ini<br>Perjalanan masih panjang", "hero.status": "Sedang belajar & bertumbuh", "hero.semesterChip": "Semester 03",
     "about.eyebrow": "Perkenalan singkat", "about.title": "Tentang saya", "about.lead": "Saya masih berada di awal perjalanan, tetapi rasa ingin tahu saya terhadap data terus tumbuh.",
     "about.p1": "Halo! Saya Carol Dupino Pereira, mahasiswa semester 3 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB).",
@@ -27,8 +26,7 @@ const translations = {
   },
   en: {
     "nav.about": "About", "nav.learning": "Currently Learning", "nav.projects": "Projects", "nav.certificates": "Certificates", "nav.contact": "Contact",
-    "hero.eyebrow": "Hello, I'm Carol", "hero.title": "Getting to know data, <em>one step</em> at a time.",
-    "hero.intro": "A third-semester Data Science student at Institut Teknologi Sains Bandung. This website is a small space to introduce myself and record my learning journey.",
+    "hero.eyebrow": "Hello, I'm Carol", "hero.intro": "A third-semester Data Science student at Institut Teknologi Sains Bandung. This website is a small space to introduce myself and record my learning journey.",
     "hero.button": "Start getting to know me", "hero.link": "See what I'm learning", "hero.note": "Current semester<br>A long journey ahead", "hero.status": "Learning & growing", "hero.semesterChip": "Semester 03",
     "about.eyebrow": "A short introduction", "about.title": "About me", "about.lead": "I am still at the beginning of my journey, but my curiosity about data keeps growing.",
     "about.p1": "Hello! I'm Carol Dupino Pereira, a third-semester Data Science student at Institut Teknologi Sains Bandung (ITSB).",
@@ -53,8 +51,7 @@ const translations = {
   },
   pt: {
     "nav.about": "Sobre", "nav.learning": "Aprendendo", "nav.projects": "Projetos", "nav.certificates": "Certificados", "nav.contact": "Contato",
-    "hero.eyebrow": "Olá, eu sou Carol", "hero.title": "Conhecendo os dados, <em>um passo</em> de cada vez.",
-    "hero.intro": "Estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung. Este site é um pequeno espaço para me apresentar e registrar minha jornada de aprendizado.",
+    "hero.eyebrow": "Olá, eu sou Carol", "hero.intro": "Estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung. Este site é um pequeno espaço para me apresentar e registrar minha jornada de aprendizado.",
     "hero.button": "Comece a me conhecer", "hero.link": "Veja o que estou aprendendo", "hero.note": "Semestre atual<br>Uma longa jornada pela frente", "hero.status": "Aprendendo e crescendo", "hero.semesterChip": "3º semestre",
     "about.eyebrow": "Uma breve apresentação", "about.title": "Sobre mim", "about.lead": "Ainda estou no início da minha jornada, mas minha curiosidade por dados continua crescendo.",
     "about.p1": "Olá! Sou Carol Dupino Pereira, estudante do terceiro semestre de Ciência de Dados no Institut Teknologi Sains Bandung (ITSB).",
@@ -79,8 +76,7 @@ const translations = {
   },
   tet: {
     "nav.about": "Kona-ba", "nav.learning": "Aprende hela", "nav.projects": "Projetu", "nav.certificates": "Sertifikadu", "nav.contact": "Kontaktu",
-    "hero.eyebrow": "Olá, hau Carol", "hero.title": "Hatene dadus, <em>pasu ida</em> kada tempu.",
-    "hero.intro": "Estudante semestre datoluk Siénsia Dadus iha Institut Teknologi Sains Bandung. Website ne'e espasu ki'ik atu apresenta an no rejista hau nia jornada aprendizajen.",
+    "hero.eyebrow": "Olá, hau Carol", "hero.intro": "Estudante semestre datoluk Siénsia Dadus iha Institut Teknologi Sains Bandung. Website ne'e espasu ki'ik atu apresenta an no rejista hau nia jornada aprendizajen.",
     "hero.button": "Hahú hatene hau", "hero.link": "Haree saida mak hau aprende", "hero.note": "Semestre agora<br>Jornada sei naruk", "hero.status": "Aprende no dezenvolve", "hero.semesterChip": "Semestre 03",
     "about.eyebrow": "Apresentasaun badak", "about.title": "Kona-ba hau", "about.lead": "Hau foin hahú jornada ida-ne'e, maibé hau nia kuriozidade kona-ba dadus kontinua aumenta.",
     "about.p1": "Olá! Hau Carol Dupino Pereira, estudante semestre datoluk Programa Estudu Siénsia Dadus iha Institut Teknologi Sains Bandung (ITSB).",
@@ -164,28 +160,24 @@ Object.entries({ id: "Beranda", en: "Home", pt: "Início", tet: "Uma" }).forEach
 
 const heroCopy = {
   "id": {
-    "hero.title": "Membaca data. <em>Menemukan kemungkinan.</em>",
     "hero.intro": "Mahasiswa Sains Data di ITSB yang mengeksplorasi pola, membangun eksperimen, dan mengubah proses belajar menjadi karya.",
     "hero.button": "Jelajahi proyek saya",
     "hero.link": "Kenali saya lebih dekat",
     "hero.eyebrow": "Data, kode, dan rasa ingin tahu"
   },
   "en": {
-    "hero.title": "Reading data. <em>Discovering possibilities.</em>",
     "hero.intro": "A Data Science student at ITSB exploring patterns, building experiments, and turning learning into projects.",
     "hero.button": "Explore my projects",
     "hero.link": "Get to know me",
     "hero.eyebrow": "Data, code, and curiosity"
   },
   "pt": {
-    "hero.title": "Ler dados. <em>Descobrir possibilidades.</em>",
     "hero.intro": "Estudante de Ciência de Dados no ITSB, explorando padrões, criando experimentos e transformando aprendizado em projetos.",
     "hero.button": "Explore meus projetos",
     "hero.link": "Conheça minha história",
     "hero.eyebrow": "Dados, código e curiosidade"
   },
   "tet": {
-    "hero.title": "Lee dadus. <em>Hetan posibilidade.</em>",
     "hero.intro": "Estudante Siénsia Dadus iha ITSB ne’ebé esplora padraun, halo esperimentu no transforma aprendizajen ba projetu.",
     "hero.button": "Esplora hau nia projetu",
     "hero.link": "Koñese hau liután",
@@ -410,23 +402,6 @@ document.addEventListener("pointerdown", event => {
 });
 window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 20), { passive: true });
 
-const hero = document.querySelector(".hero");
-const portraitArea = document.querySelector(".portrait-area");
-if (hero && portraitArea && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  hero.addEventListener("pointermove", event => {
-    const rect = hero.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    portraitArea.style.setProperty("--photo-x", `${x * 10}px`);
-    portraitArea.style.setProperty("--photo-y", `${y * 8}px`);
-    portraitArea.style.setProperty("--chart-x", `${x * -18}px`);
-    portraitArea.style.setProperty("--chart-y", `${y * -14}px`);
-  });
-  hero.addEventListener("pointerleave", () => {
-    ["--photo-x", "--photo-y", "--chart-x", "--chart-y"].forEach(property => portraitArea.style.removeProperty(property));
-  });
-}
-
 function setLanguage(language) {
   const dictionary = translations[language] || translations.id;
   document.querySelectorAll("[data-text]").forEach(element => {
@@ -444,8 +419,6 @@ function setLanguage(language) {
   });
   document.documentElement.lang = language;
   localStorage.setItem("portfolio-language", language);
-  updateHeroVideoControl();
-  prepareSplitTitle();
 }
 
 document.querySelectorAll("[data-language]").forEach(button => {
@@ -461,7 +434,6 @@ function initAnimatedContent() {
   const canAnimate = typeof Element.prototype.animate === 'function';
   const elements = [...document.querySelectorAll('.reveal')];
   function targetsFor(element) {
-    if (element.matches('.hero-copy')) return [...element.children].filter(child => child.tagName !== 'H1');
     if (element.matches('.about-story')) return [...element.querySelectorAll(':scope > .about-lead, :scope > .about-copy > p, :scope > .about-next')];
     if (element.matches('.about-process')) return [...element.querySelectorAll('.about-method-label, .about-steps > li')];
     if (element.matches('.section-heading, .work-library-heading, .contact-intro')) return [...element.children];
@@ -707,74 +679,6 @@ function initProfileCard() {
 
 initProfileCard();
 
-function updateHeroVideoControl() {
-  const video = document.querySelector(".hero-video");
-  const button = document.querySelector("[data-video-toggle]");
-  if (!video || !button) return;
-  const labels = {
-    id: ["Putar video", "Jeda video"],
-    en: ["Play video", "Pause video"],
-    pt: ["Reproduzir vídeo", "Pausar vídeo"],
-    tet: ["Hahú vídeo", "Para vídeo"]
-  };
-  const language = labels[document.documentElement.lang] || labels.id;
-  button.textContent = language[video.paused ? 0 : 1];
-}
-
-function initHeroVideo() {
-  const video = document.querySelector(".hero-video");
-  const button = document.querySelector("[data-video-toggle]");
-  if (!video || !button) return;
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const connection = navigator.connection;
-  let wantsPlayback = !motion.matches && !connection?.saveData;
-  let inView = true;
-  let loaded = false;
-  video.muted = true;
-  button.hidden = false;
-
-  function loadVideo() {
-    if (loaded) return;
-    video.querySelectorAll("source[data-src]").forEach(source => {
-      source.src = source.dataset.src;
-    });
-    video.load();
-    loaded = true;
-  }
-  function syncPlayback() {
-    if (wantsPlayback && inView && !document.hidden) {
-      loadVideo();
-      video.play().catch(() => {
-        wantsPlayback = false;
-        updateHeroVideoControl();
-      });
-    } else video.pause();
-  }
-  button.addEventListener("click", () => {
-    wantsPlayback = video.paused;
-    syncPlayback();
-  });
-  video.addEventListener("play", updateHeroVideoControl);
-  video.addEventListener("pause", updateHeroVideoControl);
-  video.addEventListener("error", () => { button.hidden = true; });
-  motion.addEventListener("change", event => {
-    if (event.matches) {
-      wantsPlayback = false;
-      syncPlayback();
-    }
-  });
-  document.addEventListener("visibilitychange", syncPlayback);
-  const observer = new IntersectionObserver(entries => {
-    inView = entries[0].isIntersecting;
-    syncPlayback();
-  }, { threshold: 0 });
-  observer.observe(video);
-  syncPlayback();
-  updateHeroVideoControl();
-}
-
-initHeroVideo();
-
 function initGooeyNavigation() {
   const wrap = document.querySelector(".gooey-shell");
   const links = [...menu.querySelectorAll("a")];
@@ -842,158 +746,3 @@ function initGooeyNavigation() {
   updateActive();
 }
 initGooeyNavigation();
-
-function initGooeyEffect() {
-  const wrap = document.querySelector('.gooey-shell');
-  const nav = wrap.querySelector('.gooey-nav');
-  const links = [...nav.querySelectorAll('a')];
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const layer = document.createElement('span');
-  layer.className = 'gooey-layer';
-  layer.setAttribute('aria-hidden', 'true');
-  const highlight = document.createElement('span');
-  highlight.className = 'gooey-highlight';
-  layer.append(highlight);
-  nav.prepend(layer);
-  let previous = null;
-  let pending = 0;
-  let wobble = null;
-  const animations = new Set();
-  function clearDrops() {
-    wobble?.cancel();
-    animations.forEach(animation => animation.cancel());
-    animations.clear();
-    layer.querySelectorAll('.gooey-drop').forEach(drop => drop.remove());
-  }
-  function update() {
-    pending = 0;
-    const active = links.find(link => link.hasAttribute('aria-current')) || links[0];
-    if (wrap.classList.contains('is-collapsed')) {
-      clearDrops();
-      previous = null;
-      return;
-    }
-    const box = { x: active.offsetLeft, y: active.offsetTop, w: active.offsetWidth, h: active.offsetHeight };
-    const rendered = highlight.getBoundingClientRect();
-    const navRect = nav.getBoundingClientRect();
-    const origin = { x: rendered.left - navRect.left + rendered.width / 2, y: rendered.top - navRect.top + rendered.height / 2 };
-    Object.assign(highlight.style, { transform: `translate3d(${box.x}px, ${box.y}px, 0)`, width: `${box.w}px`, height: `${box.h}px` });
-    nav.classList.add('gooey-ready');
-    if (previous && previous.link !== active && !motion.matches && typeof highlight.animate === 'function') {
-      clearDrops();
-      const target = { x: box.x + box.w / 2, y: box.y + box.h / 2 };
-      for (let i = 0; i < 15; i++) {
-        const drop = document.createElement('span');
-        drop.className = 'gooey-drop';
-        const size = 7 + Math.random() * 9;
-        drop.style.width = drop.style.height = `${size}px`;
-        layer.append(drop);
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 8 + Math.random() * 16;
-        const point = (x, y, scale) => `translate(${x - size / 2}px, ${y - size / 2}px) scale(${scale})`;
-        const animation = drop.animate([
-          { transform: point(origin.x, origin.y, .25), opacity: .8 },
-          { transform: point((origin.x + target.x) / 2 + Math.cos(angle) * radius, target.y + Math.sin(angle) * radius, 1), opacity: 1, offset: .45 },
-          { transform: point(target.x, target.y, 0), opacity: 0 }
-        ], { duration: 340 + Math.random() * 140, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' });
-        animations.add(animation);
-        animation.onfinish = () => { animations.delete(animation); drop.remove(); };
-      }
-      wobble = highlight.animate([{ scale: '1 1' }, { scale: '1.04 .96', offset: .35 }, { scale: '1 1' }], { duration: 320 });
-    }
-    previous = { link: active, box };
-  }
-  function schedule() {
-    if (!pending) pending = requestAnimationFrame(update);
-  }
-  links.forEach(link => {
-    new MutationObserver(schedule).observe(link, { attributes: true, attributeFilter: ['aria-current'] });
-
-  });
-  new ResizeObserver(schedule).observe(nav);
-  new MutationObserver(schedule).observe(wrap, { attributes: true, attributeFilter: ['class'] });
-  document.fonts?.ready.then(schedule);
-  motion.addEventListener('change', () => { clearDrops(); schedule(); });
-  schedule();
-}
-initGooeyEffect();
-
-// SplitText adaptation: rise, chars, 50ms stagger, 1.25s, view trigger, hover lift.
-function prepareSplitTitle() {
-  const heading = document.querySelector('[data-html="hero.title"]');
-  if (!heading) return;
-  prepareSplitTitle.cleanup?.();
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const label = heading.textContent;
-  heading.setAttribute('aria-label', label);
-  const content = document.createElement('span');
-  content.className = 'split-content';
-  content.setAttribute('aria-hidden', 'true');
-  while (heading.firstChild) content.append(heading.firstChild);
-  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  const letters = [];
-  for (const node of nodes) {
-    const fragment = document.createDocumentFragment();
-    for (const token of node.textContent.split(/(\s+)/)) {
-      if (!token) continue;
-      if (/^\s+$/.test(token)) { fragment.append(document.createTextNode(token)); continue; }
-      const word = document.createElement('span');
-      word.className = 'split-word';
-      const segments = typeof Intl.Segmenter === 'function'
-        ? [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'grapheme' }).segment(token)].map(part => part.segment)
-        : Array.from(token);
-      for (const letter of segments) {
-        const outer = document.createElement('span');
-        outer.className = 'split-char';
-        const inner = document.createElement('span');
-        inner.className = 'split-letter';
-        inner.textContent = letter;
-        outer.append(inner); word.append(outer); letters.push(outer);
-      }
-      fragment.append(word);
-    }
-    node.replaceWith(fragment);
-  }
-  heading.append(content);
-  let animations = [];
-  let disposed = false;
-  let observer;
-  function finish() {
-    if (disposed) return;
-    heading.classList.add('split-complete');
-    heading.dispatchEvent(new CustomEvent('splittext:complete', { detail: { text: label } }));
-  }
-  function reveal() {
-    if (disposed) return;
-    observer?.disconnect();
-    if (motion.matches || !heading.animate) { finish(); return; }
-    animations = letters.map((letter, index) => letter.animate([
-      { opacity: 0, transform: 'translateY(40px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 1250, delay: index * 50, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }));
-    Promise.all(animations.map(animation => animation.finished)).then(() => {
-      animations.forEach(animation => animation.cancel());
-      finish();
-    }).catch(() => {});
-  }
-  function onMotion(event) {
-    if (event.matches) { observer?.disconnect(); animations.forEach(animation => animation.cancel()); finish(); }
-  }
-  heading.classList.remove('split-complete');
-  motion.addEventListener('change', onMotion);
-  prepareSplitTitle.cleanup = () => {
-    disposed = true; observer?.disconnect(); animations.forEach(animation => animation.cancel());
-    motion.removeEventListener('change', onMotion);
-  };
-  if (motion.matches) finish();
-  else {
-    observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) reveal();
-    }, { threshold: .1, rootMargin: '-100px 0px' });
-    (document.fonts?.ready || Promise.resolve()).then(() => {
-      if (!disposed) observer.observe(heading);
-    });
-  }
-}
