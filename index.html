@@ -26,9 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/gooey-nav.css">
   <link rel="stylesheet" href="assets/css/editorial.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/editorial.js" defer></script>
   <script type="module" src="assets/js/galaxy.js"></script>
   <script type="module" src="assets/js/depth-carousel.js"></script>
   <script type="module" src="assets/js/logo-loop.js"></script>
@@ -38,24 +38,16 @@
 
   <header class="site-header gooey-header" data-header>
     <div class="nav-wrap gooey-shell">
-      <a class="brand" href="#home" aria-label="Carol Dupino Pereira — beranda">
-        <span class="brand-mark">C</span>
-
-      </a>
-
-      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav" data-menu-button>
-        <span></span><span></span>
-      </button>
-
-      <nav class="main-nav gooey-nav gooey-nav--framed" id="main-nav" aria-label="Navigasi utama" data-menu>
-        <a href="#home" aria-current="location"><span class="gooey-label" data-text="nav.home">Beranda</span></a>
-        <a href="#about"><span class="gooey-label" data-text="nav.about">Tentang</span></a>
-        <a href="#learning"><span class="gooey-label" data-text="nav.learning">Mata Kuliah</span></a>
-        <a href="#projects"><span class="gooey-label" data-text="nav.projects">Proyek</span></a>
-        <a href="#certificates"><span class="gooey-label" data-text="nav.certificates">Sertifikat</span></a>
-        <a href="#contact"><span class="gooey-label" data-text="nav.contact">Kontak</span></a>
+      <a class="editorial-mobile-brand" href="#home">CAROL</a>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav" data-menu-button><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama" data-menu>
+        <a href="#home" aria-current="location">HOME</a>
+        <a href="#about">ABOUT ME</a>
+        <a href="#home" class="editorial-logo" aria-label="Carol Dupino Pereira — Home">CAROL</a>
+        <a href="#reading">READING</a>
+        <a href="#letter">JOURNAL</a>
       </nav>
-
+      <a class="editorial-contact" href="#contact">CONTACT <span aria-hidden="true">↗</span></a>
       <div class="language-switcher" aria-label="Pilih bahasa">
         <button class="language-button is-active" type="button" data-language="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia" aria-pressed="true"><img src="assets/icons/flags/id.svg" alt="" aria-hidden="true"></button>
         <button class="language-button" type="button" data-language="en" aria-label="English" title="English" aria-pressed="false"><img src="assets/icons/flags/gb.svg" alt="" aria-hidden="true"></button>
@@ -71,19 +63,29 @@
         <h1 class="editorial-name" aria-label="Carol Dupino Pereira"><span>CAROL</span><span>DUPINO</span><span>PEREIRA</span></h1>
         <div class="editorial-portrait"><img src="assets/images/carol-suit-cutout.png" alt="Carol Dupino Pereira mengenakan jas hitam dan kacamata" width="1086" height="1448" fetchpriority="high"></div>
         <div class="editorial-intro">
-          <p class="editorial-kicker">DATA SCIENCE / ITSB</p>
-          <p class="editorial-statement" data-text="hero.eyebrow">Data, kode, dan rasa ingin tahu</p>
+          <p class="editorial-kicker">STUDENT <b>/</b> THINKER <b>/</b><br>DATA EXPLORER</p>
+          <p class="editorial-statement">Data, ideas,<br>and a curious<br>mind for<br>tomorrow.</p>
           <span class="editorial-rule" aria-hidden="true"></span>
           <p data-text="hero.intro">Mahasiswa Sains Data di ITSB yang mengeksplorasi pola, membangun eksperimen, dan mengubah proses belajar menjadi karya.</p>
           <a href="#about" class="editorial-link"><span data-text="hero.link">Kenali saya lebih dekat</span> ↗</a>
         </div>
-        <a class="editorial-project" href="projects/intellecta/index.html">
-          <span class="editorial-kicker">01 / SELECTED PROJECT</span>
-          <span class="editorial-project-symbol" aria-hidden="true">i<span>↗</span></span>
-          <strong>Intellecta</strong>
-          <span>Data exploration · Prototype</span>
-        </a>
-        <a class="editorial-contact" href="#contact"><span data-text="nav.contact">Kontak</span><span aria-hidden="true">↗</span></a>
+        <aside class="editorial-sidebar" aria-label="Reading and journal">
+          <section class="editorial-reading" id="reading" aria-labelledby="reading-title">
+            <p class="editorial-kicker" id="reading-title">THE READING ROOM</p>
+            <a class="editorial-book" href="#learning" aria-label="Explore Carol's learning journey">
+              <img src="assets/images/learning-notebook.svg" alt="Notebook cover: Notes on Learning, Carol Dupino Pereira" width="240" height="310">
+              <span class="book-caption">Catatan perjalanan belajar <span aria-hidden="true">↗</span></span>
+            </a>
+            <p class="editorial-book-meta">Notes by Carol <span>Data / Code / Curiosity</span></p>
+          </section>
+          <article class="editorial-letter" id="letter" aria-labelledby="letter-title">
+            <div class="letter-heading"><h2 id="letter-title">A LETTER TO TOMORROW</h2><span class="letter-badge">LETTER<br>03 / 04</span></div>
+            <p>Dear tomorrow,</p>
+            <p>A question, a few lines of code, and something new to learn. One small step at a time.</p>
+            <a href="#contact" class="letter-send">LET’S TALK <span aria-hidden="true">↗</span></a>
+            <span class="letter-signature">Carol Dupino Pereira</span>
+          </article>
+        </aside>
         <div class="editorial-bottom"><span>CAROL DUPINO PEREIRA</span><a href="#about">SCROLL TO EXPLORE ↓</a><span>PORTFOLIO / 2026</span></div>
       </div>
     </section>
