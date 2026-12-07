@@ -84,3 +84,5 @@ The opening uses Carol Dupino Pereira's full name and transparent portrait. The 
 Run `python -m http.server 8000 --bind 127.0.0.1` from this directory and open http://localhost:8000, or use VS Code Live Server. No build or package install is required. The former gooey navigation and cursor controller were removed from main.js to avoid competing handlers; the old gooey stylesheet is no longer loaded.
 
 Verified: JavaScript syntax, local files and anchors, CSS parsing, and simulated scroll/cursor/reset/reduced-motion behavior. Visual browser verification remains pending.
+
+Latest editorial revision: navigation uses HOME / ABOUT ME / CAROL / BOOKS / JOURNAL with a CONTACT pill. The book card is labeled The Latest Book / Also by Carol and remains explicitly a notebook cover concept. The letter links SEAL & SEND to the existing contact section. The role labels follow the requested editorial copy. PEREIRA is solid charcoal. Browser access was unavailable during final verification; desktop/mobile visual inspection remains pending.

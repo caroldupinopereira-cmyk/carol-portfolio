@@ -21,7 +21,7 @@
 .editorial-name span { display: block; }
 .editorial-name span:first-child { color: var(--editorial-accent); }
 .editorial-name span:nth-child(2) { margin-left: 22%; }
-.editorial-name span:last-child { margin-left: 28%; color: transparent; -webkit-text-stroke: 2px var(--editorial-ink); }
+.editorial-name span:last-child { margin-left: 28%; color: var(--editorial-ink); }
 .editorial-portrait { position: absolute; z-index: 2; bottom: 45px; left: 27%; width: 43%; height: 90%; pointer-events: none; transform-origin: center bottom; }
 .editorial-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .editorial-intro { position: absolute; z-index: 3; top: 33%; left: 3%; width: 21%; max-width: 265px; }
@@ -30,6 +30,8 @@
 .editorial-statement { margin: 16px 0; font-size: clamp(23px, 2.1vw, 31px); line-height: 1.15; letter-spacing: -.04em; }
 .editorial-rule { display: block; width: 36px; height: 2px; background: var(--editorial-accent); margin: 24px 0; }
 .editorial-intro > p:not([class]) { font-size: 12px; color: #777169; line-height: 1.8; }
+.editorial-bio-name { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.editorial-book-note { margin: 5px 0 0; color: #777169; font-size: 9px; line-height: 1.5; }
 .editorial-link { color: inherit; font-size: 11px; text-decoration: none; padding-bottom: 5px; border-bottom: 1px solid var(--editorial-accent); }
 .editorial-sidebar { position: absolute; z-index: 3; top: 30px; right: 3%; width: 24%; display: grid; gap: 24px; }
 .editorial-reading { scroll-margin-top: 120px; }
@@ -72,7 +74,6 @@
  .editorial-stage { min-height: 0; height: auto; padding: 0 20px 65px; display: flex; flex-direction: column; }
  .hero .editorial-name { position: relative; inset: auto; font-size: 17.5vw; line-height: .91; }
  .editorial-name span:nth-child(2), .editorial-name span:last-child { margin-left: 7%; }
- .editorial-name span:last-child { -webkit-text-stroke-width: 1px; }
  .editorial-portrait { position: relative; inset: auto; width: 95%; height: clamp(340px, 100vw, 530px); margin: -55px auto 0; }
  .editorial-intro { position: relative; inset: auto; width: 100%; max-width: none; margin-top: 20px; }
  .editorial-statement { font-size: 32px; }
@@ -87,10 +88,10 @@
  .editorial-book, .editorial-contact, .editorial-book img, .editorial-contact > span, .letter-send, .main-nav { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s, background .3s, opacity .25s; }
  .editorial-portrait { transform: translate3d(var(--portrait-x, 0px), calc(var(--portrait-y, 0px) + var(--scroll-portrait, 0px)), 0) rotate(var(--portrait-tilt, 0deg)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
  .hero .editorial-name { transform: translate3d(var(--name-x, 0px), calc(var(--name-y, 0px) + var(--scroll-name, 0px)), 0); transition: transform .8s cubic-bezier(.22,1,.36,1); }
- .editorial-intro { transform: translateY(var(--scroll-side, 0px)); }
- .editorial-sidebar { transform: translateY(var(--scroll-side, 0px)); }
+ .editorial-intro { transform: translateY(var(--scroll-side, 0px)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
+ .editorial-sidebar { transform: translateY(var(--scroll-side, 0px)); transition: transform .7s cubic-bezier(.22,1,.36,1); }
  @media (hover: hover) {
-  .editorial-book:hover { transform: translateY(-5px); box-shadow: 0 15px 32px #30263c14; }
+  .editorial-book:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 15px 32px #30263c14; }
   .editorial-book:hover img { transform: scale(1.045) rotate(-3deg); }
   .editorial-contact:hover { background: #eeeadf; }
   .editorial-contact:hover > span { transform: rotate(45deg); }
