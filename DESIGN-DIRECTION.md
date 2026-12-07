@@ -64,3 +64,7 @@ Pembuka mengikuti referensi editorial pengguna: krem #f7f5f1, oranye merah #ff48
 
 ### Pembersihan pembuka
 Kode video, parallax portrait, SplitText judul, efek gooey, dan modul lanyard yang tidak digunakan dihapus. Aturan hero lama di style.css dibuang sehingga editorial.css menjadi sumber gaya pembuka. Ukuran nama disesuaikan agar tidak terpotong; foto memakai tampilan normal dengan latar putih asli, tanpa multiply. Aset video dan kartu lama tetap disimpan sebagai sumber, tidak dimuat halaman. Pemeriksaan sintaks JS, CSS, dan referensi lokal lolos; tampilan browser belum diverifikasi.
+
+
+### Foto di depan nama
+Foto pembuka memakai carol-suit-cutout.png dengan alpha transparan. Nama berada pada z-index 0 dan foto pada z-index 2 tanpa blend mode, sehingga tubuh menutupi huruf sementara area luar siluet tetap menampilkan nama. Di HP foto menumpuk 65px ke area nama. Foto sumber tetap disimpan.
