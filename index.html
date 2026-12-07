@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261207-light-2">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=20261207-light-2">
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261207-bi-skills-7">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=20261207-bi-skills-7">
+  <script src="assets/js/main.js?v=20261207-bi-skills-7" defer></script>
   <script src="assets/js/editorial.js" defer></script>
   <script type="module" src="assets/js/depth-carousel.js"></script>
   <script type="module" src="assets/js/logo-loop.js"></script>
@@ -42,6 +42,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Navigasi utama" data-menu>
         <a href="#home" aria-current="location" data-text="nav.home">Beranda</a>
         <a href="#about" data-text="nav.about">Tentang</a>
+        <a href="#skills" data-text="nav.skills">Keahlian</a>
         <a href="#learning" data-text="nav.learning">Mata Kuliah</a>
         <a href="#home" class="editorial-logo" aria-label="Carol Dupino Pereira — beranda">CAROL</a>
         <a href="#projects" data-text="nav.projects">Proyek</a>
@@ -125,6 +126,20 @@
             </div>
           </aside>
         </div>
+        <section class="skills-block" id="skills" aria-labelledby="skills-title">
+          <div class="skills-heading">
+            <p class="eyebrow" data-text="skills.eyebrow">Alat yang saya gunakan</p>
+            <h3 id="skills-title" data-text="skills.title">Keahlian</h3>
+            <p data-text="skills.intro">Alat yang saya gunakan untuk mengolah, menganalisis, dan memvisualisasikan data.</p>
+          </div>
+          <ul class="skills-grid">
+            <li class="skill-card"><span class="skill-symbol" aria-hidden="true"><img src="assets/icons/excel.svg" alt="" width="42" height="42" loading="lazy"></span><span class="skill-category" data-text="skills.excelCategory">Spreadsheet</span><h4>Microsoft Excel</h4><p data-text="skills.excel">Mengolah data dalam tabel, menggunakan rumus, dan membuat grafik.</p></li>
+            <li class="skill-card"><span class="skill-symbol" aria-hidden="true"><img src="assets/icons/python.svg" alt="" width="42" height="42" loading="lazy"></span><span class="skill-category" data-text="skills.pythonCategory">Pemrograman</span><h4>Python</h4><p data-text="skills.python">Menulis kode untuk mengolah data dan mengeksplorasi analisis.</p></li>
+            <li class="skill-card"><span class="skill-symbol" aria-hidden="true"><img src="assets/icons/rstudio.svg" alt="" width="42" height="42" loading="lazy"></span><span class="skill-category" data-text="skills.rCategory">Statistika</span><h4>R / RStudio</h4><p data-text="skills.r">Mengerjakan analisis statistika dan visualisasi data dengan R melalui RStudio.</p></li>
+            <li class="skill-card"><span class="skill-symbol" aria-hidden="true"><img src="assets/icons/tableau.svg" alt="" width="42" height="42" loading="lazy"></span><span class="skill-category" data-text="skills.tableauCategory">Visualisasi Data</span><h4>Tableau</h4><p data-text="skills.tableau">Membuat visualisasi data dan dashboard interaktif untuk menyampaikan hasil analisis.</p></li>
+            <li class="skill-card"><span class="skill-symbol" aria-hidden="true"><img src="assets/icons/powerbi.svg" alt="" width="42" height="42" loading="lazy"></span><span class="skill-category" data-text="skills.powerbiCategory">Business Intelligence</span><h4>Microsoft Power BI</h4><p data-text="skills.powerbi">Mengolah data menjadi laporan visual dan dashboard untuk membantu membaca informasi.</p></li>
+          </ul>
+        </section>
       </div>
     </section>
 

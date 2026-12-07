@@ -372,6 +372,46 @@ Object.entries({
   pt: "Ver o processo de desenvolvimento", tet: "Haree prosesu dezenvolvimentu"
 }).forEach(([language, label]) => { translations[language]["project.process"] = label; });
 
+const skillsCopy = {
+  id: {"skills.eyebrow": "Alat yang saya gunakan", "skills.title": "Keahlian", "skills.intro": "Tiga alat yang saya gunakan dalam proses belajar dan mengolah data.", "skills.excelCategory": "Spreadsheet", "skills.pythonCategory": "Pemrograman", "skills.rCategory": "Statistika", "skills.excel": "Mengolah data dalam tabel, menggunakan rumus, dan membuat grafik.", "skills.python": "Menulis kode untuk mengolah data dan mengeksplorasi analisis.", "skills.r": "Mengerjakan analisis statistika dan visualisasi data dengan R melalui RStudio."},
+  en: {"skills.eyebrow": "Tools I use", "skills.title": "Skills", "skills.intro": "Three tools I use to learn and work with data.", "skills.excelCategory": "Spreadsheets", "skills.pythonCategory": "Programming", "skills.rCategory": "Statistics", "skills.excel": "Working with tabular data, formulas, and charts.", "skills.python": "Writing code to process data and explore analysis.", "skills.r": "Statistical analysis and data visualization with R in RStudio."},
+  pt: {"skills.eyebrow": "Ferramentas que utilizo", "skills.title": "Competências", "skills.intro": "Três ferramentas que utilizo para aprender e trabalhar com dados.", "skills.excelCategory": "Planilhas", "skills.pythonCategory": "Programação", "skills.rCategory": "Estatística", "skills.excel": "Organização de dados em tabelas, uso de fórmulas e criação de gráficos.", "skills.python": "Escrita de código para processar dados e explorar análises.", "skills.r": "Análise estatística e visualização de dados com R no RStudio."},
+  tet: {"skills.eyebrow": "Ferramenta ne’ebé hau uza", "skills.title": "Abilidade", "skills.intro": "Ferramenta tolu ne’ebé hau uza atu aprende no servisu ho dadus.", "skills.excelCategory": "Planilla", "skills.pythonCategory": "Programasaun", "skills.rCategory": "Estatístika", "skills.excel": "Organiza dadus iha tabela, uza fórmula no kria gráfiku.", "skills.python": "Hakerek kódigu atu prosesu dadus no esplora análize.", "skills.r": "Análize estatístika no vizualizasaun dadus ho R iha RStudio."}
+};
+const visualizationSkillsCopy = {
+  "id": {
+    "skills.intro": "Alat yang saya gunakan untuk mengolah, menganalisis, dan memvisualisasikan data.",
+    "skills.tableauCategory": "Visualisasi Data",
+    "skills.powerbiCategory": "Business Intelligence",
+    "skills.tableau": "Membuat visualisasi data dan dashboard interaktif untuk menyampaikan hasil analisis.",
+    "skills.powerbi": "Mengolah data menjadi laporan visual dan dashboard untuk membantu membaca informasi."
+  },
+  "en": {
+    "skills.intro": "Tools I use to process, analyze, and visualize data.",
+    "skills.tableauCategory": "Data Visualization",
+    "skills.powerbiCategory": "Business Intelligence",
+    "skills.tableau": "Creating data visualizations and interactive dashboards to communicate analysis.",
+    "skills.powerbi": "Turning data into visual reports and dashboards to make information easier to understand."
+  },
+  "pt": {
+    "skills.intro": "Ferramentas que utilizo para processar, analisar e visualizar dados.",
+    "skills.tableauCategory": "Visualização de Dados",
+    "skills.powerbiCategory": "Business Intelligence",
+    "skills.tableau": "Criação de visualizações de dados e dashboards interativos para comunicar análises.",
+    "skills.powerbi": "Transformação de dados em relatórios visuais e dashboards para facilitar a compreensão."
+  },
+  "tet": {
+    "skills.intro": "Ferramenta ne’ebé hau uza atu prosesu, analiza no vizualiza dadus.",
+    "skills.tableauCategory": "Vizualizasaun Dadus",
+    "skills.powerbiCategory": "Business Intelligence",
+    "skills.tableau": "Kria vizualizasaun dadus no dashboard interativu atu apresenta rezultadu análize.",
+    "skills.powerbi": "Transforma dadus ba relatóriu vizuál no dashboard atu ajuda komprende informasaun."
+  }
+};
+Object.entries(visualizationSkillsCopy).forEach(([language, copy]) => Object.assign(skillsCopy[language], copy));
+Object.entries(skillsCopy).forEach(([language, copy]) => Object.assign(translations[language], copy));
+Object.entries({id: "Keahlian", en: "Skills", pt: "Competências", tet: "Abilidade"}).forEach(([language, label]) => { translations[language]["nav.skills"] = label; });
+
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-button]");
 const menu = document.querySelector("[data-menu]");

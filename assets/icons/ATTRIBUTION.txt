@@ -1,0 +1,17 @@
+Application icon sources
+
+excel.svg: vscode-icons, file_type_excel.svg
+https://github.com/vscode-icons/vscode-icons/blob/master/icons/file_type_excel.svg
+License notice: vscode-icons-LICENSE.txt
+
+python.svg and rstudio.svg: Devicon, original color icons
+https://github.com/devicons/devicon/blob/master/icons/python/python-original.svg
+https://github.com/devicons/devicon/blob/master/icons/rstudio/rstudio-original.svg
+License notice: devicon-LICENSE.txt
+
+Application names and logos belong to their respective owners.
+
+tableau.svg and powerbi.svg: SVG Logos (gilbarbara/logos)
+https://github.com/gilbarbara/logos/blob/main/logos/tableau-icon.svg
+https://github.com/gilbarbara/logos/blob/main/logos/microsoft-power-bi.svg
+License notice: logos-LICENSE.txt
