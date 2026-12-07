@@ -28,7 +28,13 @@ if (root) {
   const prev = document.createElement('button'), next = document.createElement('button');
   for (const [button, direction] of [[prev, 'prev'], [next, 'next']]) {
     button.type = 'button'; button.className = `depth-carousel__arrow depth-carousel__arrow--${direction}`;
-    button.textContent = direction === 'prev' ? '←' : '→'; root.append(button);
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'ui-arrow'); icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('width', '20'); icon.setAttribute('height', '20');
+    icon.setAttribute('aria-hidden', 'true'); icon.setAttribute('focusable', 'false');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `assets/icons/arrows.svg#${direction === 'prev' ? 'left' : 'right'}`);
+    icon.append(use); button.append(icon); root.append(button);
   }
   const dots = document.createElement('div'); dots.className = 'depth-carousel__dots';
   const indicators = cards.map((card, index) => {

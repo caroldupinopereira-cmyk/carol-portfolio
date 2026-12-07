@@ -248,3 +248,34 @@ body { font-family: var(--sans); color: var(--text-heading); }
 .skill-card p { margin: 0; color: var(--text-body); font-size: 13px; line-height: 1.85; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .skill-card { transition: transform .3s, border-color .3s; } .skill-card:hover { transform: translateY(-4px); border-color: #3454d170; } }
 @media (max-width: 700px) { .skills-block { margin-top: 44px; padding-top: 28px; } .skills-grid { grid-template-columns: 1fr; gap: 14px; } .skill-card { padding: 24px; } }
+
+/* Course icons share one vector sprite and inherit the section's cobalt accent. */
+.course-icon svg { display: block; width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+ .course-icon svg { transition: transform .3s; }
+ .course-item:hover .course-icon svg { transform: translateY(-2px); }
+}
+
+/* Larger, filled subject illustrations replace the previous thin line symbols. */
+.galaxy-sections .course-icon { width: 64px; height: 64px; border-radius: 16px; color: var(--course-color, #3454d1); background: var(--course-tint, #edf0fe); border-color: transparent; }
+.course-icon--programming, .course-icon--structures { --course-color: #3454d1; --course-tint: #edf0fe; }
+.course-icon--operations, .course-icon--computational { --course-color: #7047b8; --course-tint: #f1ecf9; }
+.course-icon--probability, .course-icon--spatial { --course-color: #087f75; --course-tint: #e7f4f0; }
+.course-icon--industry { --course-color: #b95125; --course-tint: #fbefe5; }
+.course-icon--timeseries { --course-color: #2567ad; --course-tint: #eaf2fb; }
+@media (max-width: 700px) { .galaxy-sections .course-icon { width: 60px; height: 60px; } }
+
+/* Shared arrow family: consistent geometry, weight and alignment everywhere. */
+.ui-arrow { display: inline-block; width: 20px; height: 20px; flex: 0 0 auto; vertical-align: -.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.editorial-contact .ui-arrow { width: 19px; height: 19px; }
+.editorial-link > .ui-arrow, .editorial-bottom .ui-arrow, .footer-inner .ui-arrow { width: 16px; height: 16px; }
+.upload-symbol .ui-arrow { width: 26px; height: 26px; }
+.certificate-pdf::after { right: 34px; }
+.certificate-pdf::before { content: ''; position: absolute; right: 16px; top: 13px; width: 13px; height: 13px; background: currentColor; mask: url('../icons/arrow-up-right.svg') center / contain no-repeat; -webkit-mask: url('../icons/arrow-up-right.svg') center / contain no-repeat; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+ .work-footer .ui-arrow, .certificate-copy > a > .ui-arrow, .editorial-link > .ui-arrow, .about-next .ui-arrow { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+ .work-card:hover .work-footer .ui-arrow, .certificate-copy > a:hover > .ui-arrow, .editorial-link:hover > .ui-arrow, .about-next:hover .ui-arrow { transform: translate(2px, -2px); }
+ .depth-carousel__arrow .ui-arrow { transition: transform .25s; }
+ .depth-carousel__arrow--prev:hover .ui-arrow { transform: translateX(-2px); }
+ .depth-carousel__arrow--next:hover .ui-arrow { transform: translateX(2px); }
+}
