@@ -1,5 +1,7 @@
 # Arah visual portofolio
 
+> Dokumen ini menyimpan riwayat desain. Sebagian file dan fitur lama yang disebut di bawah telah dihapus pada pembersihan 8 Desember 2026. Daftar kode aktif dan cara preview ada di README.md.
+
 ## Tahap 1 — acuan dari video
 
 Sumber: `assets/videos/hero-background.mp4`, dengan tinjauan cuplikan pada detik 2, 10, dan 22. Ini merupakan tinjauan sampel, bukan pemeriksaan setiap frame.

@@ -28,7 +28,6 @@ const CONFIG = Object.freeze({
   root.style.setProperty('--book-float-duration', `${CONFIG.carousel.floatDuration}ms`);
   root.style.setProperty('--book-float-distance', `${CONFIG.carousel.floatDistance}px`);
   root.style.setProperty('--cursor-size', `${CONFIG.cursor.size}px`);
-  root.style.setProperty('--cursor-hover-size', `${CONFIG.cursor.hoverSize}px`);
   root.style.setProperty('--cursor-hover-scale', CONFIG.cursor.hoverSize / CONFIG.cursor.size);
   function animate(element, frames, options) {
     if (!element?.animate) return Promise.resolve();
@@ -211,7 +210,7 @@ const CONFIG = Object.freeze({
   }
 
   function initScrollReveal() {
-    const elements = [...document.querySelectorAll('main > .galaxy-sections > section, main > section:not(.hero), main > .galaxy-sections > .contact')];
+    const elements = [...document.querySelectorAll('main > .portfolio-sections > section, main > section:not(.hero), main > .portfolio-sections > .contact')];
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       observer.unobserve(entry.target);

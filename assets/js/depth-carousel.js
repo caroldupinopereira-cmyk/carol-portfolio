@@ -15,7 +15,6 @@ if (root) {
   const stage = document.createElement('div');
   stage.className = 'depth-carousel__stage';
   cards.forEach(card => {
-    card.classList.remove('reveal');
     card.classList.add('depth-carousel__card');
     card.querySelectorAll('img').forEach(img => { img.draggable = false; });
     stage.append(card);

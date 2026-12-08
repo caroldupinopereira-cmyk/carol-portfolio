@@ -25,18 +25,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261207-arrows-10">
-  <link rel="stylesheet" href="assets/css/editorial.css?v=20261207-arrows-10">
-  <script src="assets/js/main.js?v=20261207-arrows-10" defer></script>
-  <script src="assets/js/editorial.js" defer></script>
-  <script type="module" src="assets/js/depth-carousel.js?v=20261207-arrows-10"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208-cleanup-11">
+  <link rel="stylesheet" href="assets/css/editorial.css?v=20261208-cleanup-11">
+  <script src="assets/js/main.js?v=20261208-cleanup-11" defer></script>
+  <script src="assets/js/editorial.js?v=20261208-cleanup-11" defer></script>
+  <script type="module" src="assets/js/depth-carousel.js?v=20261208-cleanup-11"></script>
   <script type="module" src="assets/js/logo-loop.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-  <header class="site-header gooey-header" data-header>
-    <div class="nav-wrap gooey-shell">
+  <header class="site-header" data-header>
+    <div class="nav-wrap">
       <a class="editorial-mobile-brand" href="#home">CAROL</a>
       <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav" data-menu-button><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Navigasi utama" data-menu>
@@ -93,11 +93,11 @@
       </div>
     </section>
 
-    <div class="galaxy-sections">
+    <div class="portfolio-sections">
     <section class="section about" id="about" data-profile-section>
       <p class="about-watermark" aria-hidden="true">PROFILE / DATASET</p>
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="section-number">01</p>
           <div>
             <p class="eyebrow" data-text="about.eyebrow">Sedikit tentang perjalanan saya</p>
@@ -106,7 +106,7 @@
         </div>
 
         <div class="profile-layout">
-          <div class="about-story reveal">
+          <div class="about-story">
             <p class="about-lead" data-text="about.lead">Di balik setiap proyek, ada hal baru yang saya pelajari.</p>
             <div class="about-copy">
             <p data-text="about.p1">Saya berasal dari Timor-Leste dan sedang menempuh studi Sains Data di Institut Teknologi Sains Bandung.</p>
@@ -115,7 +115,7 @@
             </div>
             <a class="about-next" href="#learning"><span data-text="about.next">Lihat perjalanan belajar</span><span aria-hidden="true"><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></a>
           </div>
-          <aside class="about-process reveal">
+          <aside class="about-process">
             <div class="about-method">
               <p class="about-method-label" data-text="about.method">Dari ide ke pemahaman</p>
               <ol class="about-steps">
@@ -145,39 +145,39 @@
 
     <section class="section learning" id="learning">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="section-number">02</p>
           <div>
             <p class="eyebrow" data-text="learning.eyebrow">Di ruang kuliah</p>
             <h2 data-text="learning.title">Yang sedang saya pelajari</h2>
           </div>
         </div>
-        <p class="section-intro reveal" data-text="learning.intro">Delapan mata kuliah yang menjadi bagian dari perjalanan belajar saya saat ini.</p>
+        <p class="section-intro" data-text="learning.intro">Delapan mata kuliah yang menjadi bagian dari perjalanan belajar saya saat ini.</p>
         <ol class="course-list">
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">01</span><span class="course-icon course-icon--programming" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#programming"></use></svg></span><div class="course-content"><h3 data-text="course.programming">Pemrograman Sains Data II</h3><p data-text="course.programmingDesc">Pemrograman untuk mengolah data dan menyusun langkah analisis.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">02</span><span class="course-icon course-icon--operations" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#operations"></use></svg></span><div class="course-content"><h3 data-text="course.operations">Riset Operasi</h3><p data-text="course.operationsDesc">Pendekatan matematis untuk optimasi dan pengambilan keputusan.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">03</span><span class="course-icon course-icon--probability" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#probability"></use></svg></span><div class="course-content"><h3 data-text="course.probability">Probabilitas dan Statistika</h3><p data-text="course.probabilityDesc">Peluang, ketidakpastian, dan cara menarik kesimpulan dari data.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">04</span><span class="course-icon course-icon--computational" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#computational"></use></svg></span><div class="course-content"><h3 data-text="course.computational">Sains Komputasi</h3><p data-text="course.computationalDesc">Metode komputasi untuk menyelesaikan persoalan matematis.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">05</span><span class="course-icon course-icon--structures" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#structures"></use></svg></span><div class="course-content"><h3 data-text="course.structures">Struktur Data</h3><p data-text="course.structuresDesc">Cara menyimpan dan mengorganisasi data dalam program.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">06</span><span class="course-icon course-icon--spatial" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#spatial"></use></svg></span><div class="course-content"><h3 data-text="course.spatial">Analisis Data Spasial</h3><p data-text="course.spatialDesc">Pengolahan dan analisis data yang memiliki informasi lokasi.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">07</span><span class="course-icon course-icon--industry" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#industry"></use></svg></span><div class="course-content"><h3 data-text="course.industry">Sains Data Industri</h3><p data-text="course.industryDesc">Penerapan pendekatan sains data dalam konteks industri.</p></div></li>
-          <li class="course-item reveal"><span class="course-number" aria-hidden="true">08</span><span class="course-icon course-icon--timeseries" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#timeseries"></use></svg></span><div class="course-content"><h3 data-text="course.timeseries">Analisis Runtun Waktu</h3><p data-text="course.timeseriesDesc">Pola, tren, dan perubahan data dari waktu ke waktu.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">01</span><span class="course-icon course-icon--programming" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#programming"></use></svg></span><div class="course-content"><h3 data-text="course.programming">Pemrograman Sains Data II</h3><p data-text="course.programmingDesc">Pemrograman untuk mengolah data dan menyusun langkah analisis.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">02</span><span class="course-icon course-icon--operations" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#operations"></use></svg></span><div class="course-content"><h3 data-text="course.operations">Riset Operasi</h3><p data-text="course.operationsDesc">Pendekatan matematis untuk optimasi dan pengambilan keputusan.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">03</span><span class="course-icon course-icon--probability" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#probability"></use></svg></span><div class="course-content"><h3 data-text="course.probability">Probabilitas dan Statistika</h3><p data-text="course.probabilityDesc">Peluang, ketidakpastian, dan cara menarik kesimpulan dari data.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">04</span><span class="course-icon course-icon--computational" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#computational"></use></svg></span><div class="course-content"><h3 data-text="course.computational">Sains Komputasi</h3><p data-text="course.computationalDesc">Metode komputasi untuk menyelesaikan persoalan matematis.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">05</span><span class="course-icon course-icon--structures" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#structures"></use></svg></span><div class="course-content"><h3 data-text="course.structures">Struktur Data</h3><p data-text="course.structuresDesc">Cara menyimpan dan mengorganisasi data dalam program.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">06</span><span class="course-icon course-icon--spatial" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#spatial"></use></svg></span><div class="course-content"><h3 data-text="course.spatial">Analisis Data Spasial</h3><p data-text="course.spatialDesc">Pengolahan dan analisis data yang memiliki informasi lokasi.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">07</span><span class="course-icon course-icon--industry" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#industry"></use></svg></span><div class="course-content"><h3 data-text="course.industry">Sains Data Industri</h3><p data-text="course.industryDesc">Penerapan pendekatan sains data dalam konteks industri.</p></div></li>
+          <li class="course-item"><span class="course-number" aria-hidden="true">08</span><span class="course-icon course-icon--timeseries" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 48 48" focusable="false"><use href="assets/icons/course-icons.svg?v=2#timeseries"></use></svg></span><div class="course-content"><h3 data-text="course.timeseries">Analisis Runtun Waktu</h3><p data-text="course.timeseriesDesc">Pola, tren, dan perubahan data dari waktu ke waktu.</p></div></li>
         </ol>
       </div>
     </section>
 
     <section class="section projects" id="projects">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="section-number">03</p>
           <div>
             <p class="eyebrow" data-text="project.eyebrow">Eksperimen pembelajaran</p>
             <h2 data-text="project.title">Proyek pilihan</h2>
           </div>
         </div>
-        <p class="section-intro reveal" data-text="project.intro">Tempat saya mencoba mengubah konsep yang dipelajari menjadi sesuatu yang dapat digunakan.</p>
+        <p class="section-intro" data-text="project.intro">Tempat saya mencoba mengubah konsep yang dipelajari menjadi sesuatu yang dapat digunakan.</p>
 
-        <article class="project-feature reveal">
+        <article class="project-feature">
           <div class="project-preview" aria-hidden="true">
             <div class="preview-sidebar">
               <strong>INTELLECTA</strong><span>Intelligent BI</span>
@@ -217,33 +217,33 @@
         </article>
 
         <div class="work-library">
-          <div class="work-library-heading reveal">
+          <div class="work-library-heading">
             <div><p class="eyebrow" data-text="work.eyebrow">Arsip proses belajar</p><h3 data-text="work.title">Proyek dan tugas lainnya</h3></div>
             <p data-text="work.intro">Kumpulan eksperimen, penelitian kelompok, dan latihan perkuliahan yang saya simpan di GitHub dan RPubs.</p>
           </div>
           <div class="work-grid">
-            <a class="work-card reveal" href="https://github.com/caroldupinopereira-cmyk/agent-ai-lokal" target="_blank" rel="noopener">
+            <a class="work-card" href="https://github.com/caroldupinopereira-cmyk/agent-ai-lokal" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-github"><img src="assets/icons/github.svg" alt="" aria-hidden="true">GitHub</span><i>PY</i></div><h4>Agent AI Lokal</h4><p data-text="work.agent">Eksperimen agent AI offline menggunakan Ollama, Qwen, dan function calling untuk bekerja dengan file serta data lokal.</p><div class="work-footer"><span>Python · Ollama</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal" href="https://github.com/caroldupinopereira-cmyk/Analisis-Penelitian-E-Wallet-Mahasiswa" target="_blank" rel="noopener">
+            <a class="work-card" href="https://github.com/caroldupinopereira-cmyk/Analisis-Penelitian-E-Wallet-Mahasiswa" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-github"><img src="assets/icons/github.svg" alt="" aria-hidden="true">GitHub</span><i>NB</i></div><h4 data-text="work.ewalletTitle">Analisis E-Wallet Mahasiswa</h4><p data-text="work.ewallet">Penelitian kelompok mengenai pola penggunaan e-wallet mahasiswa berdasarkan data survei daring.</p><div class="work-footer"><span>Python · Pandas</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal" href="https://github.com/caroldupinopereira-cmyk/aplikasi-web-PWA" target="_blank" rel="noopener">
+            <a class="work-card" href="https://github.com/caroldupinopereira-cmyk/aplikasi-web-PWA" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-github"><img src="assets/icons/github.svg" alt="" aria-hidden="true">GitHub</span><i>TS</i></div><h4 data-text="work.pwaTitle">Aplikasi Administrasi PWA</h4><p data-text="work.pwa">Eksplorasi aplikasi administrasi internal berbasis React, TypeScript, Vinext, dan Cloudflare.</p><div class="work-footer"><span>React · TypeScript</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal is-rpubs" href="https://rpubs.com/Dupino/1388657" target="_blank" rel="noopener">
+            <a class="work-card is-rpubs" href="https://rpubs.com/Dupino/1388657" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-rpubs"><img src="assets/icons/rproject.svg" alt="" aria-hidden="true">RPubs</span><i>R</i></div><h4>UAS Statistics</h4><p data-text="work.statistics">Analisis dataset dan ringkasan statistika dasar sebagai tugas akhir mata kuliah.</p><div class="work-footer"><span>R · Statistics</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal is-rpubs" href="https://rpubs.com/Dupino/1381898" target="_blank" rel="noopener">
+            <a class="work-card is-rpubs" href="https://rpubs.com/Dupino/1381898" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-rpubs"><img src="assets/icons/rproject.svg" alt="" aria-hidden="true">RPubs</span><i>R</i></div><h4>Study Cases</h4><p data-text="work.studyCases">Latihan studi kasus mengenai confidence interval, pemilihan uji statistik, dan visualisasi perbandingan.</p><div class="work-footer"><span>R · Confidence Interval</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal is-rpubs" href="https://rpubs.com/Dupino/1377571" target="_blank" rel="noopener">
+            <a class="work-card is-rpubs" href="https://rpubs.com/Dupino/1377571" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-rpubs"><img src="assets/icons/rproject.svg" alt="" aria-hidden="true">RPubs</span><i>R</i></div><h4 data-text="work.probabilityTitle">Distribusi Probabilitas</h4><p data-text="work.probability">Latihan mengenai variabel diskrit, kontinu, dan representasi distribusi probabilitas.</p><div class="work-footer"><span>R · Probability</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal is-rpubs" href="https://rpubs.com/Dupino/1381967" target="_blank" rel="noopener">
+            <a class="work-card is-rpubs" href="https://rpubs.com/Dupino/1381967" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-rpubs"><img src="assets/icons/rproject.svg" alt="" aria-hidden="true">RPubs</span><i>R</i></div><h4 data-text="work.linearTitle">Aljabar Linear</h4><p data-text="work.linear">Implementasi sistem persamaan linear, matriks, determinan, dan visualisasi konsep aljabar linear.</p><div class="work-footer"><span>R · Linear Algebra</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
-            <a class="work-card reveal is-rpubs" href="https://rpubs.com/Dupino/1426724" target="_blank" rel="noopener">
+            <a class="work-card is-rpubs" href="https://rpubs.com/Dupino/1426724" target="_blank" rel="noopener">
               <div class="work-source"><span class="work-platform is-rpubs"><img src="assets/icons/rproject.svg" alt="" aria-hidden="true">RPubs</span><i>R</i></div><h4 data-text="work.midtermTitle">UTS Pemrograman Sains Data</h4><p data-text="work.midterm">Dokumentasi latihan dan penyelesaian tugas ujian tengah semester pemrograman Sains Data.</p><div class="work-footer"><span>R · Data Science</span><span><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></div>
             </a>
           </div>
@@ -253,17 +253,17 @@
 
     <section class="section certificates" id="certificates">
       <div class="container">
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="section-number">04</p>
           <div>
             <p class="eyebrow" data-text="cert.eyebrow">Catatan perjalanan</p>
             <h2 data-text="cert.title">Sertifikat belajar</h2>
           </div>
         </div>
-        <p class="section-intro reveal" data-text="cert.intro">Beberapa kelas yang pernah saya ikuti untuk menambah wawasan di luar perkuliahan.</p>
+        <p class="section-intro" data-text="cert.intro">Beberapa kelas yang pernah saya ikuti untuk menambah wawasan di luar perkuliahan.</p>
 
         <div class="certificate-grid">
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image" href="assets/certificates/ai-ready-asean-completion.pdf" target="_blank" rel="noopener">
               <img src="assets/certificates/ai-youth-completion-preview.png" alt="AI Ready ASEAN — Certificate of Completion, Carol Dupino Pereira" loading="lazy" width="1000" height="707">
             </a>
@@ -273,7 +273,7 @@
               <a href="assets/certificates/ai-ready-asean-completion.pdf" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image" href="assets/certificates/bisa-ai-data-science.jpg" target="_blank" rel="noopener">
               <img src="assets/certificates/bisa-ai-data-science.jpg" alt="Sertifikat kelas Data Science dari BISA.AI" loading="lazy">
             </a>
@@ -283,7 +283,7 @@
               <a href="assets/certificates/bisa-ai-data-science.jpg" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image" href="assets/certificates/bisa-ai-artificial-intelligence.png" target="_blank" rel="noopener">
               <img src="assets/certificates/bisa-ai-artificial-intelligence.png" alt="Sertifikat kelas Artificial Intelligence dari BISA.AI" loading="lazy">
             </a>
@@ -293,7 +293,7 @@
               <a href="assets/certificates/bisa-ai-artificial-intelligence.png" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image certificate-pdf" href="assets/certificates/oracle-ai-foundations.pdf" target="_blank" rel="noopener">
               <span>OCI</span><small>AI Foundations</small>
             </a>
@@ -303,7 +303,7 @@
               <a href="assets/certificates/oracle-ai-foundations.pdf" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image certificate-pdf is-oracle" href="assets/certificates/oracle-cloud-foundations.pdf" target="_blank" rel="noopener">
               <span>OCI</span><small>Cloud Foundations</small>
             </a>
@@ -313,7 +313,7 @@
               <a href="assets/certificates/oracle-cloud-foundations.pdf" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image certificate-pdf is-oracle-fusion" href="assets/certificates/oracle-fusion-ai-agent-studio.pdf" target="_blank" rel="noopener">
               <span>AI</span><small>Agent Studio</small>
             </a>
@@ -323,7 +323,7 @@
               <a href="assets/certificates/oracle-fusion-ai-agent-studio.pdf" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image certificate-pdf is-algebra" href="assets/certificates/itsb-international-webinar-algebra.pdf" target="_blank" rel="noopener">
               <span>∑</span><small>International Webinar</small>
             </a>
@@ -333,7 +333,7 @@
               <a href="assets/certificates/itsb-international-webinar-algebra.pdf" target="_blank" rel="noopener"><span data-text="cert.view">Lihat sertifikat</span> <svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></a>
             </div>
           </article>
-          <article class="certificate-card reveal">
+          <article class="certificate-card">
             <a class="certificate-image certificate-pdf is-talkshow" href="assets/certificates/itsb-ai-business-transformation-talkshow.pdf" target="_blank" rel="noopener">
               <span>AI</span><small>Business Talkshow</small>
             </a>
@@ -349,13 +349,13 @@
 
     <section class="contact" id="contact">
       <div class="container contact-grid">
-        <div class="contact-intro reveal">
+        <div class="contact-intro">
           <p class="eyebrow light" data-text="contact.eyebrow">Mari saling mengenal</p>
           <h2 data-html="contact.title">Terima kasih sudah<br><em>berkunjung.</em></h2>
           <p data-text="contact.text">Saya senang berkenalan dengan teman baru dan berbagi cerita tentang perkuliahan maupun proses belajar data.</p>
           <div class="contact-availability"><i aria-hidden="true"></i><span data-text="contact.availability">Terbuka untuk belajar dan berdiskusi bersama</span></div>
         </div>
-        <div class="contact-hub reveal" aria-label="Pilihan kontak">
+        <div class="contact-hub" aria-label="Pilihan kontak">
           <div class="hub-header"><span>connection_hub</span><span>09 channels</span></div>
           <a class="contact-channel is-email" href="mailto:caroldupinopereira@gmail.com">
             <span class="channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
