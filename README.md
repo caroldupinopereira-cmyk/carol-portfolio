@@ -37,7 +37,7 @@ Buka `http://localhost:8000`. Tidak memerlukan build atau instalasi paket untuk 
 
 Kode Galaxy, navigasi gooey, globe, kartu profil lama, dan dependency Three.js telah dihapus karena tidak dipakai halaman saat ini. CSS komponen lama dan keyframe tanpa pemakai juga dibuang. Terjemahan disatukan ke satu dictionary per bahasa tanpa lapisan penimpaan konten lama.
 
-Foto dan video sumber di `assets/images/` serta `assets/videos/` tetap merupakan arsip aset. Pembuka hanya memakai `carol-suit-cutout.png`; tidak memutar video. `DESIGN-DIRECTION.md` menyimpan riwayat desain, sehingga nama file lama di dokumen tersebut merupakan catatan historis.
+Foto dan video sumber di `assets/images/` serta `assets/videos/` tetap merupakan arsip aset. Pembuka hanya memakai `carol-grayscale-cutout.png`; tidak memutar video. `DESIGN-DIRECTION.md` menyimpan riwayat desain, sehingga nama file lama di dokumen tersebut merupakan catatan historis.
 
 ## Batasan Intellecta
 
