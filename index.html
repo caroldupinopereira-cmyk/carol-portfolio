@@ -28,12 +28,22 @@
   <link rel="stylesheet" href="assets/css/style.css?v=20261208-cleanup-11">
   <link rel="stylesheet" href="assets/css/editorial.css?v=20261208-cleanup-11">
   <script src="assets/js/main.js?v=20261208-cleanup-11" defer></script>
-  <script src="assets/js/editorial.js?v=20261208-cleanup-11" defer></script>
+  <script src="assets/js/editorial.js?v=20261211-editorial-4" defer></script>
   <link rel="stylesheet" href="assets/css/certificate-folders.css?v=20261211-1">
   <script src="assets/js/certificate-folders.js?v=20261211-1" defer></script>
   <script type="module" src="assets/js/logo-loop.js"></script>
+  <link rel="stylesheet" href="assets/css/editorial-motion.css?v=20261211-4">
 </head>
 <body>
+  <svg class="editorial-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="editorial-glyph-outline" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceGraphic" operator="dilate" radius="0.75" result="expanded"/>
+        <feMorphology in="SourceAlpha" operator="erode" radius="0.75" result="interior"/>
+        <feComposite in="expanded" in2="interior" operator="out"/>
+      </filter>
+    </defs>
+  </svg>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
   <header class="site-header" data-header>
@@ -65,8 +75,8 @@
         <h1 class="editorial-name" aria-label="Carol Dupino Pereira"><span>CAROL</span><span>DUPINO</span><span>PEREIRA</span></h1>
         <div class="editorial-portrait"><img src="assets/images/carol-grayscale-cutout.png" alt="Potret hitam-putih Carol Dupino Pereira mengenakan jas, dasi, dan kacamata" width="1086" height="1448" fetchpriority="high"></div>
         <div class="editorial-intro">
-          <p class="editorial-kicker">AUTHOR <b>/</b> THINKER <b>/</b><br>RESEARCHER</p>
-          <p class="editorial-statement">Stories and ideas<br>for a more<br>thoughtful<br>tomorrow.</p>
+          <p class="editorial-kicker" data-editorial-text="roles">DATA / KODE / RASA INGIN TAHU</p>
+          <p class="editorial-statement" data-editorial-text="statement">Dari rasa ingin tahu, menjadi karya.</p>
           <span class="editorial-rule" aria-hidden="true"></span>
           <p class="editorial-bio-name">Carol Dupino Pereira</p>
           <p data-text="hero.intro">Mahasiswa Sains Data di ITSB yang mengeksplorasi pola, membangun eksperimen, dan mengubah proses belajar menjadi karya.</p>
@@ -74,20 +84,22 @@
         </div>
         <aside class="editorial-sidebar" aria-label="Reading and journal">
           <section class="editorial-reading" id="books" aria-labelledby="books-title">
-            <p class="editorial-kicker" id="books-title">THE LATEST BOOK</p>
-            <a class="editorial-book" href="#learning" aria-label="Notes on Learning — explore Carol’s learning journey">
-              <img src="assets/images/learning-notebook.svg" alt="Notebook cover: Notes on Learning, Carol Dupino Pereira" width="240" height="310">
-              <span class="book-caption">Notes on Learning <span aria-hidden="true"><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></span>
+            <p class="editorial-kicker" id="books-title" data-editorial-text="notebooks">DARI BUKU CATATAN</p>
+            <a class="editorial-book" href="#learning" aria-label="Catatan Belajar">
+              <span class="book-window"><img src="assets/images/learning-notebook.svg" alt="Sampul catatan belajar Carol" width="240" height="310"></span>
+              <span class="book-caption"><span class="book-title">Catatan Belajar</span><span aria-hidden="true">↗</span></span>
             </a>
-            <p class="editorial-book-meta">Also by Carol <span>Data / Code / Curiosity</span></p>
-                      <p class="editorial-book-note">A personal learning notebook · Cover concept</p>
+            <div class="book-toolbar"><p class="editorial-book-meta">01 / 04 <span>Data / Kode / Rasa ingin tahu</span></p><div class="book-controls"><button type="button" class="book-pause" aria-label="Jeda pergantian buku" aria-pressed="false">Ⅱ</button><button type="button" class="book-next" data-editorial-label="next" aria-label="Buku berikutnya">→</button></div></div>
+            <p class="editorial-book-note" data-editorial-text="bookNote">Catatan pribadi tentang proses belajar.</p>
           </section>
           <article class="editorial-letter" id="letter" aria-labelledby="letter-title">
-            <div class="letter-heading"><h2 id="letter-title">A LETTER TO TOMORROW</h2><span class="letter-badge">LETTER<br>03 / 04</span></div>
-            <p>Dear tomorrow,</p>
-            <p>A question, a few lines of code, and something new to learn. One small step at a time.</p>
-            <a href="#contact" class="letter-send">SEAL &amp; SEND <span aria-hidden="true"><svg class="ui-arrow ui-arrow--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#up-right"></use></svg></span></a>
-            <span class="letter-signature">Carol Dupino Pereira</span>
+            <div class="letter-heading"><h2 id="letter-title" data-editorial-text="letterTitle">SURAT UNTUK ESOK</h2><span class="letter-badge" aria-hidden="true">01 / 04</span></div>
+            <div class="letter-scene">
+              <div class="letter-paper"><p data-editorial-text="dear">Untuk diriku di masa depan,</p><p class="letter-message">Hari ini, satu pertanyaan baru. Besok, satu langkah lebih jauh.</p><span class="letter-signature">Carol Dupino Pereira</span></div>
+              <div class="letter-envelope" aria-hidden="true"><span class="envelope-note">CAROL / TOMORROW</span><span class="envelope-pocket"></span><span class="envelope-flap"></span><span class="envelope-seal">C</span></div>
+            </div>
+            <p class="letter-status motion-sr-only" role="status"></p>
+            <button type="button" class="letter-send" aria-expanded="true"><span data-editorial-text="seal">SEGEL UNTUK ESOK</span><span class="letter-action-icon" aria-hidden="true">↗</span></button>
           </article>
         </aside>
         <div class="editorial-bottom"><span>CAROL DUPINO PEREIRA</span><a href="#about">SCROLL TO EXPLORE <svg class="ui-arrow ui-arrow--down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/icons/arrows.svg#down"></use></svg></a><span>PORTFOLIO / 2026</span></div>

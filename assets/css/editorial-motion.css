@@ -1,0 +1,65 @@
+/* Motion study based on the supplied recording; no React runtime required. */
+@property --intro-hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.editorial-splash { position: fixed; inset: 0; z-index: 500; pointer-events: none; }
+.intro-veil { position: absolute; inset: 0; display: grid; place-items: center; background: #151510; color: #f7f5f1; mask-image: radial-gradient(circle at 50% 50%, transparent var(--intro-hole), #000 calc(var(--intro-hole) + 1px)); animation: intro-aperture .65s .85s cubic-bezier(.65,0,.25,1) forwards; }
+.intro-wordmark { font: 900 clamp(58px, 10vw, 145px)/.86 Arial,sans-serif; letter-spacing: -.075em; text-align: left; animation: intro-wordmark-exit .3s .8s both; }
+.intro-wordmark > span { display: block; position: relative; color: transparent; -webkit-text-stroke: 1px #f7f5f1; }
+.intro-wordmark > span:first-child { -webkit-text-stroke-color: #ff482d; }
+.intro-wordmark > span::after { content: attr(data-word); position: absolute; inset: 0; color: #f7f5f1; -webkit-text-stroke: 0; clip-path: inset(100% 0 0); animation: intro-ink .4s .12s forwards; }
+.intro-wordmark > span:first-child::after { color: #ff482d; }
+.intro-skip { position: absolute; bottom: 26px; right: 28px; border: 1px solid #ffffff65; border-radius: 30px; background: #151510; color: #fffdf7; padding: 10px 18px; font: 12px Manrope,sans-serif; cursor: pointer; pointer-events: auto; }
+@keyframes intro-ink { to { clip-path: inset(0); } }
+@keyframes intro-aperture { to { --intro-hole: 160vmax; } }
+@keyframes intro-wordmark-exit { to { opacity: 0; transform: scale(1.05); } }
+.editorial-cursor-trail { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 99; }
+.editorial-cursor-trail polyline { fill: none; stroke: #ff482d; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .7; }
+.motion-cursor.has-label.is-hovering::before { opacity: 1; }
+.motion-cursor.has-label::after { content: attr(data-label); position: absolute; transform: translate(-50%,-50%); color: #fffdf8; font: 8px/1 'IBM Plex Mono',monospace; letter-spacing: .02em; }
+/* Apply tracking once, on the outer glyph. Nested inline blocks otherwise
+   each inherit the negative spacing and make neighboring outlines overlap. */
+.hero .editorial-name > .motion-line { letter-spacing: 0; overflow: visible; }
+.hero .editorial-name .motion-letter,
+.hero .editorial-name .motion-rise,
+.hero .editorial-name .motion-fill { letter-spacing: 0; }
+.hero .editorial-name .motion-letter { margin-right: -.025em; }
+.hero .editorial-name .motion-letter:last-child { margin-right: 0; }
+/* Stroke the original glyph itself, with no duplicate text layers. */
+.editorial-filter-defs { position: absolute; overflow: hidden; pointer-events: none; }
+.hero .editorial-name .motion-fill { -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; }
+.hero .editorial-name .motion-letter.is-near .motion-fill { filter: url(#editorial-glyph-outline); }
+.hero .editorial-book img { animation: none; }
+.book-window { display: block; overflow: hidden; perspective: 900px; padding: 8px 0; }
+.book-caption > .book-title { color: #302b24; font-size: 11px; }
+.book-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+.editorial-reading .book-toolbar, .editorial-reading .editorial-book-note { position: relative; background: #f7f5f1; }
+.book-toolbar .editorial-book-meta { margin: 0; line-height: 1.6; font-family: 'IBM Plex Mono',monospace; font-size: 9px; }
+.book-toolbar .editorial-book-meta > span { display: block; margin-left: 0; }
+.book-controls { display: flex; gap: 4px; flex-shrink: 0; }
+.book-controls button { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; border: 1px solid #d4cfc5; border-radius: 50%; background: transparent; color: #302b24; cursor: pointer; font-size: 14px; }
+.book-controls button:hover, .book-controls button[aria-pressed="true"] { background: #ff482d; border-color: #ff482d; color: #fff; }
+.book-controls button:focus-visible, .letter-send:focus-visible { outline: 2px solid #3454d1; outline-offset: 4px; }
+.editorial-letter { perspective: 1000px; }
+.editorial-letter .letter-heading { margin-bottom: 14px; }
+.editorial-letter .letter-badge { flex-basis: 44px; height: 44px; font-family: 'IBM Plex Mono',monospace; }
+.letter-scene { position: relative; min-height: 180px; perspective: 900px; }
+.letter-paper { position: relative; min-height: 180px; transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.4,0,.2,1), opacity .4s, visibility 0s; }
+.letter-message { position: relative; min-height: 76px; }
+.letter-envelope { position: absolute; inset: 16px 0 16px; background: #dfd5bd; opacity: 0; transform: translateY(25px) scale(.85); transition: opacity .3s .35s, transform .6s .35s; box-shadow: 0 12px 25px #302a2010; pointer-events: none; }
+.envelope-note { position: absolute; top: 20%; left: 10%; right: 10%; height: 70%; background: #fffdf6; font: 8px 'IBM Plex Mono',monospace; text-align: center; padding-top: 16px; }
+.envelope-pocket { position: absolute; inset: 0; background: linear-gradient(30deg,#e7dfca,#eee8d8); clip-path: polygon(0 0,50% 53%,100% 0,100% 100%,0 100%); z-index: 2; }
+.envelope-pocket::after { content: ''; position: absolute; inset: 0; background: #e2d9c3; clip-path: polygon(0 100%,50% 42%,100% 100%); }
+.envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 58%; background: #f0e9d8; clip-path: polygon(0 0,100% 0,50% 100%); transform-origin: 50% 0; transform: rotateX(180deg); transition: transform .55s .75s; z-index: 3; backface-visibility: visible; }
+.envelope-seal { position: absolute; top: 44%; left: 50%; width: 33px; height: 33px; display: grid; place-items: center; border-radius: 50%; background: #ff482d; color: #fffdf8; border: 3px double #ffb09f; font: 600 17px Georgia,serif; z-index: 4; opacity: 0; transform: translate(-50%,-50%) scale(1.6); transition: opacity .2s 1.15s, transform .3s 1.15s; box-shadow: 0 2px 8px #83301a30; }
+.editorial-letter[data-letter-state="sealing"] .letter-paper, .editorial-letter[data-letter-state="sealed"] .letter-paper { transform: rotateX(-85deg) scale(.82); opacity: 0; visibility: hidden; transition-delay: 0s, .15s, .55s; }
+.editorial-letter[data-letter-state="sealing"] .letter-envelope, .editorial-letter[data-letter-state="sealed"] .letter-envelope { opacity: 1; transform: none; }
+.editorial-letter[data-letter-state="sealing"] .envelope-flap, .editorial-letter[data-letter-state="sealed"] .envelope-flap { transform: rotateX(0); }
+.editorial-letter[data-letter-state="sealing"] .envelope-seal, .editorial-letter[data-letter-state="sealed"] .envelope-seal { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.hero .letter-send { background: transparent; border: 0; border-top: 1px solid #e7e1d7; padding: 12px 0 0; cursor: pointer; text-align: left; align-items: center; min-height: 44px; font: 9px/1.5 'IBM Plex Mono',monospace; gap: 12px; }
+.hero .letter-send:disabled { cursor: wait; opacity: .55; }
+.letter-action-icon { color: #ff482d; font-size: 20px; }
+.hero .letter-message .type-output::after { width: 5px; }
+@media (max-width: 700px) { .book-controls button { min-width: 44px; min-height: 44px; } .letter-scene, .letter-paper { min-height: 165px; } .letter-message { min-height: 65px; } .intro-wordmark { font-size: 15vw; } }
+@media (prefers-reduced-motion: reduce) { .editorial-splash, .editorial-cursor-trail { display: none; } .editorial-letter *, .book-window img { transition: none !important; animation: none !important; } }
+@media (pointer: coarse), (hover: none) { .editorial-cursor-trail { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .hero .editorial-name .motion-letter.is-near .motion-fill { filter: none; } }

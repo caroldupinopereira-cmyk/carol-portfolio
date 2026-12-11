@@ -1,11 +1,10 @@
 /* Animation controls; milliseconds and CSS pixels unless noted. */
 const CONFIG = Object.freeze({
-  intro: {letterStagger: 50, letterDuration: 650, linePause: 120, portraitDuration: 650, blockStagger: 120, easing: 'cubic-bezier(.2,.8,.2,1)'},
-  wave: {duration: 6000, stagger: 100, proximity: 120},
+  intro: {letterStagger: 22, letterDuration: 480, portraitDuration: 550, blockStagger: 80, easing: 'cubic-bezier(.2,.8,.2,1)'},
   cursor: {size: 12, hoverSize: 44, lerp: .18},
   parallax: {name: 12, portrait: 6},
-  carousel: {interval: 3500, transition: 350, floatDuration: 4000, floatDistance: 6},
-  typewriter: {speed: 35, deleteSpeed: 20, hold: 3000},
+  carousel: {interval: 4200, outDuration: 270, inDuration: 420},
+  typewriter: {speed: 38},
   reveal: {distance: 30, duration: 650, stagger: 120},
   letters: {
     id: ['Hari ini, satu pertanyaan baru. Besok, satu langkah lebih jauh.', 'Belajar dari data, bertumbuh lewat rasa ingin tahu.', 'Catatan kecil hari ini menjadi kemungkinan untuk esok.'],
@@ -24,27 +23,57 @@ const CONFIG = Object.freeze({
   const running = new Set();
   const root = document.documentElement;
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-  root.style.setProperty('--wave-duration', `${CONFIG.wave.duration}ms`);
-  root.style.setProperty('--book-float-duration', `${CONFIG.carousel.floatDuration}ms`);
-  root.style.setProperty('--book-float-distance', `${CONFIG.carousel.floatDistance}px`);
   root.style.setProperty('--cursor-size', `${CONFIG.cursor.size}px`);
   root.style.setProperty('--cursor-hover-scale', CONFIG.cursor.hoverSize / CONFIG.cursor.size);
   function animate(element, frames, options) {
-    if (!element?.animate) return Promise.resolve();
+    if (!element?.animate || new URLSearchParams(location.search).has('capture')) return Promise.resolve();
     const animation = element.animate(frames, options);
     running.add(animation);
     return animation.finished.catch(() => {}).finally(() => { running.delete(animation); animation.cancel(); });
   }
+  const EDITORIAL = {
+    id: {roles: 'DATA / KODE / RASA INGIN TAHU', statement: 'Dari rasa ingin tahu, menjadi karya.', notebooks: 'DARI BUKU CATATAN', bookNote: 'Catatan pribadi tentang proses belajar.', learning: 'Catatan Belajar', data: 'Membaca Data', code: 'Di Balik Kode', curiosity: 'Ruang Rasa Ingin Tahu', topics: 'Data / Kode / Eksperimen', pause: 'Jeda pergantian buku', resume: 'Lanjutkan pergantian buku', next: 'Buku berikutnya', letterTitle: 'SURAT UNTUK ESOK', dear: 'Untuk diriku di masa depan,', seal: 'SEGEL UNTUK ESOK', reopen: 'BUKA SURAT BERIKUTNYA', sealed: 'Surat sudah disegel untuk esok.', skip: 'Lewati pembuka'},
+    en: {roles: 'DATA / CODE / CURIOSITY', statement: 'From curiosity to something worth sharing.', notebooks: 'FROM MY NOTEBOOKS', bookNote: 'Personal notes from a learning journey.', learning: 'Notes on Learning', data: 'Reading the Data', code: 'Behind the Code', curiosity: 'Room for Curiosity', topics: 'Data / Code / Experiments', pause: 'Pause notebook rotation', resume: 'Resume notebook rotation', next: 'Next notebook', letterTitle: 'A LETTER TO TOMORROW', dear: 'Dear future me,', seal: 'SEAL FOR TOMORROW', reopen: 'OPEN THE NEXT LETTER', sealed: 'Letter sealed for tomorrow.', skip: 'Skip introduction'},
+    pt: {roles: 'DADOS / CÓDIGO / CURIOSIDADE', statement: 'Da curiosidade a algo para partilhar.', notebooks: 'DOS MEUS CADERNOS', bookNote: 'Notas pessoais de uma jornada de aprendizagem.', learning: 'Notas de Aprendizagem', data: 'Ler os Dados', code: 'Por Trás do Código', curiosity: 'Espaço para Curiosidade', topics: 'Dados / Código / Experiências', pause: 'Pausar rotação dos cadernos', resume: 'Retomar rotação dos cadernos', next: 'Próximo caderno', letterTitle: 'UMA CARTA PARA AMANHÃ', dear: 'Ao meu eu do futuro,', seal: 'SELAR PARA AMANHÃ', reopen: 'ABRIR A PRÓXIMA CARTA', sealed: 'Carta selada para amanhã.', skip: 'Saltar introdução'},
+    tet: {roles: 'DADUS / KÓDIGU / KURIOZIDADE', statement: 'Husi kuriozidade, sai obra ida.', notebooks: 'HUSI HA’U NIA NOTA SIRA', bookNote: 'Nota pesoál kona-ba prosesu aprende.', learning: 'Nota Aprendizajen', data: 'Lee Dadus', code: 'Iha Kódigu Nia Kotuk', curiosity: 'Fatin ba Kuriozidade', topics: 'Dadus / Kódigu / Esperimentu', pause: 'Para troka nota', resume: 'Kontinua troka nota', next: 'Nota tuirmai', letterTitle: 'SURAT BA ABAN', dear: 'Ba ha’u iha futuru,', seal: 'SELA BA ABAN', reopen: 'LOKE SURAT TUIRMAI', sealed: 'Surat sela ona ba aban.', skip: 'Liuhusi introdusaun'}
+  };
+  function editorialWords() { return EDITORIAL[document.documentElement.lang] || EDITORIAL.id; }
+  function translateEditorial() {
+    const words = editorialWords();
+    document.querySelectorAll('[data-editorial-text]').forEach(node => { node.textContent = words[node.dataset.editorialText]; });
+    document.querySelectorAll('[data-editorial-label]').forEach(node => { node.setAttribute('aria-label', words[node.dataset.editorialLabel]); });
+  }
+  function playSplash() {
+    let seen = false;
+    try { seen = sessionStorage.getItem('portfolio:editorial-intro') === '1'; } catch {}
+    if ((seen && !new URLSearchParams(location.search).has('intro')) || window.scrollY > 20) return Promise.resolve();
+    try { sessionStorage.setItem('portfolio:editorial-intro', '1'); } catch {}
+    return new Promise(resolve => {
+      const overlay = document.createElement('div'); overlay.className = 'editorial-splash';
+      const veil = document.createElement('div'); veil.className = 'intro-veil';
+      const wordmark = document.createElement('div'); wordmark.className = 'intro-wordmark'; wordmark.setAttribute('aria-hidden', 'true');
+      ['CAROL', 'DUPINO', 'PEREIRA'].forEach(text => { const line = document.createElement('span'); line.dataset.word = text; line.textContent = text; wordmark.append(line); });
+      veil.append(wordmark); overlay.append(veil);
+      const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'intro-skip'; skip.textContent = editorialWords().skip; overlay.append(skip);
+      document.body.append(overlay);
+      let timeout;
+      function dismiss() { clearTimeout(timeout); overlay.remove(); document.removeEventListener('keydown', onKey); reduced.removeEventListener('change', dismiss); resolve(); }
+      function onKey(event) { if (['Escape', 'Tab'].includes(event.key)) dismiss(); }
+      skip.addEventListener('click', dismiss); document.addEventListener('keydown', onKey); reduced.addEventListener('change', dismiss);
+      timeout = setTimeout(dismiss, 1550);
+    });
+  }
   let introVersion = 0, introReady = false;
+  const capture = new URLSearchParams(location.search).has('capture');
   function splitName() {
     name.setAttribute('aria-label', name.getAttribute('aria-label') || name.textContent.trim());
-    [...name.children].forEach((line, lineIndex) => {
+    [...name.children].forEach((line) => {
       const text = line.querySelector(".motion-letter") ? line.getAttribute("data-motion-text") : line.textContent;
       line.setAttribute("data-motion-text", text);
       line.classList.add('motion-line');
       line.setAttribute('aria-hidden', 'true');
       line.replaceChildren();
-      [...text].forEach((character, index) => {
+      [...text].forEach(character => {
         const letter = document.createElement('span');
         letter.className = 'motion-letter';
         const rise = document.createElement('span');
@@ -52,39 +81,32 @@ const CONFIG = Object.freeze({
         const fill = document.createElement('span');
         fill.className = 'motion-fill'; fill.textContent = character;
         rise.append(fill);
-        if (lineIndex > 0) {
-          letter.classList.add('motion-wave');
-          letter.style.setProperty('--wave-delay', `${index * CONFIG.wave.stagger}ms`);
-          const outline = document.createElement('span');
-          outline.className = 'motion-outline'; outline.textContent = character;
-          const wave = document.createElement('span'); wave.className = 'motion-wave-glyph';
-          wave.append(fill, outline); rise.append(wave);
-          const near = outline.cloneNode(true); near.className = 'motion-near-outline'; rise.append(near);
-        }
         letter.append(rise); line.append(letter);
       });
     });
   }
-  async function playIntro() {
+  async function playIntro(withSplash = false) {
     const version = ++introVersion;
     introReady = false;
     running.forEach(animation => animation.cancel());
     hero.classList.remove('motion-wave-ready');
+    if (withSplash && !reduced.matches && !capture && !location.hash) await playSplash();
+    if (version !== introVersion) return;
     let delay = 0;
     const jobs = [];
     name.querySelectorAll('.motion-line').forEach(line => {
       const letters = [...line.querySelectorAll('.motion-rise')];
       letters.forEach((letter, index) => jobs.push(animate(letter, reduced.matches ? [{opacity: 0}, {opacity: 1}] : [{transform: 'translateY(110%)'}, {transform: 'translateY(0)'}], {duration: reduced.matches ? 200 : CONFIG.intro.letterDuration, delay: reduced.matches ? 0 : delay + index * CONFIG.intro.letterStagger, easing: CONFIG.intro.easing, fill: 'backwards'})));
-      delay += Math.max(0, letters.length - 1) * CONFIG.intro.letterStagger + CONFIG.intro.letterDuration + CONFIG.intro.linePause;
+      delay += 100;
     });
-    const portraitDelay = reduced.matches ? 0 : delay;
+    const portraitDelay = reduced.matches || capture ? 0 : 140;
     jobs.push(animate(document.querySelector('.editorial-portrait img'), reduced.matches ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'scale(.96)'}, {opacity: 1, transform: 'scale(1)'}], {duration: reduced.matches ? 200 : CONFIG.intro.portraitDuration, delay: portraitDelay, easing: CONFIG.intro.easing, fill: 'backwards'}));
     const blocks = [document.querySelector('.editorial-intro'), document.querySelector('.nav-wrap'), ...document.querySelectorAll('.editorial-reading, .editorial-letter')];
     blocks.forEach((block, index) => jobs.push(animate(block, reduced.matches ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, translate: '0 18px'}, {opacity: 1, translate: '0 0'}], {duration: reduced.matches ? 200 : 600, delay: reduced.matches ? 0 : portraitDelay + CONFIG.intro.portraitDuration + index * CONFIG.intro.blockStagger, easing: CONFIG.intro.easing, fill: 'backwards'})));
     await Promise.all(jobs);
     if (version === introVersion) {
       introReady = true;
-      if (!reduced.matches) hero.classList.add('motion-wave-ready');
+      hero.classList.remove('motion-wave-ready');
       hero.dispatchEvent(new CustomEvent('editorial:introcomplete'));
     }
   }
@@ -92,21 +114,29 @@ const CONFIG = Object.freeze({
   function initCursorParallax() {
     const dot = document.createElement('span');
     dot.className = 'motion-cursor'; dot.setAttribute('aria-hidden', 'true'); document.body.append(dot);
+    const cursorWords = {id: ['BUKA', 'SEGEL'], en: ['OPEN', 'SEAL'], pt: ['ABRIR', 'SELAR'], tet: ['LOKE', 'SELA']};
     let frame = 0, inside = false, tx = 0, ty = 0, x = 0, y = 0, px = 0, py = 0;
+    const ns = 'http://www.w3.org/2000/svg';
+    const trail = document.createElementNS(ns, 'svg'); trail.classList.add('editorial-cursor-trail'); trail.setAttribute('aria-hidden', 'true');
+    const trailLine = document.createElementNS(ns, 'polyline'); trail.append(trailLine); document.body.append(trail);
+    let points = [];
     let glyphs = [];
-    function measure() { glyphs = [...name.querySelectorAll('.motion-wave')].map(element => ({element, rect: element.getBoundingClientRect()})); }
+    function measure() { glyphs = [...name.querySelectorAll('.motion-letter')].map(element => ({element, rect: element.getBoundingClientRect()})); }
     function paint() {
       frame = 0;
+      const now = performance.now(); points = points.filter(point => now - point.time < 180);
+      trailLine.setAttribute('points', points.map(point => `${point.x},${point.y}`).join(' '));
       x += (tx - x) * CONFIG.cursor.lerp; y += (ty - y) * CONFIG.cursor.lerp;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       name.style.transform = `translate3d(${-px * CONFIG.parallax.name}px, ${-py * CONFIG.parallax.name}px, 0)`;
       document.querySelector('.editorial-portrait').style.transform = `translate3d(${px * CONFIG.parallax.portrait}px, ${py * CONFIG.parallax.portrait}px, 0)`;
-      glyphs.forEach(({element, rect}) => element.classList.toggle('is-near', inside && Math.hypot(tx - rect.left - rect.width / 2, ty - rect.top - rect.height / 2) < CONFIG.wave.proximity));
-      if (inside && (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1)) frame = requestAnimationFrame(paint);
+      glyphs.forEach(({element, rect}) => { const dx = Math.max(rect.left - tx, 0, tx - rect.right), dy = Math.max(rect.top - ty, 0, ty - rect.bottom); element.classList.toggle('is-near', inside && Math.hypot(dx, dy) < 28); });
+      if (points.length || (inside && (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1))) frame = requestAnimationFrame(paint);
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
     function reset() {
-      inside = false; px = py = 0; hero.classList.remove('motion-cursor-active'); dot.classList.remove('is-visible', 'is-hovering');
+      inside = false; px = py = 0; points = []; trailLine.setAttribute('points', ''); hero.classList.remove('motion-cursor-active'); dot.classList.remove('is-visible', 'is-hovering');
+      dot.classList.remove('has-label');
       glyphs.forEach(({element}) => element.classList.remove('is-near')); schedule();
     }
     hero.addEventListener('pointerenter', event => {
@@ -117,9 +147,14 @@ const CONFIG = Object.freeze({
     hero.addEventListener('pointermove', event => {
       if (!inside || reduced.matches || !fine.matches) return;
       tx = event.clientX; ty = event.clientY;
+      points.push({x: tx, y: ty, time: performance.now()}); points = points.slice(-18);
       const rect = hero.getBoundingClientRect();
       px = clamp((tx - rect.left) / rect.width * 2 - 1, -1, 1); py = clamp((ty - rect.top) / rect.height * 2 - 1, -1, 1);
       dot.classList.toggle('is-hovering', !!event.target.closest('a, button, .editorial-book, .editorial-letter'));
+      const book = event.target.closest('.editorial-book'), action = event.target.closest('.letter-send');
+      const labels = cursorWords[document.documentElement.lang] || cursorWords.id;
+      dot.classList.toggle('has-label', !!(book || action));
+      dot.dataset.label = action && document.querySelector('.editorial-letter').dataset.letterState !== 'sealed' ? labels[1] : labels[0];
       schedule();
     }, {passive: true});
     hero.addEventListener('pointerleave', reset); hero.addEventListener('pointercancel', reset);
@@ -133,79 +168,107 @@ const CONFIG = Object.freeze({
   function initCarousel() {
     const card = document.querySelector('.editorial-book');
     if (!card) return;
-    const image = card.querySelector('img'), caption = card.querySelector('.book-caption');
-    const first = {title: caption.firstChild.textContent, src: image.getAttribute('src'), alt: image.alt, href: card.getAttribute('href'), label: card.getAttribute('aria-label')};
-    const items = [first,
-      {title: 'BISA.AI Data Science', src: 'assets/certificates/bisa-ai/bisa-ai-data-science.jpg', alt: 'BISA.AI Data Science certificate', href: '#certificates', label: 'BISA.AI Data Science — certifications'},
-      {title: 'Oracle OCI AI Foundations', src: first.src, alt: 'Notebook cover representing Oracle OCI AI Foundations', href: '#certificates', label: 'Oracle OCI AI Foundations — certifications'}
+    const image = card.querySelector('img'), title = card.querySelector('.book-title');
+    const meta = document.querySelector('.editorial-book-meta');
+    const next = document.querySelector('.book-next'), pause = document.querySelector('.book-pause');
+    const items = [
+      {key: 'learning', src: 'learning-notebook.svg', href: '#learning'},
+      {key: 'data', src: 'data-notebook.svg', href: '#projects'},
+      {key: 'code', src: 'code-notebook.svg', href: '#projects'},
+      {key: 'curiosity', src: 'curiosity-notebook.svg', href: '#about'}
     ];
-    let index = 0, timer = 0, busy = false, inView = false, hovered = false, focused = false, generation = 0;
-    const paused = () => !introReady || reduced.matches || document.hidden || !inView || hovered || focused;
-    function stop() { clearTimeout(timer); timer = 0; }
-    function schedule() { stop(); card.classList.toggle('motion-carousel-paused', paused()); if (!paused() && !busy) timer = setTimeout(swap, CONFIG.carousel.interval); }
-    async function swap() {
-      if (paused() || busy) return;
-      busy = true; const version = generation;
-      await animate(card, [{opacity: 1, translate: '0 0'}, {opacity: 0, translate: '0 -14px'}], {duration: CONFIG.carousel.transition, easing: CONFIG.intro.easing, fill: 'forwards'});
-      if (version !== generation || paused()) { busy = false; schedule(); return; }
-      index = (index + 1) % items.length;
-      const item = items[index]; image.src = item.src; image.alt = item.alt;
-      caption.firstChild.textContent = item.title; card.href = item.href; card.setAttribute('aria-label', item.label);
-      await animate(card, [{opacity: 0, translate: '0 14px'}, {opacity: 1, translate: '0 0'}], {duration: CONFIG.carousel.transition, easing: CONFIG.intro.easing});
+    let index = 0, timer = 0, busy = false, inView = false, hovered = false, focused = false, manualPause = false;
+    const paused = () => !introReady || reduced.matches || capture || document.hidden || !inView || hovered || focused || manualPause;
+    function render() {
+      const item = items[index], w = editorialWords();
+      image.src = 'assets/images/' + item.src; image.alt = w[item.key];
+      title.textContent = w[item.key]; card.href = item.href; card.setAttribute('aria-label', w[item.key]);
+      meta.replaceChildren(document.createTextNode(`${String(index + 1).padStart(2, '0')} / 04 `));
+      const topics = document.createElement('span'); topics.textContent = w.topics; meta.append(topics);
+      pause.setAttribute('aria-pressed', String(manualPause)); pause.setAttribute('aria-label', w[manualPause ? 'resume' : 'pause']);
+      pause.textContent = manualPause ? '▷' : 'Ⅱ';
+    }
+    function schedule() {
+      clearTimeout(timer); card.classList.toggle('motion-carousel-paused', paused());
+      if (!paused() && !busy) timer = setTimeout(() => swap(false), CONFIG.carousel.interval);
+    }
+    async function swap(manual) {
+      if (busy || (!manual && paused())) return;
+      clearTimeout(timer); busy = true;
+      if (!reduced.matches) await animate(image, [{opacity: 1, transform: 'translateX(0) rotateY(0)'}, {opacity: 0, transform: 'translateX(-90%) rotateY(-20deg)'}], {duration: CONFIG.carousel.outDuration, easing: CONFIG.intro.easing});
+      index = (index + 1) % items.length; render();
+      if (!reduced.matches) await animate(image, [{opacity: 0, transform: 'translateX(90%) rotateY(20deg)'}, {opacity: 1, transform: 'translateX(0) rotateY(0)'}], {duration: CONFIG.carousel.inDuration, easing: CONFIG.intro.easing});
       busy = false; schedule();
     }
-    card.addEventListener('pointerenter', () => { hovered = true; schedule(); });
-    card.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-    card.addEventListener('focusin', () => { focused = true; schedule(); });
-    card.addEventListener('focusout', () => { focused = false; schedule(); });
+    next.addEventListener('click', () => swap(true));
+    pause.addEventListener('click', () => { manualPause = !manualPause; render(); schedule(); });
+    const region = document.querySelector('.editorial-reading');
+    region.addEventListener('pointerenter', () => { hovered = true; schedule(); });
+    region.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    region.addEventListener('focusin', () => { focused = true; schedule(); });
+    region.addEventListener('focusout', event => { focused = region.contains(event.relatedTarget); schedule(); });
     new IntersectionObserver(entries => { inView = entries[0].isIntersecting; schedule(); }, {threshold: .1}).observe(card);
-    reduced.addEventListener('change', () => { generation++; schedule(); });
+    reduced.addEventListener('change', schedule);
     document.addEventListener('visibilitychange', schedule);
     hero.addEventListener('editorial:introcomplete', schedule);
-    document.addEventListener('portfolio:languagechange', () => { generation++; schedule(); });
+    document.addEventListener('portfolio:languagechange', () => { render(); schedule(); });
+    render();
   }
 
   function initTypewriter() {
     const card = document.querySelector('.editorial-letter');
-    const paragraph = card?.querySelectorAll(':scope > p')[1];
-    const badge = card?.querySelector('.letter-badge');
-    if (!paragraph || !badge) return;
-    const original = paragraph.textContent;
-    const reserve = document.createElement('span'); reserve.className = 'type-reserve'; reserve.textContent = original; reserve.setAttribute('aria-hidden', 'true');
+    const paragraph = card?.querySelector('.letter-message');
+    if (!paragraph) return;
+    const badge = card.querySelector('.letter-badge'), button = card.querySelector('.letter-send');
+    const paper = card.querySelector('.letter-paper'), status = card.querySelector('.letter-status');
     const output = document.createElement('span'); output.className = 'type-output'; output.setAttribute('aria-hidden', 'true');
-    const accessible = document.createElement('span'); accessible.className = 'motion-sr-only'; accessible.textContent = original;
+    const reserve = document.createElement('span'); reserve.className = 'type-reserve'; reserve.setAttribute('aria-hidden', 'true');
+    const accessible = document.createElement('span'); accessible.className = 'motion-sr-only';
     paragraph.classList.add('typewriter-text'); paragraph.replaceChildren(reserve, output, accessible);
-    let timer = 0, index = 0, position = 0, deleting = false, visible = false;
-    let texts = [];
-    function setTexts() { texts = [original, ...(CONFIG.letters[document.documentElement.lang] || CONFIG.letters.en)]; }
-    function stop() { clearTimeout(timer); timer = 0; }
-    function stamp() {
-      const number = (index + 2) % texts.length + 1;
-      badge.replaceChildren(document.createTextNode('LETTER'), document.createElement('br'), document.createTextNode(`${String(number).padStart(2, '0')} / 04`));
-      paragraph.setAttribute('aria-label', texts[index]); accessible.textContent = texts[index];
-      if (!reduced.matches) animate(badge, [{transform: 'rotate(12deg) scale(.9)'}, {transform: 'rotate(18deg) scale(1.08)'}, {transform: 'rotate(12deg) scale(1)'}], {duration: 350, easing: CONFIG.intro.easing});
+    let timer = 0, index = 0, position = 0, visible = false, state = 'writing', foldVersion = 0;
+    const extra = {id: 'Selesaikan satu hal kecil dengan sungguh-sungguh. Sisanya, pelajari lagi besok.', en: 'Finish one small thing with care. Learn a little more tomorrow.', pt: 'Termina uma pequena coisa com cuidado. Amanhã, aprende um pouco mais.', tet: 'Remata buat ki’ik ida ho kuidadu. Aban, aprende tan.'};
+    const texts = () => [...(CONFIG.letters[document.documentElement.lang] || CONFIG.letters.en), extra[document.documentElement.lang] || extra.en];
+    function stop() { clearTimeout(timer); }
+    function schedule() {
+      stop();
+      if (state === 'writing' && introReady && visible && !document.hidden && !reduced.matches && !capture && position < texts()[index].length) timer = setTimeout(tick, CONFIG.typewriter.speed);
     }
-    function schedule(delay) { stop(); if (introReady && visible && !document.hidden && !reduced.matches) timer = setTimeout(tick, delay); }
     function tick() {
-      if (!introReady || reduced.matches || document.hidden || !visible) return;
-      const characters = Array.from(texts[index]);
-      position += deleting ? -1 : 1;
-      output.textContent = characters.slice(0, Math.max(0, position)).join('');
-      if (!deleting && position >= characters.length) { deleting = true; schedule(CONFIG.typewriter.hold); }
-      else if (deleting && position <= 0) { deleting = false; index = (index + 1) % texts.length; stamp(); schedule(CONFIG.typewriter.speed); }
-      else schedule(deleting ? CONFIG.typewriter.deleteSpeed : CONFIG.typewriter.speed);
+      output.textContent = Array.from(texts()[index]).slice(0, ++position).join('');
+      schedule();
     }
+    function render() {
+      const w = editorialWords(), text = texts()[index];
+      reserve.textContent = text; accessible.textContent = text;
+      output.textContent = reduced.matches || capture || state !== 'writing' ? text : Array.from(text).slice(0, position).join('');
+      badge.textContent = `${String(index + 1).padStart(2, '0')} / ${String(texts().length).padStart(2, '0')}`;
+      button.firstElementChild.textContent = w[state === 'sealed' ? 'reopen' : 'seal'];
+      button.setAttribute('aria-expanded', String(state === 'writing'));
+      card.classList.toggle('typewriter-active', state === 'writing' && visible && !reduced.matches && position < text.length);
+    }
+    button.addEventListener('click', async () => {
+      if (state === 'sealing') return;
+      stop(); status.textContent = '';
+      if (state === 'sealed') {
+        foldVersion++; state = 'writing'; card.dataset.letterState = 'writing'; paper.inert = false;
+        index = (index + 1) % texts().length; position = 0; render(); schedule(); return;
+      }
+      const version = ++foldVersion;
+      state = 'sealing'; card.dataset.letterState = state; button.disabled = true;
+      output.textContent = texts()[index]; paper.inert = true; render();
+      if (!reduced.matches && !capture) await new Promise(resolve => setTimeout(resolve, 1450));
+      if (version !== foldVersion) return;
+      state = 'sealed'; card.dataset.letterState = state; button.disabled = false; render(); status.textContent = editorialWords().sealed;
+    });
     function restart() {
-      stop(); setTexts(); index = position = 0; deleting = false;
-      output.textContent = reduced.matches ? original : ''; paragraph.setAttribute('aria-label', original); accessible.textContent = original;
-      badge.replaceChildren(document.createTextNode('LETTER'), document.createElement('br'), document.createTextNode('03 / 04'));
-      schedule(CONFIG.typewriter.speed);
+      foldVersion++; stop(); state = 'writing'; card.dataset.letterState = state; button.disabled = false; paper.inert = false;
+      index = position = 0; status.textContent = ''; render(); schedule();
     }
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; card.classList.toggle('typewriter-active', visible); if (visible) schedule(CONFIG.typewriter.speed); else stop(); }, {threshold: .15}).observe(card);
-    hero.addEventListener('editorial:introcomplete', () => schedule(CONFIG.typewriter.speed));
-    reduced.addEventListener('change', restart);
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; render(); schedule(); }, {threshold: .1}).observe(card);
+    hero.addEventListener('editorial:introcomplete', schedule);
+    document.addEventListener('visibilitychange', schedule);
     document.addEventListener('portfolio:languagechange', restart);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(CONFIG.typewriter.speed); });
+    reduced.addEventListener('change', () => { if (state === 'sealing') { foldVersion++; state = 'sealed'; card.dataset.letterState = state; button.disabled = false; } render(); schedule(); });
     restart();
   }
 
@@ -223,16 +286,16 @@ const CONFIG = Object.freeze({
     reduced.addEventListener('change', () => { if (reduced.matches) elements.forEach(element => element.classList.remove('motion-reveal-pending')); });
   }
 
-  splitName(); playIntro(); initCursorParallax(); initCarousel(); initTypewriter(); initScrollReveal();
-  document.addEventListener('portfolio:languagechange', () => { splitName(); playIntro(); });
+  translateEditorial(); splitName(); playIntro(true); initCursorParallax(); initCarousel(); initTypewriter(); initScrollReveal();
+  document.addEventListener('portfolio:languagechange', translateEditorial);
   reduced.addEventListener('change', () => {
     if (reduced.matches) { introVersion++; introReady = true; running.forEach(animation => animation.cancel()); hero.classList.remove('motion-wave-ready'); }
-    else { introReady = true; hero.classList.add('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
+    else { introReady = true; hero.classList.remove('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
   });
   document.addEventListener('visibilitychange', () => {
     hero.classList.toggle('motion-paused', document.hidden);
     if (document.hidden) { introVersion++; running.forEach(animation => animation.cancel()); }
-    else { introReady = true; if (!reduced.matches) hero.classList.add('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
+    else { introReady = true; hero.classList.remove('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
   });
 })();
 /* Track actual portfolio sections, excluding the decorative center wordmark. */

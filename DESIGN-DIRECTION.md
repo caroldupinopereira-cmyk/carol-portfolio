@@ -80,3 +80,8 @@ The reference layout is personalized to Carol Dupino Pereira. Center CAROL navig
 
 ### Entrance and interactive motion
 Added progressive Web Animations entrance for name lines, portrait image and side content; card tilt, badge rotation and magnetic contact hover. Entrance targets child elements so parent parallax transforms remain independent. Reduced motion cancels entrance and disables transforms; content stays visible without JavaScript. Source recording could not be decoded with available tools, so this is an interpretation, not a verified motion match. JS syntax, CSS parsing and simulated interactions passed; visual browser review is pending.
+
+
+## Studi animasi dari rekaman — 11 Desember 2026
+
+Rekaman 12,91 detik ditinjau melalui cuplikan berurutan tiap 0,25 detik. Perilaku terlihat: intro gelap dengan outline nama menjadi solid, reveal lingkaran, susunan elemen masuk, outline huruf mengikuti kedekatan kursor, sampul bergeser, surat diketik lalu dilipat menjadi amplop dan disegel. Rekaman tidak menunjukkan pembukaan isi buku. Implementasi menyesuaikan identitas Carol, empat catatan belajar, empat bahasa, dan segel C; tetap memakai situs statis tanpa React. Animasi dan ukuran merupakan rekonstruksi, bukan salinan sumber asli.

@@ -17,6 +17,7 @@ Website portofolio statis Carol Dupino Pereira, mahasiswa Sains Data di Institut
 - `index.html`: struktur dan konten halaman.
 - `assets/css/style.css`: fondasi, komponen portofolio, dan animasi.
 - `assets/css/editorial.css`: tema, tipografi, navigasi responsif, dan ikon.
+- `assets/css/editorial-motion.css`: pembuka lingkaran, respons kursor, transisi buku, dan amplop surat.
 - `assets/js/main.js`: terjemahan yang dipakai halaman dan kontrol menu/bahasa.
 - `assets/js/editorial.js`: konfigurasi animasi (`CONFIG`), interaksi pembuka, dan menu aktif.
 - `assets/css/certificate-folders.css`: tampilan folder kaca dan daftar dokumen responsif.
@@ -40,6 +41,14 @@ Buka `http://localhost:8000`. Tidak memerlukan build atau instalasi paket untuk 
 Kode Galaxy, navigasi gooey, globe, kartu profil lama, dan dependency Three.js telah dihapus karena tidak dipakai halaman saat ini. CSS komponen lama dan keyframe tanpa pemakai juga dibuang. Terjemahan disatukan ke satu dictionary per bahasa tanpa lapisan penimpaan konten lama.
 
 Foto dan video sumber di `assets/images/` serta `assets/videos/` tetap merupakan arsip aset. Pembuka hanya memakai `carol-grayscale-cutout.png`; tidak memutar video. `DESIGN-DIRECTION.md` menyimpan riwayat desain, sehingga nama file lama di dokumen tersebut merupakan catatan historis.
+
+## Pembuka editorial
+
+Animasi pembuka mengacu pada rekaman pengguna tanggal 11 Desember 2026: nama berupa outline lalu terisi warna, reveal lingkaran, jejak kursor merah, huruf menjadi outline saat didekati, pergantian sampul secara horizontal, dan surat yang dilipat menjadi amplop dengan segel C. Implementasi memakai HTML/CSS/JavaScript dan aset lokal, bukan komponen React aslinya. Efeknya merupakan rekonstruksi dari perilaku yang terlihat dalam rekaman.
+
+Pembuka singkat muncul sekali per sesi dan dapat dilewati dengan tombol, Escape, atau Tab. Reduced motion, tautan langsung ke section, dan `?capture=1` melewati splash. Empat catatan pribadi berganti otomatis, berhenti saat hover/fokus, tab tersembunyi, atau di luar viewport; tersedia tombol jeda dan buku berikutnya. Kartu mengarah ke bagian belajar, proyek, atau tentang. Surat memakai empat pesan dalam masing-masing bahasa. Segel adalah interaksi visual lokal; tombol buka menampilkan pesan berikutnya.
+
+`?intro=1` memutar ulang splash untuk pratinjau. `?capture=1` menampilkan halaman stabil untuk pemeriksaan visual tanpa intro, autoplay buku, atau pengetikan bertahap. Preferensi reduced motion tetap menyediakan seluruh interaksi lewat tombol. Pengujian DOM memeriksa buku, jeda, empat bahasa, segel/buka kembali, pergantian bahasa saat melipat, dan tombol lewati splash. Sintaks JS/CSS, SVG, anchor dan aset lokal juga diperiksa. Pengujian HP fisik masih diperlukan.
 
 ## Folder sertifikat
 
