@@ -136,7 +136,7 @@ const CONFIG = Object.freeze({
     const image = card.querySelector('img'), caption = card.querySelector('.book-caption');
     const first = {title: caption.firstChild.textContent, src: image.getAttribute('src'), alt: image.alt, href: card.getAttribute('href'), label: card.getAttribute('aria-label')};
     const items = [first,
-      {title: 'BISA.AI Data Science', src: 'assets/certificates/bisa-ai-data-science.jpg', alt: 'BISA.AI Data Science certificate', href: '#certificates', label: 'BISA.AI Data Science — certifications'},
+      {title: 'BISA.AI Data Science', src: 'assets/certificates/bisa-ai/bisa-ai-data-science.jpg', alt: 'BISA.AI Data Science certificate', href: '#certificates', label: 'BISA.AI Data Science — certifications'},
       {title: 'Oracle OCI AI Foundations', src: first.src, alt: 'Notebook cover representing Oracle OCI AI Foundations', href: '#certificates', label: 'Oracle OCI AI Foundations — certifications'}
     ];
     let index = 0, timer = 0, busy = false, inView = false, hovered = false, focused = false, generation = 0;

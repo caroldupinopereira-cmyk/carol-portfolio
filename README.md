@@ -19,7 +19,9 @@ Website portofolio statis Carol Dupino Pereira, mahasiswa Sains Data di Institut
 - `assets/css/editorial.css`: tema, tipografi, navigasi responsif, dan ikon.
 - `assets/js/main.js`: terjemahan yang dipakai halaman dan kontrol menu/bahasa.
 - `assets/js/editorial.js`: konfigurasi animasi (`CONFIG`), interaksi pembuka, dan menu aktif.
-- `assets/js/depth-carousel.js`: carousel sertifikat.
+- `assets/css/certificate-folders.css`: tampilan folder kaca dan daftar dokumen responsif.
+- `assets/js/certificate-folders.js`: label folder dalam empat bahasa; buka/tutup memakai elemen HTML `details`.
+- `assets/certificates/`: arsip per penyedia: `kaggle` (7), `oracle` (3), `bisa-ai` (2), dan `lainnya` (3).
 - `assets/js/logo-loop.js`: interaksi kanal kontak.
 - `projects/intellecta/`: prototipe terpisah dengan CSS, JavaScript, dan modul analisis Python.
 
@@ -38,6 +40,12 @@ Buka `http://localhost:8000`. Tidak memerlukan build atau instalasi paket untuk 
 Kode Galaxy, navigasi gooey, globe, kartu profil lama, dan dependency Three.js telah dihapus karena tidak dipakai halaman saat ini. CSS komponen lama dan keyframe tanpa pemakai juga dibuang. Terjemahan disatukan ke satu dictionary per bahasa tanpa lapisan penimpaan konten lama.
 
 Foto dan video sumber di `assets/images/` serta `assets/videos/` tetap merupakan arsip aset. Pembuka hanya memakai `carol-grayscale-cutout.png`; tidak memutar video. `DESIGN-DIRECTION.md` menyimpan riwayat desain, sehingga nama file lama di dokumen tersebut merupakan catatan historis.
+
+## Folder sertifikat
+
+Bagian sertifikat memakai empat folder yang dibuka dengan klik, Enter, atau Space. Isi folder tampil langsung tanpa carousel, tombol Next, atau autoplay. Tautan dokumen membuka aset asli pada tab baru. Tujuh dokumen Kaggle mencakup sertifikat Intro to Programming dan badge pencapaian; nama aslinya dipertahankan.
+
+Tampilan diadaptasi dari referensi React Glass Folder Cards ke HTML/CSS/JavaScript agar tetap berjalan di GitHub Pages tanpa build. Panel kaca, lapisan kertas, dan animasi engsel memakai CSS; artwork memakai gradasi CSS. Tidak memerlukan React, shadcn, Tailwind, atau TypeScript. Preferensi reduced motion menonaktifkan transisi.
 
 ## Batasan Intellecta
 
