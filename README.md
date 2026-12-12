@@ -40,7 +40,7 @@ Buka `http://localhost:8000`. Tidak memerlukan build atau instalasi paket untuk 
 
 Kode Galaxy, navigasi gooey, globe, kartu profil lama, dan dependency Three.js telah dihapus karena tidak dipakai halaman saat ini. CSS komponen lama dan keyframe tanpa pemakai juga dibuang. Terjemahan disatukan ke satu dictionary per bahasa tanpa lapisan penimpaan konten lama.
 
-Foto dan video sumber di `assets/images/` serta `assets/videos/` tetap merupakan arsip aset. Pembuka hanya memakai `carol-grayscale-cutout.png`; tidak memutar video. `DESIGN-DIRECTION.md` menyimpan riwayat desain, sehingga nama file lama di dokumen tersebut merupakan catatan historis.
+Pembersihan 12 Desember 2026 menghapus 12 file yang tidak lagi digunakan (sekitar 42,9 MB): carousel sertifikat lama, empat video latar, poster video, dua foto versi lama, dan empat aset kartu identitas. CSS carousel, gelombang huruf, float buku, dan jejak kursor lama juga dibuang. Foto aktif `carol-grayscale-cutout.png`, lapisan `carol-cursor-ink.png`, foto metadata sosial, seluruh sertifikat, dan prototipe Intellecta tetap dipakai. `DESIGN-DIRECTION.md` menyimpan riwayat desain; nama aset yang disebut di sana dapat merujuk file yang telah dihapus.
 
 ## Pembuka editorial
 
@@ -69,3 +69,10 @@ Jika alamat hosting berubah, perbarui canonical, metadata sosial, robots.txt, si
 ## Verifikasi
 
 Pembersihan diperiksa melalui sintaks JavaScript/CSS, referensi lokal dan anchor, kelengkapan serta kesamaan terjemahan, dan perbandingan aturan CSS pada ukuran desktop/tablet/HP beserta state menu. Pemeriksaan visual browser tetap perlu dilakukan; alat browser belum tersedia pada sesi terakhir. Tidak ada push atau publikasi otomatis.
+
+
+### Penyempurnaan lensa kursor — 12 Desember 2026
+
+Interaksi nama dan foto mengikuti cuplikan referensi sekitar detik 3–8: lingkaran mengikuti kursor dengan sedikit jeda; hanya isi huruf di dalam lingkaran yang hilang dan menjadi outline. Pada foto, lingkaran mengganti bagian foto dengan guratan merah dari foto yang sama. `assets/images/carol-cursor-ink.png` adalah lapisan garis transparan lokal (900 × 1200, sekitar 333 KB). Filter siluet huruf sebelumnya tetap dipakai untuk menghindari garis sambungan internal font.
+
+Efek hanya aktif untuk pointer presisi dan tanpa reduced motion. Posisi mask dihitung ulang terhadap kotak huruf/foto, dipulihkan saat keluar, blur, resize, scroll, atau pergantian bahasa, dan dapat aktif kembali saat kursor bergerak setelah scroll. Loop render berhenti setelah posisi kursor stabil. Pengujian DOM untuk koordinat/radius mask, reset, pemulihan setelah scroll, dan guard touch/coarse/reduced motion lolos. Pemeriksaan browser langsung untuk revisi ini belum dapat dilakukan karena koneksi alat browser/native tidak tersedia.

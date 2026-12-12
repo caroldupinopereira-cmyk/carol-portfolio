@@ -127,12 +127,10 @@
 .portfolio-sections .certificate-pdf { background: #e7eaf7; }
 .portfolio-sections .certificate-pdf small { color: #2843ad; }
 .portfolio-sections .certificate-image:not(.certificate-pdf) { background: #f0ede6; }
-.portfolio-sections .depth-carousel .depth-carousel__card { box-shadow: 0 20px 45px -20px #302a2040; }
-.portfolio-sections .depth-carousel__arrow, .portfolio-sections .depth-carousel__autoplay, .portfolio-sections .logoloop-toggle { background: #fffdfa; color: #3454d1; border-color: var(--line); }
-.portfolio-sections .depth-carousel__arrow:hover, .portfolio-sections .depth-carousel__autoplay:hover, .portfolio-sections .logoloop-toggle:hover { background: #e7eaf7; border-color: #3454d150; }
-.portfolio-sections .depth-carousel__dots { background: #ded9d080; }
-.portfolio-sections .depth-carousel__dot::before { background: #aaa49a; }
-.portfolio-sections .depth-carousel__dot.is-active::before { background: #3454d1; }
+
+.portfolio-sections .logoloop-toggle { background: #fffdfa; color: #3454d1; border-color: var(--line); }
+.portfolio-sections .logoloop-toggle:hover { background: #e7eaf7; border-color: #3454d150; }
+
 .portfolio-sections .contact-channel[href*="github.com"] { --brand-icon: #202020; }
 .portfolio-sections .contact-channel[href*="rpubs.com"] { --brand-icon: #2768a8; }
 .portfolio-sections .contact-channel.is-linkedin { --brand-icon: #0a66c2; }
@@ -256,7 +254,5 @@ body { font-family: var(--sans); color: var(--text-heading); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 .work-footer .ui-arrow, .certificate-copy > a > .ui-arrow, .editorial-link > .ui-arrow, .about-next .ui-arrow { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .work-card:hover .work-footer .ui-arrow, .certificate-copy > a:hover > .ui-arrow, .editorial-link:hover > .ui-arrow, .about-next:hover .ui-arrow { transform: translate(2px, -2px); }
-.depth-carousel__arrow .ui-arrow { transition: transform .25s; }
-.depth-carousel__arrow--prev:hover .ui-arrow { transform: translateX(-2px); }
-.depth-carousel__arrow--next:hover .ui-arrow { transform: translateX(2px); }
+
 }

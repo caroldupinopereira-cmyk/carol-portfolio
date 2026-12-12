@@ -85,3 +85,13 @@ Added progressive Web Animations entrance for name lines, portrait image and sid
 ## Studi animasi dari rekaman — 11 Desember 2026
 
 Rekaman 12,91 detik ditinjau melalui cuplikan berurutan tiap 0,25 detik. Perilaku terlihat: intro gelap dengan outline nama menjadi solid, reveal lingkaran, susunan elemen masuk, outline huruf mengikuti kedekatan kursor, sampul bergeser, surat diketik lalu dilipat menjadi amplop dan disegel. Rekaman tidak menunjukkan pembukaan isi buku. Implementasi menyesuaikan identitas Carol, empat catatan belajar, empat bahasa, dan segel C; tetap memakai situs statis tanpa React. Animasi dan ukuran merupakan rekonstruksi, bukan salinan sumber asli.
+
+
+### Lensa kursor — 12 Desember 2026
+
+Tinjauan tambahan melalui Video Understanding pada jendela 2,7–8,7 detik menunjukkan bahwa outline bersifat lokal berbentuk lingkaran, bukan penggantian satu huruf penuh. Pada detik sekitar 4,7 dan 7,0, area foto menampilkan guratan merah. Implementasi diperbarui memakai mask melingkar pada fill nama dan foto, outline siluet yang dipotong pada lingkaran yang sama, dan lapisan garis foto PNG transparan. Ukuran radius dan jeda mengikuti interpretasi rekaman; belum diverifikasi berdampingan dalam browser karena koneksi alat tidak tersedia saat revisi.
+
+
+### Pembersihan aset — 12 Desember 2026
+
+Aset video, foto sumber versi lama, kartu identitas, dan carousel sertifikat yang disebut dalam catatan historis di atas telah dihapus dari direktori aktif setelah audit referensi. Kode dan aset yang dipakai versi sekarang tercantum di README.md.

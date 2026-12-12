@@ -1,8 +1,8 @@
 /* Animation controls; milliseconds and CSS pixels unless noted. */
 const CONFIG = Object.freeze({
   intro: {letterStagger: 22, letterDuration: 480, portraitDuration: 550, blockStagger: 80, easing: 'cubic-bezier(.2,.8,.2,1)'},
-  cursor: {size: 12, hoverSize: 44, lerp: .18},
-  parallax: {name: 12, portrait: 6},
+  cursor: {size: 9, hoverSize: 44, lerp: .22, lensRadius: 170},
+  parallax: {name: 4, portrait: 4},
   carousel: {interval: 4200, outDuration: 270, inDuration: 420},
   typewriter: {speed: 38},
   reveal: {distance: 30, duration: 650, stagger: 120},
@@ -80,7 +80,10 @@ const CONFIG = Object.freeze({
         rise.className = 'motion-rise';
         const fill = document.createElement('span');
         fill.className = 'motion-fill'; fill.textContent = character;
-        rise.append(fill);
+        const outline = document.createElement('span');
+        outline.className = 'motion-ink-outline'; outline.textContent = character;
+        outline.setAttribute('aria-hidden', 'true');
+        rise.append(fill, outline);
         letter.append(rise); line.append(letter);
       });
     });
@@ -89,7 +92,6 @@ const CONFIG = Object.freeze({
     const version = ++introVersion;
     introReady = false;
     running.forEach(animation => animation.cancel());
-    hero.classList.remove('motion-wave-ready');
     if (withSplash && !reduced.matches && !capture && !location.hash) await playSplash();
     if (version !== introVersion) return;
     let delay = 0;
@@ -106,52 +108,67 @@ const CONFIG = Object.freeze({
     await Promise.all(jobs);
     if (version === introVersion) {
       introReady = true;
-      hero.classList.remove('motion-wave-ready');
       hero.dispatchEvent(new CustomEvent('editorial:introcomplete'));
     }
   }
 
   function initCursorParallax() {
+    const portrait = document.querySelector('.editorial-portrait');
+    if (!portrait) return;
     const dot = document.createElement('span');
     dot.className = 'motion-cursor'; dot.setAttribute('aria-hidden', 'true'); document.body.append(dot);
+    const ink = document.createElement('img'); ink.src = 'assets/images/carol-cursor-ink.png';
+    ink.className = 'portrait-cursor-ink'; ink.alt = ''; ink.setAttribute('aria-hidden', 'true');
+    ink.width = 900; ink.height = 1200; ink.decoding = 'async'; portrait.append(ink);
     const cursorWords = {id: ['BUKA', 'SEGEL'], en: ['OPEN', 'SEAL'], pt: ['ABRIR', 'SELAR'], tet: ['LOKE', 'SELA']};
+    const glyphs = [...name.querySelectorAll('.motion-letter')];
     let frame = 0, inside = false, tx = 0, ty = 0, x = 0, y = 0, px = 0, py = 0;
-    const ns = 'http://www.w3.org/2000/svg';
-    const trail = document.createElementNS(ns, 'svg'); trail.classList.add('editorial-cursor-trail'); trail.setAttribute('aria-hidden', 'true');
-    const trailLine = document.createElementNS(ns, 'polyline'); trail.append(trailLine); document.body.append(trail);
-    let points = [];
-    let glyphs = [];
-    function measure() { glyphs = [...name.querySelectorAll('.motion-letter')].map(element => ({element, rect: element.getBoundingClientRect()})); }
     function paint() {
       frame = 0;
-      const now = performance.now(); points = points.filter(point => now - point.time < 180);
-      trailLine.setAttribute('points', points.map(point => `${point.x},${point.y}`).join(' '));
       x += (tx - x) * CONFIG.cursor.lerp; y += (ty - y) * CONFIG.cursor.lerp;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       name.style.transform = `translate3d(${-px * CONFIG.parallax.name}px, ${-py * CONFIG.parallax.name}px, 0)`;
-      document.querySelector('.editorial-portrait').style.transform = `translate3d(${px * CONFIG.parallax.portrait}px, ${py * CONFIG.parallax.portrait}px, 0)`;
-      glyphs.forEach(({element, rect}) => { const dx = Math.max(rect.left - tx, 0, tx - rect.right), dy = Math.max(rect.top - ty, 0, ty - rect.bottom); element.classList.toggle('is-near', inside && Math.hypot(dx, dy) < 28); });
-      if (points.length || (inside && (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1))) frame = requestAnimationFrame(paint);
+      portrait.style.transform = `translate3d(${px * CONFIG.parallax.portrait}px, ${py * CONFIG.parallax.portrait}px, 0)`;
+      const radius = Math.min(CONFIG.cursor.lensRadius, Math.max(95, window.innerWidth * .11));
+      // Batch geometry reads before changing the masks, avoiding per-letter layout work.
+      const measured = glyphs.map(element => ({element, rect: element.getBoundingClientRect()}));
+      const portraitRect = portrait.getBoundingClientRect();
+      measured.forEach(({element, rect}) => {
+        const dx = Math.max(rect.left - x, 0, x - rect.right), dy = Math.max(rect.top - y, 0, y - rect.bottom);
+        element.classList.toggle('is-near', inside && Math.hypot(dx, dy) < radius);
+        element.style.setProperty('--lens-x', `${x - rect.left}px`);
+        element.style.setProperty('--lens-y', `${y - rect.top}px`);
+        element.style.setProperty('--lens-radius', `${radius}px`);
+      });
+      portrait.style.setProperty('--lens-x', `${x - portraitRect.left}px`);
+      portrait.style.setProperty('--lens-y', `${y - portraitRect.top}px`);
+      portrait.style.setProperty('--lens-radius', `${radius}px`);
+      portrait.classList.toggle('is-lens-active', inside);
+      if (Math.abs(tx - x) > .15 || Math.abs(ty - y) > .15) frame = requestAnimationFrame(paint);
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
     function reset() {
-      inside = false; px = py = 0; points = []; trailLine.setAttribute('points', ''); hero.classList.remove('motion-cursor-active'); dot.classList.remove('is-visible', 'is-hovering');
-      dot.classList.remove('has-label');
-      glyphs.forEach(({element}) => element.classList.remove('is-near')); schedule();
+      inside = false; px = py = 0;
+      if (frame) cancelAnimationFrame(frame); frame = 0;
+      hero.classList.remove('motion-cursor-active'); dot.classList.remove('is-visible', 'is-hovering', 'has-label');
+      glyphs.forEach(element => element.classList.remove('is-near'));
+      portrait.classList.remove('is-lens-active'); name.style.transform = ''; portrait.style.transform = '';
     }
-    hero.addEventListener('pointerenter', event => {
+    function enter(event) {
       if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
-      inside = true; tx = x = event.clientX; ty = y = event.clientY; measure();
+      inside = true; tx = x = event.clientX; ty = y = event.clientY;
       hero.classList.add('motion-cursor-active'); dot.classList.add('is-visible'); schedule();
-    });
+    }
+    hero.addEventListener('pointerenter', enter);
     hero.addEventListener('pointermove', event => {
-      if (!inside || reduced.matches || !fine.matches) return;
+      if (reduced.matches || !fine.matches || event.pointerType === 'touch') return;
+      // Scrolling resets the effect; moving within the hero should activate it again.
+      if (!inside) enter(event);
       tx = event.clientX; ty = event.clientY;
-      points.push({x: tx, y: ty, time: performance.now()}); points = points.slice(-18);
       const rect = hero.getBoundingClientRect();
       px = clamp((tx - rect.left) / rect.width * 2 - 1, -1, 1); py = clamp((ty - rect.top) / rect.height * 2 - 1, -1, 1);
-      dot.classList.toggle('is-hovering', !!event.target.closest('a, button, .editorial-book, .editorial-letter'));
       const book = event.target.closest('.editorial-book'), action = event.target.closest('.letter-send');
+      dot.classList.toggle('is-hovering', !!event.target.closest('a, button'));
       const labels = cursorWords[document.documentElement.lang] || cursorWords.id;
       dot.classList.toggle('has-label', !!(book || action));
       dot.dataset.label = action && document.querySelector('.editorial-letter').dataset.letterState !== 'sealed' ? labels[1] : labels[0];
@@ -289,13 +306,12 @@ const CONFIG = Object.freeze({
   translateEditorial(); splitName(); playIntro(true); initCursorParallax(); initCarousel(); initTypewriter(); initScrollReveal();
   document.addEventListener('portfolio:languagechange', translateEditorial);
   reduced.addEventListener('change', () => {
-    if (reduced.matches) { introVersion++; introReady = true; running.forEach(animation => animation.cancel()); hero.classList.remove('motion-wave-ready'); }
-    else { introReady = true; hero.classList.remove('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
+    if (reduced.matches) { introVersion++; introReady = true; running.forEach(animation => animation.cancel()); }
+    else { introReady = true; hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
   });
   document.addEventListener('visibilitychange', () => {
-    hero.classList.toggle('motion-paused', document.hidden);
     if (document.hidden) { introVersion++; running.forEach(animation => animation.cancel()); }
-    else { introReady = true; hero.classList.remove('motion-wave-ready'); hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
+    else { introReady = true; hero.dispatchEvent(new CustomEvent('editorial:introcomplete')); }
   });
 })();
 /* Track actual portfolio sections, excluding the decorative center wordmark. */
